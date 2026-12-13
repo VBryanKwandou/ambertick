@@ -1020,3 +1020,65 @@ font {
     padding: 18px 20px 60px;
   }
 }
+
+/* ---------- pitch deck ---------- */
+.dk {
+  min-height: calc(100svh - 72px);
+  display: grid;
+  grid-template-rows: 1fr auto;
+  width: min(1240px, 100% - 40px);
+  margin-inline: auto;
+}
+.dk-slide {
+  align-self: center;
+  padding: 48px 0 32px;
+  animation: rise-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.dk-slide h1 { font-size: clamp(2.2rem, 4.6vw, 4.1rem); max-width: 20ch; margin: 0 0 24px; }
+.dk-slide h2 { font-size: clamp(1.8rem, 3.4vw, 3rem); max-width: 22ch; margin: 0 0 24px; }
+.dk-slide p { max-width: 58ch; color: var(--ink-2); margin: 0 0 14px; }
+.dk-kicker { color: var(--amber) !important; font-weight: 700; margin-bottom: 18px !important; }
+.dk-lede { font-size: 1.2rem; }
+.dk-note { font-size: 0.9rem; color: var(--muted) !important; margin-top: 18px !important; }
+.dk-split { display: grid; grid-template-columns: 1.3fr 1fr; gap: 56px; align-items: center; }
+.dk-media { display: grid; grid-template-columns: 0.8fr 1.4fr; gap: 48px; align-items: center; }
+.dk-figs { margin: 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
+.dk-figs div { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.dk-figs dt { color: var(--muted); font-size: 0.95rem; }
+.dk-figs dd { margin: 0; font-family: var(--font-bricolage), sans-serif; font-size: 1.7rem; font-weight: 600; white-space: nowrap; }
+.dk-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 1.02rem; }
+.dk-table th { text-align: left; color: var(--muted); font-weight: 600; font-size: 0.9rem; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); }
+.dk-table td { padding: 14px 14px 14px 0; border-bottom: 1px solid var(--line); }
+.dk-table .neg { color: var(--red); }
+.dk-row-hi td { color: var(--amber); font-weight: 700; }
+.dk-steps { margin: 0; padding-left: 1.4em; display: grid; gap: 14px; max-width: 70ch; color: var(--ink-2); }
+.dk-steps b { color: var(--ink); }
+.dk-shot { margin: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; box-shadow: var(--shadow); }
+.dk-shot img { display: block; width: 100%; height: auto; }
+.dk-links { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 10px; font-size: 1.2rem; }
+.dk-links a { color: var(--amber); }
+.dk-bar { display: flex; align-items: center; gap: 16px; padding: 16px 0 24px; border-top: 1px solid var(--line); }
+.dk-bar button { font: inherit; font-weight: 600; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 18px; min-height: 48px; cursor: pointer; }
+.dk-bar button:disabled { opacity: 0.4; cursor: default; }
+.dk-count { color: var(--muted); min-width: 4.5em; }
+.dk-track { flex: 1; height: 3px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.dk-track span { display: block; height: 100%; background: var(--amber); transition: width 0.3s ease; }
+@media (max-width: 900px) {
+  .dk-split, .dk-media { grid-template-columns: 1fr; gap: 28px; }
+  .dk-table { font-size: 0.88rem; }
+  .dk-figs dd { font-size: 1.35rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dk-slide { animation: none; }
+  .dk-track span { transition: none; }
+}
+
+/* grid children may shrink below their content, so wide tables scroll inside their panel */
+.split > *,
+.dk-split > *,
+.dk-media > * {
+  min-width: 0;
+}
+.panel:has(> .proof-table) {
+  overflow-x: auto;
+}

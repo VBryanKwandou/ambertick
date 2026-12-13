@@ -11,7 +11,8 @@
     "bot": "node bot/loop.mjs",
     "proof": "node scripts/proof.mjs",
     "ledger": "node scripts/ledger.mjs",
-    "launcher": "node launcher/index.mjs"
+    "launcher": "node launcher/index.mjs",
+    "paper": "node bot/paper.mjs"
   },
   "dependencies": {
     "@solana/web3.js": "^1.99.0",

@@ -18,6 +18,7 @@ export function SiteHeader() {
           <Link href="/#how">How it works</Link>
           <Link href="/#receipts">Receipts</Link>
           <Link href="/#run">Run it yourself</Link>
+          <Link href="/deck">Deck</Link>
         </nav>
         <div className="header-tools">
           <LanguagePicker />

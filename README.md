@@ -8,6 +8,9 @@ Ambertick is a 15-minute signal bot for Solana tokens that knows when to sit out
 | Bot dashboard | https://ambertick.vercel.app/app |
 | Demo video, 2 min 27 s, English voice-over | https://ambertick.vercel.app/demo.mp4 |
 | Source code | https://github.com/bryankwandou/ambertick |
+| Pitch deck, 14 slides | https://ambertick.vercel.app/deck |
+| Paper run, the bot trading by itself | https://ambertick.vercel.app/app/paper |
+| Demo post on X | https://x.com/nayrbryanGaming/status/2132007381366345894 |
 | Devnet receipt signer | `FFpKfsdGUBBMeHoxBAuAupNeCfqYVxcBdy7JB4MsaAa3` |
 
 Read this document in: **English** (below) | [Bahasa Indonesia](#bahasa-indonesia)
@@ -110,6 +113,18 @@ Ambertick is not:
 - A promise of profit. The 31-day test above lost money on every token with the raw rule. The cost check reduced the loss; it did not turn it into a gain.
 - A high-frequency system. It acts once per closed 15-minute candle, after CoinGecko has indexed it.
 - Investment advice.
+
+## Paper run: the bot trading by itself
+
+`npm run paper` (`bot/paper.mjs`) runs without anyone pressing a button. Forty seconds after each 15-minute candle closes it:
+
+1. asks `/api/signal` for each of the ten tokens, which reads the closed candle from CoinGecko and the swap cost from a live Jupiter quote;
+2. walks two paper books: **Ambertick** follows the cost check, **Every signal** takes every green-green-amber buy;
+3. fills a buy at the live price plus the quoted cost per side, a sell at the price minus that cost, and a stop at 2 ATR below the entry;
+4. seals the decision on Solana devnet through `POST /api/receipt`, so each round carries an on-chain block time;
+5. writes everything to `data/paper-run.json` and `public/paper-run.json`.
+
+The dashboard page **Paper run** (`/app/paper`) shows both books, every decision and a link to each devnet receipt on Solana Explorer. The file on the live site is the snapshot from the last deploy; the receipts on devnet are written live and can be checked on the **Devnet receipts** page at any time.
 
 ## The 31-day test
 
@@ -3347,6 +3362,18 @@ Ambertick bukan:
 - Janji profit. Pengujian 31‑hari di atas kehilangan uang pada setiap token dengan aturan mentah. Cost check mengurangi kerugian; tidak mengubahnya menjadi keuntungan.
 - Sistem high‑frequency. Ia bertindak sekali per candle 15‑menit yang tertutup, setelah CoinGecko mengindeksnya.
 - Nasihat investasi.
+
+## Paper run: bot yang trading sendiri
+
+`npm run paper` (`bot/paper.mjs`) berjalan tanpa perlu ada yang menekan tombol. Empat puluh detik setelah setiap candle 15 menit ditutup, skrip ini:
+
+1. meminta `/api/signal` untuk kesepuluh token, yang membaca candle tertutup dari CoinGecko dan biaya swap dari quote Jupiter langsung;
+2. menjalankan dua buku paper: **Ambertick** mengikuti pemeriksaan biaya, **Every signal** mengambil setiap buy hijau-hijau-amber;
+3. mengisi buy pada harga langsung ditambah biaya per sisi dari quote, sell pada harga dikurangi biaya itu, dan stop 2 ATR di bawah harga masuk;
+4. menyegel keputusan di Solana devnet lewat `POST /api/receipt`, sehingga setiap putaran punya block time on-chain;
+5. menulis semuanya ke `data/paper-run.json` dan `public/paper-run.json`.
+
+Halaman dashboard **Paper run** (`/app/paper`) menampilkan kedua buku, setiap keputusan, dan tautan ke setiap receipt devnet di Solana Explorer. File di situs live adalah snapshot dari deploy terakhir; receipt di devnet ditulis langsung dan bisa dicek kapan saja di halaman **Devnet receipts**.
 
 ## Uji 31 hari
 
