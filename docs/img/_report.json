@@ -1,0 +1,281 @@
+{
+ "landing-dark": {
+  "path": "/",
+  "anims": 40,
+  "overflowX": 0,
+  "h": 4776,
+  "title": "Ambertick: 15-minute Solana signals that know when to skip",
+  "h1": "Most trade signals deserve a skip.",
+  "errors": []
+ },
+ "app-dark": {
+  "path": "/app",
+  "anims": 14,
+  "overflowX": 0,
+  "h": 1098,
+  "title": "Dashboard | Ambertick",
+  "h1": "Overview",
+  "errors": []
+ },
+ "app-bots-dark": {
+  "path": "/app/bots",
+  "anims": 1,
+  "overflowX": 0,
+  "h": 901,
+  "title": "Dashboard | Ambertick",
+  "h1": "My bots",
+  "errors": []
+ },
+ "app-bots-new-dark": {
+  "path": "/app/bots/new",
+  "anims": 1,
+  "overflowX": 0,
+  "h": 1089,
+  "title": "Dashboard | Ambertick",
+  "h1": "New bot",
+  "errors": []
+ },
+ "app-bots-detail-dark": {
+  "path": "/app/bots/20h166me",
+  "anims": 131,
+  "overflowX": 0,
+  "h": 933,
+  "title": "Dashboard | Ambertick",
+  "h1": "SOL three-candle",
+  "errors": []
+ },
+ "app-signals-dark": {
+  "path": "/app/signals",
+  "anims": 247,
+  "overflowX": 0,
+  "h": 1227,
+  "title": "Dashboard | Ambertick",
+  "h1": "Live signals",
+  "errors": []
+ },
+ "app-backtest-dark": {
+  "path": "/app/backtest",
+  "anims": 2,
+  "overflowX": 0,
+  "h": 995,
+  "title": "Dashboard | Ambertick",
+  "h1": "Backtest",
+  "errors": []
+ },
+ "app-trades-dark": {
+  "path": "/app/trades",
+  "anims": 0,
+  "overflowX": 0,
+  "h": 901,
+  "title": "Dashboard | Ambertick",
+  "h1": "Trades and journal",
+  "errors": []
+ },
+ "app-receipts-dark": {
+  "path": "/app/receipts",
+  "anims": 0,
+  "overflowX": 0,
+  "h": 901,
+  "title": "Dashboard | Ambertick",
+  "h1": "Devnet receipts",
+  "errors": []
+ },
+ "app-connections-dark": {
+  "path": "/app/connections",
+  "anims": 5,
+  "overflowX": 0,
+  "h": 901,
+  "title": "Dashboard | Ambertick",
+  "h1": "Connections",
+  "errors": []
+ },
+ "app-risk-dark": {
+  "path": "/app/risk",
+  "anims": 0,
+  "overflowX": 0,
+  "h": 901,
+  "title": "Dashboard | Ambertick",
+  "h1": "Risk controls",
+  "errors": []
+ },
+ "app-fees-dark": {
+  "path": "/app/fees",
+  "anims": 0,
+  "overflowX": 0,
+  "h": 901,
+  "title": "Dashboard | Ambertick",
+  "h1": "Fees",
+  "errors": []
+ },
+ "app-settings-dark": {
+  "path": "/app/settings",
+  "anims": 0,
+  "overflowX": 0,
+  "h": 901,
+  "title": "Dashboard | Ambertick",
+  "h1": "Settings",
+  "errors": []
+ },
+ "landing-light": {
+  "path": "/",
+  "anims": 154,
+  "overflowX": 0,
+  "h": 4776,
+  "title": "Ambertick: 15-minute Solana signals that know when to skip",
+  "h1": "Most trade signals deserve a skip.",
+  "errors": []
+ },
+ "app-light": {
+  "path": "/app",
+  "anims": 14,
+  "overflowX": 0,
+  "h": 1098,
+  "title": "Dashboard | Ambertick",
+  "h1": "Overview",
+  "errors": []
+ },
+ "app-bots-light": {
+  "path": "/app/bots",
+  "anims": 1,
+  "overflowX": 0,
+  "h": 901,
+  "title": "Dashboard | Ambertick",
+  "h1": "My bots",
+  "errors": []
+ },
+ "app-bots-new-light": {
+  "path": "/app/bots/new",
+  "anims": 1,
+  "overflowX": 0,
+  "h": 1089,
+  "title": "Dashboard | Ambertick",
+  "h1": "New bot",
+  "errors": []
+ },
+ "app-bots-detail-light": {
+  "path": "/app/bots/60aogib6",
+  "anims": 131,
+  "overflowX": 0,
+  "h": 933,
+  "title": "Dashboard | Ambertick",
+  "h1": "SOL three-candle",
+  "errors": []
+ },
+ "app-signals-light": {
+  "path": "/app/signals",
+  "anims": 247,
+  "overflowX": 0,
+  "h": 1227,
+  "title": "Dashboard | Ambertick",
+  "h1": "Live signals",
+  "errors": []
+ },
+ "app-backtest-light": {
+  "path": "/app/backtest",
+  "anims": 2,
+  "overflowX": 0,
+  "h": 995,
+  "title": "Dashboard | Ambertick",
+  "h1": "Backtest",
+  "errors": []
+ },
+ "app-trades-light": {
+  "path": "/app/trades",
+  "anims": 0,
+  "overflowX": 0,
+  "h": 901,
+  "title": "Dashboard | Ambertick",
+  "h1": "Trades and journal",
+  "errors": []
+ },
+ "app-receipts-light": {
+  "path": "/app/receipts",
+  "anims": 0,
+  "overflowX": 0,
+  "h": 901,
+  "title": "Dashboard | Ambertick",
+  "h1": "Devnet receipts",
+  "errors": []
+ },
+ "app-connections-light": {
+  "path": "/app/connections",
+  "anims": 5,
+  "overflowX": 0,
+  "h": 901,
+  "title": "Dashboard | Ambertick",
+  "h1": "Connections",
+  "errors": []
+ },
+ "app-risk-light": {
+  "path": "/app/risk",
+  "anims": 0,
+  "overflowX": 0,
+  "h": 901,
+  "title": "Dashboard | Ambertick",
+  "h1": "Risk controls",
+  "errors": []
+ },
+ "app-fees-light": {
+  "path": "/app/fees",
+  "anims": 0,
+  "overflowX": 0,
+  "h": 901,
+  "title": "Dashboard | Ambertick",
+  "h1": "Fees",
+  "errors": []
+ },
+ "app-settings-light": {
+  "path": "/app/settings",
+  "anims": 0,
+  "overflowX": 0,
+  "h": 901,
+  "title": "Dashboard | Ambertick",
+  "h1": "Settings",
+  "errors": []
+ },
+ "m-landing": {
+  "path": "/",
+  "anims": 154,
+  "overflowX": 0,
+  "h": 7314,
+  "title": "Ambertick: 15-minute Solana signals that know when to skip",
+  "h1": "Most trade signals deserve a skip.",
+  "errors": []
+ },
+ "m-app": {
+  "path": "/app",
+  "anims": 14,
+  "overflowX": 0,
+  "h": 1952,
+  "title": "Dashboard | Ambertick",
+  "h1": "Overview",
+  "errors": []
+ },
+ "m-app-signals": {
+  "path": "/app/signals",
+  "anims": 247,
+  "overflowX": 0,
+  "h": 2589,
+  "title": "Dashboard | Ambertick",
+  "h1": "Live signals",
+  "errors": []
+ },
+ "m-app-bots-new": {
+  "path": "/app/bots/new",
+  "anims": 1,
+  "overflowX": 0,
+  "h": 2139,
+  "title": "Dashboard | Ambertick",
+  "h1": "New bot",
+  "errors": []
+ },
+ "m-app-bots-detail": {
+  "path": "/app/bots/qg5rt9eb",
+  "anims": 131,
+  "overflowX": 0,
+  "h": 1670,
+  "title": "Dashboard | Ambertick",
+  "h1": "SOL three-candle",
+  "errors": []
+ }
+}
