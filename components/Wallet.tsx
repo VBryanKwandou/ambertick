@@ -28,6 +28,89 @@ export function base58(bytes: Uint8Array): string {
   return out;
 }
 
+
+// ---------- wallets that inject a provider object instead of registering with Wallet Standard ----------
+// The Base (Coinbase Wallet) extension exposes window.coinbaseSolana; older Phantom, Solflare and Backpack
+// builds expose similar objects. Each one is wrapped so the rest of the app sees one wallet shape.
+type LegacyProvider = {
+  publicKey?: { toBase58(): string; toBytes(): Uint8Array } | null;
+  connect(): Promise<unknown>;
+  disconnect?(): Promise<void>;
+  signAndSendTransaction(tx: unknown): Promise<{ signature: string } | string>;
+};
+const LEGACY: { name: string; icon: string; get: () => LegacyProvider | undefined }[] = [
+  { name: "Base (Coinbase Wallet)", icon: "/wallets/coinbase.svg", get: () => (window as unknown as { coinbaseSolana?: LegacyProvider }).coinbaseSolana },
+  { name: "Phantom", icon: "/wallets/phantom.svg", get: () => (window as unknown as { phantom?: { solana?: LegacyProvider } }).phantom?.solana },
+  { name: "Solflare", icon: "/wallets/solflare.svg", get: () => (window as unknown as { solflare?: LegacyProvider }).solflare },
+  { name: "Backpack", icon: "/wallets/backpack.png", get: () => (window as unknown as { backpack?: LegacyProvider }).backpack },
+];
+
+function base58Decode(s: string): Uint8Array {
+  const bytes = [0];
+  for (const ch of s) {
+    let carry = ALPHA.indexOf(ch);
+    if (carry < 0) throw new Error("Bad signature from wallet.");
+    for (let i = 0; i < bytes.length; i++) {
+      carry += bytes[i] * 58;
+      bytes[i] = carry & 0xff;
+      carry >>= 8;
+    }
+    while (carry) {
+      bytes.push(carry & 0xff);
+      carry >>= 8;
+    }
+  }
+  for (const ch of s) {
+    if (ch === "1") bytes.push(0);
+    else break;
+  }
+  return Uint8Array.from(bytes.reverse());
+}
+
+function wrapLegacy(name: string, icon: string, p: LegacyProvider): StdWallet {
+  const accounts: WalletAccount[] = [];
+  const account = (): WalletAccount => {
+    const pk = p.publicKey;
+    if (!pk) throw new Error("The wallet returned no account.");
+    return { address: pk.toBase58(), publicKey: pk.toBytes(), chains: ["solana:mainnet", "solana:devnet"], features: [] };
+  };
+  const w = {
+    version: "1.0.0",
+    name,
+    icon,
+    chains: ["solana:mainnet", "solana:devnet"],
+    get accounts() {
+      return accounts;
+    },
+    features: {
+      "standard:connect": {
+        version: "1.0.0",
+        connect: async () => {
+          await p.connect();
+          accounts.splice(0, accounts.length, account());
+          return { accounts };
+        },
+      },
+      "standard:disconnect": { version: "1.0.0", disconnect: async () => { await p.disconnect?.(); accounts.length = 0; } },
+      "solana:signAndSendTransaction": {
+        version: "1.0.0",
+        supportedTransactionVersions: ["legacy", 0],
+        signAndSendTransaction: async (...inputs: { transaction: Uint8Array }[]) => {
+          const { VersionedTransaction } = await import("@solana/web3.js");
+          const out = [];
+          for (const input of inputs) {
+            const res = await p.signAndSendTransaction(VersionedTransaction.deserialize(input.transaction));
+            const sig = typeof res === "string" ? res : res.signature;
+            out.push({ signature: base58Decode(sig) });
+          }
+          return out;
+        },
+      },
+    },
+  };
+  return w as unknown as StdWallet;
+}
+
 // Wallets we show even when not installed, with their official icons and install pages.
 const KNOWN = [
   { name: "Phantom", icon: "/wallets/phantom.svg", url: "https://phantom.com/download" },
@@ -75,13 +158,23 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const api = getWallets();
-    const refresh = () => setWallets(api.get().filter(isSolana));
+    const refresh = () => {
+      const std = api.get().filter(isSolana);
+      const names = std.map((w) => w.name.toLowerCase());
+      const legacy = LEGACY.filter((l) => !names.some((n) => n.includes(l.name.split(" ")[0].toLowerCase()) || (l.name.startsWith("Base") && n.includes("coinbase"))))
+        .map((l) => ({ l, p: l.get() }))
+        .filter((x): x is { l: (typeof LEGACY)[number]; p: LegacyProvider } => !!x.p && typeof x.p.connect === "function")
+        .map(({ l, p }) => wrapLegacy(l.name, l.icon, p));
+      setWallets([...std, ...legacy]);
+    };
     refresh();
     const off1 = api.on("register", refresh);
     const off2 = api.on("unregister", refresh);
+    const late = setTimeout(refresh, 1200);
     return () => {
       off1();
       off2();
+      clearTimeout(late);
     };
   }, []);
 

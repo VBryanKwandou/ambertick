@@ -22,6 +22,7 @@ const GROUPS: { title: string; items: { href: string; label: string; icon: strin
   {
     title: "Records",
     items: [
+      { href: "/app/paper", label: "Paper run", icon: "trades" },
       { href: "/app/trades", label: "Trades and journal", icon: "trades" },
       { href: "/app/receipts", label: "Devnet receipts", icon: "receipts" },
     ],
