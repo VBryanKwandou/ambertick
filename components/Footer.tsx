@@ -17,9 +17,12 @@ export function Footer() {
           </nav>
         </div>
         <p style={{ margin: 0 }}>
-          Price and candle data by{" "}
-          <a href="https://www.coingecko.com/en/api" target="_blank" rel="noreferrer" style={{ color: "var(--ink)" }}>
-            CoinGecko
+          <a href="https://www.geckoterminal.com" target="_blank" rel="noreferrer" style={{ color: "var(--ink)" }}>
+            On-chain data provided by GeckoTerminal
+          </a>
+          .{" "}
+          <a href="https://www.coingecko.com/en/api/" target="_blank" rel="noreferrer" style={{ color: "var(--ink)" }}>
+            Powered by Coingecko API
           </a>
           . Swap quotes and routes by{" "}
           <a href="https://jup.ag" target="_blank" rel="noreferrer" style={{ color: "var(--ink)" }}>

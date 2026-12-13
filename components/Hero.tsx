@@ -31,7 +31,7 @@ export function Hero() {
           <dl className="rise hero-facts" style={{ animationDelay: ".32s" }}>
             <div>
               <dt>Holding 10 tokens</dt>
-              <dd className="down">−33.1%</dd>
+              <dd className="down">−33.2%</dd>
             </div>
             <div>
               <dt>Raw 3-candle rule</dt>
@@ -43,7 +43,7 @@ export function Hero() {
             </div>
           </dl>
           <p className="muted rise" style={{ fontSize: 13, margin: "10px 0 0", animationDelay: ".36s" }}>
-            Average over 10 Solana tokens, Nov 10 to Dec 11, 2026. One falling month. Reproduce it with the script in the repo.
+            Average over 10 Solana tokens, 3,000 candles each to Dec 11, 2026. Cost assumption: 0.2% per side, 0.4% round trip. One falling month. The same figures come back from GET /api/backtest.
           </p>
         </div>
 

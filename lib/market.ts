@@ -7,7 +7,7 @@ const JUP = "https://lite-api.jup.ag/swap/v1";
 const CANDLE_SEC = 15 * 60;
 const HISTORY_PAGES = 3; // 3 x 1000 candles of 15 minutes = about 31 days
 
-function cgHeaders(): HeadersInit {
+export function cgHeaders(): HeadersInit {
   const key = process.env.COINGECKO_API_KEY;
   if (!key) throw new Error("COINGECKO_API_KEY is not set on the server.");
   return { "x-cg-pro-api-key": key, accept: "application/json" };

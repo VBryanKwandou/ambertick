@@ -81,9 +81,12 @@ export function Sidebar() {
             Back to the website
           </Link>
           <p className="muted" style={{ margin: 0, fontSize: 12 }}>
-            Price and candle data by{" "}
-            <a href="https://www.coingecko.com/en/api" target="_blank" rel="noreferrer" style={{ color: "var(--ink-2)" }}>
-              CoinGecko
+            <a href="https://www.geckoterminal.com" target="_blank" rel="noreferrer" style={{ color: "var(--ink-2)" }}>
+              On-chain data provided by GeckoTerminal
+            </a>
+            .{" "}
+            <a href="https://www.coingecko.com/en/api/" target="_blank" rel="noreferrer" style={{ color: "var(--ink-2)" }}>
+              Powered by Coingecko API
             </a>
             . Swap quotes by{" "}
             <a href="https://jup.ag" target="_blank" rel="noreferrer" style={{ color: "var(--ink-2)" }}>

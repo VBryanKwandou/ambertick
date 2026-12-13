@@ -11,7 +11,10 @@ Ambertick is a 15-minute signal bot for Solana tokens that knows when to sit out
 | Pitch deck, 14 slides | https://ambertick.vercel.app/deck |
 | Paper run, the bot trading by itself | https://ambertick.vercel.app/app/paper |
 | Demo post on X | https://x.com/nayrbryanGaming/status/2132007381366345894 |
+| Published backtest, live | https://ambertick.vercel.app/api/backtest (0.2% cost per side, fixed window) |
 | Devnet receipt signer | `FFpKfsdGUBBMeHoxBAuAupNeCfqYVxcBdy7JB4MsaAa3` |
+
+On-chain data provided by [GeckoTerminal](https://www.geckoterminal.com). [Powered by Coingecko API](https://www.coingecko.com/en/api/).
 
 Read this document in: **English** (below) | [Bahasa Indonesia](#bahasa-indonesia)
 
@@ -87,11 +90,11 @@ Ambertick was built around that one observation. Over the month from 10 November
 
 | Approach | Average result per token |
 |---|---|
-| Holding the token for the whole month | −33.1% |
+| Holding the token for the whole month | −33.2% |
 | The raw three-candle rule, 0.2% cost per swap side | −18.6% |
 | The same rule with Ambertick's cost check | −1.3% |
 
-The rule did not make money in that month. Nothing long-only did, because every one of the ten tokens fell between 25% and 56.5%. What the cost check did was refuse 254 of 264 trades because the moves before them had not paid for the swap, and that refusal saved most of what the raw rule gave away. The landing page says it plainly: last month, sitting out was the winning trade.
+The rule did not make money in that month. Nothing long-only did, because every one of the ten tokens fell between 24.8% and 56.4%. What the cost check did was refuse 254 of 264 trades because the moves before them had not paid for the swap, and that refusal saved most of what the raw rule gave away. The landing page says it plainly: last month, sitting out was the winning trade.
 
 The interesting part for a trader is not the headline. It is that the check is cheap to compute, it uses only information that existed at the time of each trade, and it can be shown on screen before you click anything: the live round-trip cost from a Jupiter quote next to the average move the pattern has caught on that pool.
 
@@ -128,7 +131,7 @@ The dashboard page **Paper run** (`/app/paper`) reads that branch directly and s
 
 ## The 31-day test
 
-The numbers on the landing page, in the video and in this README all come from one script, `scripts/proof.mjs`, written to `data/proof.json`. Anyone with a CoinGecko API key can run it again with `npm run proof`. The window moves with the date you run it, so your numbers will differ from the ones below; the method will not.
+The numbers on the landing page, in the deck, in the video and in this README come from one fixed window: 3,000 closed 15-minute candles per token ending 11 December 2026 12:45 UTC, the pools listed below, and **0.2% cost per side (0.4% round trip)**. The live app returns the same figures: `GET https://ambertick.vercel.app/api/backtest` (all ten tokens and the averages) or `?symbol=WIF` for one token. Anyone with a CoinGecko API key can rebuild them locally with `npm run proof`, which uses the same window and writes `data/proof.json`.
 
 ### Method
 
@@ -137,7 +140,7 @@ The numbers on the landing page, in the video and in this README all come from o
 | Tokens | SOL, JUP, BONK, WIF, JTO, RAY, PYTH, ORCA, POPCAT, RENDER | Ten liquid Solana tokens across majors, DeFi and meme coins |
 | Pool | For each token, the first pool from CoinGecko's `tokens/{mint}/pools` whose base token is the token itself; the first pool overall if none matches | The deepest pool is where a retail swap would actually route most of its size |
 | Candles | 15-minute OHLCV from CoinGecko's on-chain endpoint, `aggregate=15`, `currency=usd`, `token={mint}` | DEX trades on Solana, priced in USD for the token, not for its pair |
-| History | 3 pages of 1,000 candles, paged backwards with `before_timestamp`, de-duplicated by timestamp and sorted | 2,998 candles per token, about 31 days on a pool with no gaps |
+| History | Pages of 1,000 candles paged backwards from 11 Dec 2026 12:45 UTC with `before_timestamp`, de-duplicated by timestamp, sorted, last 3,000 closed candles kept | 3,000 candles per token, about 31 days on a pool with no gaps |
 | Cost | 0.2% per swap side, fixed | A fixed number keeps the ten tokens comparable; the live app uses the measured Jupiter cost instead |
 | Entry | Open of the candle after a BUY | No look-ahead: the signal candle has closed before the order exists |
 | Exit | Open of the candle after a SELL, or the stop | Same rule on the way out |
@@ -146,7 +149,7 @@ The numbers on the landing page, in the video and in this README all come from o
 | Cost check | Walk-forward: a BUY is taken only if at least 3 earlier trades on the same pool had closed before it and their average move before costs was larger than the round trip, 0.4% | Uses no information from the future |
 | Parameters | EMA 9 and 21, MACD 12, 26 and 9, ADX 14 with a flat threshold of 20, ATR 14 | Fixed before the test, not searched for the best result |
 
-`data/proof.json` was generated on 11 December 2026 at 12:45 UTC. For most pools the window runs from 10 November to 11 December 2026. CoinGecko leaves out a 15-minute interval with no trades, so on a thin pool the same 2,998 candles stretch over more days; the JUP pool on Meteora covers 48.1 days.
+The window ends on 11 December 2026 at 12:45 UTC. For most pools it starts on 10 November 2026. CoinGecko leaves out a 15-minute interval with no trades, so on a thin pool the same 3,000 candles stretch over more days; the JUP pool on Meteora covers 48.1 days. On WIF the cost check made the result worse: −3.9% without it, −7.7% with it.
 
 ### Results per token
 
@@ -154,17 +157,17 @@ The numbers on the landing page, in the video and in this README all come from o
 
 | Token | Pool (DEX) | Liquidity (USD) | Days | Trades | Win rate | Rule alone | Holding | Worst drop, rule | Average move before costs | Check: taken / skipped | With check | Skipped would have made |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| SOL | SOL / USDC (Orca) | 14,173,142 | 31.2 | 24 | 21% | −17.4% | −29.7% | 19.2% | −0.37% | 0 / 24 | 0.0% | −17.4% |
-| JUP | JUP / SOL (Meteora) | 1,326,123 | 48.1 | 27 | 22% | −9.5% | −33.4% | 21.2% | +0.12% | 0 / 27 | 0.0% | −9.5% |
-| BONK | Bonk / SOL (Orca) | 180,609 | 31.2 | 24 | 25% | −16.5% | −31.5% | 22.3% | −0.30% | 0 / 24 | 0.0% | −16.5% |
-| WIF | $WIF / SOL (Raydium) | 3,244,557 | 34.6 | 19 | 26% | −3.9% | −29.6% | 13.7% | +0.25% | 5 / 14 | −7.7% | +4.1% |
-| JTO | JTO / JitoSOL (Orca) | 457,293 | 34.9 | 33 | 15% | −40.9% | −56.5% | 41.4% | −1.18% | 0 / 33 | 0.0% | −40.9% |
-| RAY | RAY / USDC (Raydium) | 5,228,351 | 32.5 | 29 | 28% | −12.8% | −31.9% | 18.7% | −0.01% | 0 / 29 | 0.0% | −12.8% |
-| PYTH | PYTH / SOL 0.25% (Raydium CLMM) | 247,857 | 33.5 | 24 | 25% | −12.9% | −34.6% | 16.4% | −0.13% | 5 / 19 | −5.4% | −7.8% |
-| ORCA | ORCA / SOL (Orca) | 342,625 | 31.5 | 29 | 14% | −28.0% | −25.0% | 28.0% | −0.70% | 0 / 29 | 0.0% | −28.0% |
-| POPCAT | POPCAT / SOL (Raydium) | 1,940,191 | 32.6 | 30 | 20% | −19.2% | −27.9% | 19.2% | −0.29% | 0 / 30 | 0.0% | −19.2% |
-| RENDER | RENDER / SOL 0.25% (Raydium CLMM) | 226,758 | 33.1 | 25 | 24% | −24.9% | −30.5% | 24.9% | −0.73% | 0 / 25 | 0.0% | −24.9% |
-| **Average of 10** | | | | **26.4** | **22%** | **−18.6%** | **−33.1%** | **22.5%** | **−0.33%** | **10 / 254 in total** | **−1.3%** | |
+| SOL | SOL / USDC (Orca) | 14,173,142 | 31.2 | 24 | 21% | −17.4% | −31.6% | 19.2% | −0.37% | 0 / 24 | 0.0% | −17.4% |
+| JUP | JUP / SOL (Meteora) | 1,326,123 | 48.1 | 27 | 22% | −9.5% | −33.6% | 21.2% | +0.12% | 0 / 27 | 0.0% | −9.5% |
+| BONK | Bonk / SOL (Orca) | 180,609 | 31.2 | 24 | 25% | −16.5% | −33.6% | 22.3% | −0.30% | 0 / 24 | 0.0% | −16.5% |
+| WIF | $WIF / SOL (Raydium) | 3,244,557 | 34.7 | 19 | 26% | −3.9% | −28.7% | 13.7% | +0.25% | 5 / 14 | −7.7% | +4.1% |
+| JTO | JTO / JitoSOL (Orca) | 457,293 | 34.9 | 33 | 15% | −40.9% | −56.4% | 41.4% | −1.18% | 0 / 33 | 0.0% | −40.9% |
+| RAY | RAY / USDC (Raydium) | 5,228,351 | 32.6 | 29 | 28% | −12.8% | −31.4% | 18.7% | −0.01% | 0 / 29 | 0.0% | −12.8% |
+| PYTH | PYTH / SOL 0.25% (Raydium CLMM) | 247,857 | 33.5 | 24 | 25% | −12.9% | −34.4% | 16.4% | −0.13% | 5 / 19 | −5.4% | −7.8% |
+| ORCA | ORCA / SOL (Orca) | 342,625 | 31.5 | 29 | 14% | −28.0% | −24.8% | 28.0% | −0.70% | 0 / 29 | 0.0% | −28.0% |
+| POPCAT | POPCAT / SOL (Raydium) | 1,940,191 | 32.6 | 30 | 20% | −19.2% | −27.4% | 19.2% | −0.29% | 0 / 30 | 0.0% | −19.2% |
+| RENDER | RENDER / SOL 0.25% (Raydium CLMM) | 226,758 | 33.1 | 25 | 24% | −24.9% | −30.3% | 24.9% | −0.73% | 0 / 25 | 0.0% | −24.9% |
+| **Average of 10** | | | | **26.4** | **22%** | **−18.6%** | **−33.2%** | **22.5%** | **−0.33%** | **10 / 254 in total** | **−1.3%** | |
 
 The averages are simple means of the ten tokens, not a portfolio. A portfolio that split money evenly across the ten pools and rebalanced would give a slightly different number.
 
@@ -174,12 +177,12 @@ The averages are simple means of the ten tokens, not a portfolio. A portfolio th
 - **JUP.** One of only two tokens where the average move before costs was positive, +0.12%. That is still far below a 0.4% round trip, so the check skipped all 27 trades and the rule's −9.5% never happened. The Meteora pool has gaps, which is why 2,998 candles cover 48.1 days.
 - **BONK.** The thinnest pool of the ten, 181 thousand USD. On a pool this size the live Jupiter cost for 250 USDC is usually higher than the 0.2% used in the test, so the real result of trading it would have been worse than −16.5%.
 - **WIF.** The month the check was wrong, and the page says so. Early WIF trades averaged more than the round trip, so the check let 5 trades through. Those 5 lost 7.7% together, while the raw rule over all 19 trades lost only 3.9%. The 14 trades it refused would have made +4.1%. The check is a filter on cost. It does not predict the next trade.
-- **JTO.** The worst month in the set: holding lost 56.5%, the rule lost 40.9% over 33 trades with a 15% win rate and a 41.4% worst drop. The pool pairs JTO with JitoSOL, so part of the move on the chart is the price of staked SOL.
+- **JTO.** The worst month in the set: holding lost 56.4%, the rule lost 40.9% over 33 trades with a 15% win rate and a 41.4% worst drop. The pool pairs JTO with JitoSOL, so part of the move on the chart is the price of staked SOL.
 - **RAY.** An average move before costs of −0.01%. The pattern caught nothing at all, and each of the 29 round trips paid the swap cost for it.
 - **PYTH.** The second token where the check took trades: 5 taken for −5.4%. Here the check still helped against the raw rule (−12.9%), and the 19 trades it refused would have lost 7.8% more.
-- **ORCA.** The one token where the raw rule did worse than holding: −28.0% against −25.0%, with a 14% win rate. A rule that trades 29 times in a falling month adds its costs to the fall.
+- **ORCA.** The one token where the raw rule did worse than holding: −28.0% against −24.8%, with a 14% win rate. A rule that trades 29 times in a falling month adds its costs to the fall.
 - **POPCAT.** 30 trades, 20% wins, −19.2% against −27.9% for holding.
-- **RENDER.** −24.9% for the rule against −30.5% for holding, with an average move before costs of −0.73%.
+- **RENDER.** −24.9% for the rule against −30.3% for holding, with an average move before costs of −0.73%.
 
 ### What the test does not show
 
@@ -662,7 +665,7 @@ https://ambertick.vercel.app is one page that explains the idea and shows it wor
 | Part | What it shows | Where the data comes from |
 |---|---|---|
 | Header | Logo, links to Dashboard, Proof, How it works, Receipts, Run it yourself, the language picker, the light and dark switch, and the wallet button | Static |
-| Hero | The headline "Most trade signals deserve a skip.", one paragraph on what Ambertick does, the buttons **Open the dashboard** and **See the 31-day test**, and three numbers: holding 10 tokens −33.1%, raw 3-candle rule −18.6%, rule with Ambertick's cost check −1.3% | `data/proof.json` |
+| Hero | The headline "Most trade signals deserve a skip.", one paragraph on what Ambertick does, the buttons **Open the dashboard** and **See the 31-day test**, and three numbers: holding 10 tokens −33.2%, raw 3-candle rule −18.6%, rule with Ambertick's cost check −1.3% | `data/proof.json` |
 | Live card | SOL right now: pool and DEX, price, a countdown to the next candle, a chart of the last 56 candles in green, red and amber, the verdict stamp for the last closed candle, the three pattern dots, the reason, and the round-trip cost of a 250 USD swap with the Jupiter route | `GET /api/signal?symbol=SOL&view=56` |
 | Ticker | All ten tokens scrolling: held, rule, Ambertick | `data/proof.json` |
 | Proof (`#proof`) | "Last month, sitting out was the winning trade.": the full table for the ten tokens and a note on WIF, the month the check was wrong | `data/proof.json` |
@@ -1017,7 +1020,14 @@ returned with status 400 for `?symbol=DOGE`, and status 502 with messages such a
 
 ### GET /api/backtest
 
-Runs one strategy over the cached month for one token, with the live Jupiter cost.
+With no `strategy` parameter it returns the published proof model: the fixed window ending 11 December 2026 12:45 UTC, the same ten pools, 0.2% cost per side, stop at 2 ATR. `symbol` defaults to `ALL`, which returns every token plus the averages shown on the website. The response carries `costPerSide` and `costNote` next to the result.
+
+```bash
+curl "https://ambertick.vercel.app/api/backtest"
+curl "https://ambertick.vercel.app/api/backtest?symbol=WIF"
+```
+
+With a `strategy` parameter it runs that strategy over the last 3,000 candles for one token, with the live Jupiter cost (also printed as `costPerSide` and `costNote`), so those results move every 15 minutes.
 
 | Parameter | Default | Allowed | Meaning |
 |---|---|---|---|
@@ -1866,7 +1876,7 @@ These are the known limits of the current version. They are written down so that
 
 ### The rule and the test
 
-- **The rule lost money in the test window.** Over the 31 days of the proof, all ten tokens fell, between 25.0% (ORCA) and 56.5% (JTO). The three-candle rule lost less than holding on every token except ORCA, but it still lost: between 3.9% and 40.9% before the gate. The cost gate kept the losses smaller by sitting out, and on SOL it skipped all 24 trades. This is the honest result, and it is shown on the website.
+- **The rule lost money in the test window.** Over the 31 days of the proof, all ten tokens fell, between 24.8% (ORCA) and 56.4% (JTO). The three-candle rule lost less than holding on every token except ORCA, but it still lost: between 3.9% and 40.9% before the gate. The cost gate kept the losses smaller by sitting out, and on SOL it skipped all 24 trades. This is the honest result, and it is shown on the website.
 - **One window is not a track record.** 31 days of 15-minute candles is about 3,000 candles per token. A different month, especially a rising one, can give different numbers. The test can be re-run at any time with `npm run proof`.
 - **Long only, spot only.** The rule buys and sells the token itself. It cannot profit from a falling market, it can only step aside.
 - **Fills are modelled.** Backtests fill at the next candle's open. A stop fills at the stop price, or at the next open if the market gapped through it. The order of prices inside a candle is not known, so a candle that touched both the stop and a sell signal is counted as a sell.
@@ -2066,7 +2076,7 @@ Each closed candle is coloured green, red or amber from two moving averages and 
 Amber is where momentum pauses inside a trend. Buying the pause rather than the third green candle avoids paying the top of a burst. Whether that pays depends on the market, which is what the backtest and the cost check measure.
 
 **Did the rule make money in the test?**
-No. In the 31 days of the test, every token fell by 25.0% to 56.5%. The rule lost less than holding on nine of ten tokens, but it still lost. The cost gate made the losses smaller by sitting out. All of this is on the website and in [The 31-day test](#the-31-day-test).
+No. In the 31 days of the test, every token fell by 24.8% to 56.4%. The rule lost less than holding on nine of ten tokens, but it still lost. The cost gate made the losses smaller by sitting out. All of this is on the website and in [The 31-day test](#the-31-day-test).
 
 **Then why would anyone use it?**
 Because it tells you when not to trade. A signal that knows its own cost skips trades that would lose to fees and price impact. In a falling month, the best result is to lose less, and the gate did that. In a rising month, the same rule lets the profitable patterns through.
@@ -2267,7 +2277,7 @@ Dates are UTC.
 
 | What | Source | Notes |
 |---|---|---|
-| Pools and 15-minute candles | [CoinGecko API](https://www.coingecko.com/en/api), on-chain endpoints | The website footer and the dashboard menu both say "Price and candle data by CoinGecko" with a link |
+| Pools and 15-minute candles | [CoinGecko API](https://www.coingecko.com/en/api), on-chain endpoints | Every screen that shows the data carries "On-chain data provided by GeckoTerminal" linking to https://www.geckoterminal.com and "Powered by Coingecko API" linking to https://www.coingecko.com/en/api/: website footer, dashboard menu, landing proof table, and every deck slide |
 | Swap quotes, routes and transactions | [Jupiter](https://jup.ag), `lite-api.jup.ag/swap/v1` | Quotes price each signal; swaps are built for your wallet |
 | Transaction simulation | Solana mainnet RPC | `https://api.mainnet-beta.solana.com` unless `SOLANA_MAINNET_RPC` is set |
 | Receipts | Solana devnet and the SPL Memo program | `https://api.devnet.solana.com` unless `SOLANA_DEVNET_RPC` is set |
@@ -2305,20 +2315,20 @@ How to read the columns:
 
 | Token | Pool | Pool address | Window, UTC | Candles | Trades | Taken by the gate | Rule net | Check |
 |---|---|---|---|---|---|---|---|---|
-| SOL | SOL / USDC, Orca | `Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE` | 2026-11-10 07:30 to 2026-12-11 12:45 | 2998 | 24 | 0 | -17.4% | trades, net and drawdown match |
-| JUP | JUP / SOL, Meteora | `C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg` | 2026-10-24 09:30 to 2026-12-11 12:30 | 2998 | 27 | 0 | -9.5% | trades, net and drawdown match |
-| BONK | Bonk / SOL, Orca | `5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9` | 2026-11-10 07:30 to 2026-12-11 12:45 | 2998 | 24 | 0 | -16.5% | trades, net and drawdown match |
-| WIF | $WIF / SOL, Raydium | `EP2ib6dYdEeqD8MfE2ezHCxX3kP3K2eLKkirfPm5eyMx` | 2026-11-06 21:45 to 2026-12-11 13:00 | 2998 | 19 | 5 | -3.9% | trades, net and drawdown match |
-| JTO | JTO / JitoSOL, Orca | `G2FiE1yn9N9ZJx5e1E2LxxMnHvb1H3hCuHLPfKJ98smA` | 2026-11-06 15:45 to 2026-12-11 12:45 | 2998 | 33 | 0 | -40.9% | trades, net and drawdown match |
-| RAY | RAY / USDC, Raydium | `6UmmUiYoBjSrhakAobJw8BvkmJtDVxaeBtbt7rxWo1mg` | 2026-11-08 23:45 to 2026-12-11 12:30 | 2998 | 29 | 0 | -12.8% | trades, net and drawdown match |
-| PYTH | PYTH / SOL 0.25%, Raydium CLMM | `9n3dSLrERZQp95dHXywft7xV8D8xnGFLaUHtEhQVaXaC` | 2026-11-08 01:30 to 2026-12-11 13:00 | 2998 | 24 | 5 | -12.9% | all five figures match |
-| ORCA | ORCA / SOL, Orca | `Hxw77h9fEx598afiiZunwHaX3vYu9UskDk9EpPNZp1mG` | 2026-11-10 02:00 to 2026-12-11 13:00 | 2998 | 29 | 0 | -28.0% | trades, net and drawdown match |
-| POPCAT | POPCAT / SOL, Raydium | `FRhB8L7Y9Qq41qZXYLtC2nw8An1RJfLLxRF2x9RwLLMo` | 2026-11-08 23:45 to 2026-12-11 12:45 | 2998 | 30 | 0 | -19.2% | trades, net and drawdown match |
-| RENDER | RENDER / SOL 0.25%, Raydium CLMM | `FZ8MJvdTPbp8juhtFCCzb7LsKunhexgzShGQ59SUJkNL` | 2026-11-08 09:30 to 2026-12-11 12:30 | 2998 | 25 | 0 | -24.9% | all five figures match |
+| SOL | SOL / USDC, Orca | `Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE` | 2026-11-10 06:45 to 2026-12-11 12:30 | 3000 | 24 | 0 | -17.4% | trades, net and drawdown match |
+| JUP | JUP / SOL, Meteora | `C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg` | 2026-10-24 09:00 to 2026-12-11 12:30 | 3000 | 27 | 0 | -9.5% | trades, net and drawdown match |
+| BONK | Bonk / SOL, Orca | `5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9` | 2026-11-10 06:45 to 2026-12-11 12:30 | 3000 | 24 | 0 | -16.5% | trades, net and drawdown match |
+| WIF | $WIF / SOL, Raydium | `EP2ib6dYdEeqD8MfE2ezHCxX3kP3K2eLKkirfPm5eyMx` | 2026-11-06 20:30 to 2026-12-11 12:30 | 3000 | 19 | 5 | -3.9% | trades, net and drawdown match |
+| JTO | JTO / JitoSOL, Orca | `G2FiE1yn9N9ZJx5e1E2LxxMnHvb1H3hCuHLPfKJ98smA` | 2026-11-06 15:00 to 2026-12-11 12:30 | 3000 | 33 | 0 | -40.9% | trades, net and drawdown match |
+| RAY | RAY / USDC, Raydium | `6UmmUiYoBjSrhakAobJw8BvkmJtDVxaeBtbt7rxWo1mg` | 2026-11-08 23:15 to 2026-12-11 12:30 | 3000 | 29 | 0 | -12.8% | trades, net and drawdown match |
+| PYTH | PYTH / SOL 0.25%, Raydium CLMM | `9n3dSLrERZQp95dHXywft7xV8D8xnGFLaUHtEhQVaXaC` | 2026-11-08 00:15 to 2026-12-11 12:30 | 3000 | 24 | 5 | -12.9% | all five figures match |
+| ORCA | ORCA / SOL, Orca | `Hxw77h9fEx598afiiZunwHaX3vYu9UskDk9EpPNZp1mG` | 2026-11-10 00:45 to 2026-12-11 12:30 | 3000 | 29 | 0 | -28.0% | trades, net and drawdown match |
+| POPCAT | POPCAT / SOL, Raydium | `FRhB8L7Y9Qq41qZXYLtC2nw8An1RJfLLxRF2x9RwLLMo` | 2026-11-08 22:45 to 2026-12-11 12:30 | 3000 | 30 | 0 | -19.2% | trades, net and drawdown match |
+| RENDER | RENDER / SOL 0.25%, Raydium CLMM | `FZ8MJvdTPbp8juhtFCCzb7LsKunhexgzShGQ59SUJkNL` | 2026-11-08 09:00 to 2026-12-11 12:30 | 3000 | 25 | 0 | -24.9% | all five figures match |
 
 ### SOL: SOL / USDC on Orca
 
-Pool `Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE`. Window 2026-11-10 07:30 to 2026-12-11 12:45 UTC, 2998 candles. 24 trades, win rate 21%, average gross -0.37%, rule net -17.4%, buy-and-hold -29.7% in the proof table, largest drawdown 19.2%.
+Pool `Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE`. Window 2026-11-10 06:45 to 2026-12-11 12:30 UTC, 3000 candles. 24 trades, win rate 21%, average gross -0.37%, rule net -17.4%, buy-and-hold -31.6% in the proof table, largest drawdown 19.2%.
 
 | # | Entry, UTC | Exit, UTC | Held | Entry price | Exit price | Gross | Net | Exit | Gate |
 |---|---|---|---|---|---|---|---|---|---|
@@ -2349,7 +2359,7 @@ Pool `Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE`. Window 2026-11-10 07:30 to 
 
 ### JUP: JUP / SOL on Meteora
 
-Pool `C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg`. Window 2026-10-24 09:30 to 2026-12-11 12:30 UTC, 2998 candles. 27 trades, win rate 22%, average gross +0.12%, rule net -9.5%, buy-and-hold -33.4% in the proof table, largest drawdown 21.2%.
+Pool `C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg`. Window 2026-10-24 09:00 to 2026-12-11 12:30 UTC, 3000 candles. 27 trades, win rate 22%, average gross +0.12%, rule net -9.5%, buy-and-hold -33.6% in the proof table, largest drawdown 21.2%.
 
 | # | Entry, UTC | Exit, UTC | Held | Entry price | Exit price | Gross | Net | Exit | Gate |
 |---|---|---|---|---|---|---|---|---|---|
@@ -2383,7 +2393,7 @@ Pool `C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg`. Window 2026-10-24 09:30 to 
 
 ### BONK: Bonk / SOL on Orca
 
-Pool `5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9`. Window 2026-11-10 07:30 to 2026-12-11 12:45 UTC, 2998 candles. 24 trades, win rate 25%, average gross -0.30%, rule net -16.5%, buy-and-hold -31.5% in the proof table, largest drawdown 22.3%.
+Pool `5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9`. Window 2026-11-10 06:45 to 2026-12-11 12:30 UTC, 3000 candles. 24 trades, win rate 25%, average gross -0.30%, rule net -16.5%, buy-and-hold -33.6% in the proof table, largest drawdown 22.3%.
 
 | # | Entry, UTC | Exit, UTC | Held | Entry price | Exit price | Gross | Net | Exit | Gate |
 |---|---|---|---|---|---|---|---|---|---|
@@ -2414,7 +2424,7 @@ Pool `5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9`. Window 2026-11-10 07:30 to 
 
 ### WIF: $WIF / SOL on Raydium
 
-Pool `EP2ib6dYdEeqD8MfE2ezHCxX3kP3K2eLKkirfPm5eyMx`. Window 2026-11-06 21:45 to 2026-12-11 13:00 UTC, 2998 candles. 19 trades, win rate 26%, average gross +0.25%, rule net -3.9%, buy-and-hold -29.6% in the proof table, largest drawdown 13.7%.
+Pool `EP2ib6dYdEeqD8MfE2ezHCxX3kP3K2eLKkirfPm5eyMx`. Window 2026-11-06 20:30 to 2026-12-11 12:30 UTC, 3000 candles. 19 trades, win rate 26%, average gross +0.25%, rule net -3.9%, buy-and-hold -28.7% in the proof table, largest drawdown 13.7%.
 
 | # | Entry, UTC | Exit, UTC | Held | Entry price | Exit price | Gross | Net | Exit | Gate |
 |---|---|---|---|---|---|---|---|---|---|
@@ -2440,7 +2450,7 @@ Pool `EP2ib6dYdEeqD8MfE2ezHCxX3kP3K2eLKkirfPm5eyMx`. Window 2026-11-06 21:45 to 
 
 ### JTO: JTO / JitoSOL on Orca
 
-Pool `G2FiE1yn9N9ZJx5e1E2LxxMnHvb1H3hCuHLPfKJ98smA`. Window 2026-11-06 15:45 to 2026-12-11 12:45 UTC, 2998 candles. 33 trades, win rate 15%, average gross -1.18%, rule net -40.9%, buy-and-hold -56.5% in the proof table, largest drawdown 41.4%.
+Pool `G2FiE1yn9N9ZJx5e1E2LxxMnHvb1H3hCuHLPfKJ98smA`. Window 2026-11-06 15:00 to 2026-12-11 12:30 UTC, 3000 candles. 33 trades, win rate 15%, average gross -1.18%, rule net -40.9%, buy-and-hold -56.4% in the proof table, largest drawdown 41.4%.
 
 | # | Entry, UTC | Exit, UTC | Held | Entry price | Exit price | Gross | Net | Exit | Gate |
 |---|---|---|---|---|---|---|---|---|---|
@@ -2480,7 +2490,7 @@ Pool `G2FiE1yn9N9ZJx5e1E2LxxMnHvb1H3hCuHLPfKJ98smA`. Window 2026-11-06 15:45 to 
 
 ### RAY: RAY / USDC on Raydium
 
-Pool `6UmmUiYoBjSrhakAobJw8BvkmJtDVxaeBtbt7rxWo1mg`. Window 2026-11-08 23:45 to 2026-12-11 12:30 UTC, 2998 candles. 29 trades, win rate 28%, average gross -0.01%, rule net -12.8%, buy-and-hold -31.9% in the proof table, largest drawdown 18.7%.
+Pool `6UmmUiYoBjSrhakAobJw8BvkmJtDVxaeBtbt7rxWo1mg`. Window 2026-11-08 23:15 to 2026-12-11 12:30 UTC, 3000 candles. 29 trades, win rate 28%, average gross -0.01%, rule net -12.8%, buy-and-hold -31.4% in the proof table, largest drawdown 18.7%.
 
 | # | Entry, UTC | Exit, UTC | Held | Entry price | Exit price | Gross | Net | Exit | Gate |
 |---|---|---|---|---|---|---|---|---|---|
@@ -2516,7 +2526,7 @@ Pool `6UmmUiYoBjSrhakAobJw8BvkmJtDVxaeBtbt7rxWo1mg`. Window 2026-11-08 23:45 to 
 
 ### PYTH: PYTH / SOL 0.25% on Raydium CLMM
 
-Pool `9n3dSLrERZQp95dHXywft7xV8D8xnGFLaUHtEhQVaXaC`. Window 2026-11-08 01:30 to 2026-12-11 13:00 UTC, 2998 candles. 24 trades, win rate 25%, average gross -0.13%, rule net -12.9%, buy-and-hold -34.6% in the proof table, largest drawdown 16.4%.
+Pool `9n3dSLrERZQp95dHXywft7xV8D8xnGFLaUHtEhQVaXaC`. Window 2026-11-08 00:15 to 2026-12-11 12:30 UTC, 3000 candles. 24 trades, win rate 25%, average gross -0.13%, rule net -12.9%, buy-and-hold -34.4% in the proof table, largest drawdown 16.4%.
 
 | # | Entry, UTC | Exit, UTC | Held | Entry price | Exit price | Gross | Net | Exit | Gate |
 |---|---|---|---|---|---|---|---|---|---|
@@ -2547,7 +2557,7 @@ Pool `9n3dSLrERZQp95dHXywft7xV8D8xnGFLaUHtEhQVaXaC`. Window 2026-11-08 01:30 to 
 
 ### ORCA: ORCA / SOL on Orca
 
-Pool `Hxw77h9fEx598afiiZunwHaX3vYu9UskDk9EpPNZp1mG`. Window 2026-11-10 02:00 to 2026-12-11 13:00 UTC, 2998 candles. 29 trades, win rate 14%, average gross -0.70%, rule net -28.0%, buy-and-hold -25.0% in the proof table, largest drawdown 28.0%.
+Pool `Hxw77h9fEx598afiiZunwHaX3vYu9UskDk9EpPNZp1mG`. Window 2026-11-10 00:45 to 2026-12-11 12:30 UTC, 3000 candles. 29 trades, win rate 14%, average gross -0.70%, rule net -28.0%, buy-and-hold -24.8% in the proof table, largest drawdown 28.0%.
 
 | # | Entry, UTC | Exit, UTC | Held | Entry price | Exit price | Gross | Net | Exit | Gate |
 |---|---|---|---|---|---|---|---|---|---|
@@ -2583,7 +2593,7 @@ Pool `Hxw77h9fEx598afiiZunwHaX3vYu9UskDk9EpPNZp1mG`. Window 2026-11-10 02:00 to 
 
 ### POPCAT: POPCAT / SOL on Raydium
 
-Pool `FRhB8L7Y9Qq41qZXYLtC2nw8An1RJfLLxRF2x9RwLLMo`. Window 2026-11-08 23:45 to 2026-12-11 12:45 UTC, 2998 candles. 30 trades, win rate 20%, average gross -0.28%, rule net -19.2%, buy-and-hold -27.9% in the proof table, largest drawdown 19.2%.
+Pool `FRhB8L7Y9Qq41qZXYLtC2nw8An1RJfLLxRF2x9RwLLMo`. Window 2026-11-08 22:45 to 2026-12-11 12:30 UTC, 3000 candles. 30 trades, win rate 20%, average gross -0.28%, rule net -19.2%, buy-and-hold -27.4% in the proof table, largest drawdown 19.2%.
 
 | # | Entry, UTC | Exit, UTC | Held | Entry price | Exit price | Gross | Net | Exit | Gate |
 |---|---|---|---|---|---|---|---|---|---|
@@ -2620,7 +2630,7 @@ Pool `FRhB8L7Y9Qq41qZXYLtC2nw8An1RJfLLxRF2x9RwLLMo`. Window 2026-11-08 23:45 to 
 
 ### RENDER: RENDER / SOL 0.25% on Raydium CLMM
 
-Pool `FZ8MJvdTPbp8juhtFCCzb7LsKunhexgzShGQ59SUJkNL`. Window 2026-11-08 09:30 to 2026-12-11 12:30 UTC, 2998 candles. 25 trades, win rate 24%, average gross -0.73%, rule net -24.9%, buy-and-hold -30.5% in the proof table, largest drawdown 24.9%.
+Pool `FZ8MJvdTPbp8juhtFCCzb7LsKunhexgzShGQ59SUJkNL`. Window 2026-11-08 09:00 to 2026-12-11 12:30 UTC, 3000 candles. 25 trades, win rate 24%, average gross -0.73%, rule net -24.9%, buy-and-hold -30.3% in the proof table, largest drawdown 24.9%.
 
 | # | Entry, UTC | Exit, UTC | Held | Entry price | Exit price | Gross | Net | Exit | Gate |
 |---|---|---|---|---|---|---|---|---|---|
@@ -3336,11 +3346,11 @@ Ambertick dibangun berdasarkan pengamatan itu. Selama sebulan dari 10 November h
 
 | Approach | Average result per token |
 |---|---|
-| Holding the token for the whole month | −33.1% |
+| Holding the token for the whole month | −33.2% |
 | The raw three-candle rule, 0.2% cost per swap side | −18.6% |
 | The same rule with Ambertick's cost check | −1.3% |
 
-Aturan tersebut tidak menghasilkan uang pada bulan itu. Tidak ada strategi long‑only yang berhasil, karena kesepuluh token tersebut turun antara 25% dan 56.5%. Apa yang dilakukan cost check adalah menolak 254 dari 264 trade karena pergerakan sebelum mereka belum menutupi biaya swap, dan penolakan itu menyelamatkan sebagian besar kerugian yang diberikan aturan mentah. Halaman landing menyatakan dengan jelas: bulan lalu, tidak melakukan apa‑apa adalah trade yang menang.
+Aturan tersebut tidak menghasilkan uang pada bulan itu. Tidak ada strategi long‑only yang berhasil, karena kesepuluh token tersebut turun antara 24.8% dan 56.4%. Apa yang dilakukan cost check adalah menolak 254 dari 264 trade karena pergerakan sebelum mereka belum menutupi biaya swap, dan penolakan itu menyelamatkan sebagian besar kerugian yang diberikan aturan mentah. Halaman landing menyatakan dengan jelas: bulan lalu, tidak melakukan apa‑apa adalah trade yang menang.
 
 Bagian yang menarik bagi trader bukanlah judulnya. Yang penting adalah pemeriksaan ini murah untuk dihitung, hanya menggunakan informasi yang ada pada saat setiap perdagangan, dan dapat ditampilkan di layar sebelum Anda mengklik apa pun: biaya round‑trip langsung dari quote Jupiter di samping pergerakan rata‑rata yang ditangkap pola pada pool tersebut.
 
@@ -3377,7 +3387,7 @@ Halaman dashboard **Paper run** (`/app/paper`) membaca branch itu langsung dan m
 
 ## Uji 31 hari
 
-Angka‑angka pada halaman landing, dalam video, dan di README ini semua berasal dari satu skrip, `scripts/proof.mjs`, yang ditulis ke `data/proof.json`. Siapa pun yang memiliki kunci API CoinGecko dapat menjalankannya kembali dengan `npm run proof`. Jendela bergerak sesuai tanggal Anda menjalankannya, sehingga angka Anda akan berbeda dari yang di bawah; metodenya tidak akan berubah.
+Angka di halaman landing, deck, video, dan README ini berasal dari satu jendela tetap: 3.000 candle 15 menit yang sudah tutup per token, berakhir 11 Desember 2026 12:45 UTC, pool yang tercantum di bawah, dan **biaya 0,2% per sisi (0,4% pulang-pergi)**. Aplikasi live mengembalikan angka yang sama: `GET https://ambertick.vercel.app/api/backtest` (sepuluh token dan rata-ratanya) atau `?symbol=WIF` untuk satu token. Siapa pun yang punya kunci API CoinGecko bisa membangunnya ulang dengan `npm run proof`, yang memakai jendela yang sama dan menulis `data/proof.json`.
 
 ### Method
 
@@ -3386,7 +3396,7 @@ Angka‑angka pada halaman landing, dalam video, dan di README ini semua berasal
 | Tokens | SOL, JUP, BONK, WIF, JTO, RAY, PYTH, ORCA, POPCAT, RENDER | Sepuluh token Solana likuid meliputi mayor, DeFi, dan meme coin |
 | Pool | Untuk setiap token, pool pertama dari CoinGecko's `tokens/{mint}/pools` yang token dasarnya adalah token itu sendiri; pool pertama secara keseluruhan jika tidak ada yang cocok | Pool terdalam adalah tempat swap ritel sebenarnya akan mengarahkan sebagian besar ukuran order |
 | Candles | OHLCV 15‑menit dari endpoint on‑chain CoinGecko, `aggregate=15`, `currency=usd`, `token={mint}` | Perdagangan DEX di Solana, dipatok dalam USD untuk token, bukan untuk pasangnya |
-| History | 3 halaman masing‑masing 1,000 candle, dipaginasi mundur dengan `before_timestamp`, de‑duplikasi berdasarkan timestamp dan diurutkan | 2,998 candle per token, sekitar 31 hari pada pool tanpa celah |
+| History | Halaman 1.000 candle dipaginasi mundur dari 11 Des 2026 12:45 UTC dengan `before_timestamp`, de-duplikasi berdasarkan timestamp, diurutkan, 3.000 candle tutup terakhir disimpan | 3.000 candle per token, sekitar 31 hari pada pool tanpa celah |
 | Cost | 0.2% per sisi swap, tetap | Angka tetap membuat sepuluh token dapat dibandingkan; aplikasi live menggunakan biaya Jupiter yang terukur |
 | Entry | Open candle setelah BUY | Tanpa look‑ahead: candle sinyal telah ditutup sebelum order ada |
 | Exit | Open candle setelah SELL, atau stop | Aturan yang sama pada saat keluar |
@@ -3395,7 +3405,7 @@ Angka‑angka pada halaman landing, dalam video, dan di README ini semua berasal
 | Cost check | Walk‑forward: BUY hanya diambil jika setidaknya 3 trade sebelumnya pada pool yang sama telah ditutup sebelumnya dan rata‑rata pergerakan sebelum biaya lebih besar daripada round trip, 0.4% | Tidak menggunakan informasi dari masa depan |
 | Parameters | EMA 9 dan 21, MACD 12, 26 dan 9, ADX 14 dengan ambang datar 20, ATR 14 | Ditentukan sebelum backtest, tidak dicari untuk hasil terbaik |
 
-`data/proof.json` dihasilkan pada 11 Desember 2026 pukul 12:45 UTC. Untuk sebagian besar pool jendela berjalan dari 10 November hingga 11 Desember 2026. CoinGecko menghilangkan interval 15‑menit tanpa perdagangan, sehingga pada pool tipis 2,998 candle yang sama tersebar lebih banyak hari; pool JUP di Meteora mencakup 48.1 hari.
+Jendela berakhir 11 Desember 2026 pukul 12:45 UTC. Untuk sebagian besar pool jendela mulai 10 November 2026. CoinGecko menghilangkan interval 15 menit tanpa perdagangan, sehingga pada pool tipis 3.000 candle yang sama tersebar lebih banyak hari; pool JUP di Meteora mencakup 48.1 hari. Pada WIF cost check memperburuk hasil: −3,9% tanpa cek, −7,7% dengan cek.
 
 ### Results per token
 
@@ -3403,17 +3413,17 @@ Angka‑angka pada halaman landing, dalam video, dan di README ini semua berasal
 
 | Token | Pool (DEX) | Likuiditas (USD) | Hari | Perdagangan | win rate | Rule alone | Holding | Worst drop, rule | Average move before costs | Check: taken / skipped | With check | Skipped would have made |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| SOL | SOL / USDC (Orca) | 14,173,142 | 31.2 | 24 | 21% | −17.4% | −29.7% | 19.2% | −0.37% | 0 / 24 | 0.0% | −17.4% |
-| JUP | JUP / SOL (Meteora) | 1,326,123 | 48.1 | 27 | 22% | −9.5% | −33.4% | 21.2% | +0.12% | 0 / 27 | 0.0% | −9.5% |
-| BONK | Bonk / SOL (Orca) | 180,609 | 31.2 | 24 | 25% | −16.5% | −31.5% | 22.3% | −0.30% | 0 / 24 | 0.0% | −16.5% |
-| WIF | $WIF / SOL (Raydium) | 3,244,557 | 34.6 | 19 | 26% | −3.9% | −29.6% | 13.7% | +0.25% | 5 / 14 | −7.7% | +4.1% |
-| JTO | JTO / JitoSOL (Orca) | 457,293 | 34.9 | 33 | 15% | −40.9% | −56.5% | 41.4% | −1.18% | 0 / 33 | 0.0% | −40.9% |
-| RAY | RAY / USDC (Raydium) | 5,228,351 | 32.5 | 29 | 28% | −12.8% | −31.9% | 18.7% | −0.01% | 0 / 29 | 0.0% | −12.8% |
-| PYTH | PYTH / SOL 0.25% (Raydium CLMM) | 247,857 | 33.5 | 24 | 25% | −12.9% | −34.6% | 16.4% | −0.13% | 5 / 19 | −5.4% | −7.8% |
-| ORCA | ORCA / SOL (Orca) | 342,625 | 31.5 | 29 | 14% | −28.0% | −25.0% | 28.0% | −0.70% | 0 / 29 | 0.0% | −28.0% |
-| POPCAT | POPCAT / SOL (Raydium) | 1,940,191 | 32.6 | 30 | 20% | −19.2% | −27.9% | 19.2% | −0.29% | 0 / 30 | 0.0% | −19.2% |
-| RENDER | RENDER / SOL 0.25% (Raydium CLMM) | 226,758 | 33.1 | 25 | 24% | −24.9% | −30.5% | 24.9% | −0.73% | 0 / 25 | 0.0% | −24.9% |
-| **Average of 10** | | | | **26.4** | **22%** | **−18.6%** | **−33.1%** | **22.5%** | **−0.33%** | **10 / 254 in total** | **−1.3%** | |
+| SOL | SOL / USDC (Orca) | 14,173,142 | 31.2 | 24 | 21% | −17.4% | −31.6% | 19.2% | −0.37% | 0 / 24 | 0.0% | −17.4% |
+| JUP | JUP / SOL (Meteora) | 1,326,123 | 48.1 | 27 | 22% | −9.5% | −33.6% | 21.2% | +0.12% | 0 / 27 | 0.0% | −9.5% |
+| BONK | Bonk / SOL (Orca) | 180,609 | 31.2 | 24 | 25% | −16.5% | −33.6% | 22.3% | −0.30% | 0 / 24 | 0.0% | −16.5% |
+| WIF | $WIF / SOL (Raydium) | 3,244,557 | 34.7 | 19 | 26% | −3.9% | −28.7% | 13.7% | +0.25% | 5 / 14 | −7.7% | +4.1% |
+| JTO | JTO / JitoSOL (Orca) | 457,293 | 34.9 | 33 | 15% | −40.9% | −56.4% | 41.4% | −1.18% | 0 / 33 | 0.0% | −40.9% |
+| RAY | RAY / USDC (Raydium) | 5,228,351 | 32.6 | 29 | 28% | −12.8% | −31.4% | 18.7% | −0.01% | 0 / 29 | 0.0% | −12.8% |
+| PYTH | PYTH / SOL 0.25% (Raydium CLMM) | 247,857 | 33.5 | 24 | 25% | −12.9% | −34.4% | 16.4% | −0.13% | 5 / 19 | −5.4% | −7.8% |
+| ORCA | ORCA / SOL (Orca) | 342,625 | 31.5 | 29 | 14% | −28.0% | −24.8% | 28.0% | −0.70% | 0 / 29 | 0.0% | −28.0% |
+| POPCAT | POPCAT / SOL (Raydium) | 1,940,191 | 32.6 | 30 | 20% | −19.2% | −27.4% | 19.2% | −0.29% | 0 / 30 | 0.0% | −19.2% |
+| RENDER | RENDER / SOL 0.25% (Raydium CLMM) | 226,758 | 33.1 | 25 | 24% | −24.9% | −30.3% | 24.9% | −0.73% | 0 / 25 | 0.0% | −24.9% |
+| **Average of 10** | | | | **26.4** | **22%** | **−18.6%** | **−33.2%** | **22.5%** | **−0.33%** | **10 / 254 in total** | **−1.3%** | |
 
 Rata‑rata tersebut merupakan rata‑rata sederhana dari sepuluh token, bukan portofolio. Sebuah portofolio yang membagi uang secara merata ke sepuluh pool dan melakukan rebalancing akan menghasilkan angka yang sedikit berbeda.
 
@@ -3423,12 +3433,12 @@ Rata‑rata tersebut merupakan rata‑rata sederhana dari sepuluh token, bukan p
 - **JUP.** One of only two tokens where the average move before costs was positive, +0.12%. That is still far below a 0.4% round trip, so the check skipped all 27 trades and the rule's −9.5% never happened. The Meteora pool has gaps, which is why 2,998 candles cover 48.1 days.
 - **BONK.** The thinnest pool of the ten, 181 thousand USD. On a pool this size the live Jupiter cost for 250 USDC is usually higher than the 0.2% used in the test, so the real result of trading it would have been worse than −16.5%.
 - **WIF.** The month the check was wrong, and the page says so. Early WIF trades averaged more than the round trip, so the check let 5 trades through. Those 5 lost 7.7% together, while the raw rule over all 19 trades lost only 3.9%. The 14 trades it refused would have made +4.1%. The check is a filter on cost. It does not predict the next trade.
-- **JTO.** The worst month in the set: holding lost 56.5%, the rule lost 40.9% over 33 trades with a 15% win rate and a 41.4% worst drop. The pool pairs JTO with JitoSOL, so part of the move on the chart is the price of staked SOL.
+- **JTO.** The worst month in the set: holding lost 56.4%, the rule lost 40.9% over 33 trades with a 15% win rate and a 41.4% worst drop. The pool pairs JTO with JitoSOL, so part of the move on the chart is the price of staked SOL.
 - **RAY.** An average move before costs of −0.01%. The pattern caught nothing at all, and each of the 29 round trips paid the swap cost for it.
 - **PYTH.** The second token where the check took trades: 5 taken for −5.4%. Here the check still helped against the raw rule (−12.9%), and the 19 trades it refused would have lost 7.8% more.
-- **ORCA.** The one token where the raw rule did worse than holding: −28.0% against −25.0%, with a 14% win rate. A rule that trades 29 times in a falling month adds its costs to the fall.
+- **ORCA.** The one token where the raw rule did worse than holding: −28.0% against −24.8%, with a 14% win rate. A rule that trades 29 times in a falling month adds its costs to the fall.
 - **POPCAT.** 30 trades, 20% wins, −19.2% against −27.9% for holding.
-- **RENDER.** −24.9% for the rule against −30.5% for holding, with an average move before costs of −0.73%.
+- **RENDER.** −24.9% for the rule against −30.3% for holding, with an average move before costs of −0.73%.
 
 ### Apa yang tidak ditunjukkan oleh tes
 
@@ -3911,7 +3921,7 @@ https://ambertick.vercel.app adalah satu halaman yang menjelaskan ide tersebut d
 | Part | Apa yang ditampilkan | Dari mana data berasal |
 |---|---|---|
 | Header | Logo, tautan ke Dashboard, Proof, How it works, Receipts, Run it yourself, pemilih bahasa, saklar terang dan gelap, serta tombol wallet | Static |
-| Hero | Judul utama "Most trade signals deserve a skip.", satu paragraf tentang apa yang dilakukan Ambertick, tombol **Open the dashboard** dan **See the 31-day test**, serta tiga angka: holding 10 tokens −33.1%, raw 3-candle rule −18.6%, rule with Ambertick's cost check −1.3% | `data/proof.json` |
+| Hero | Judul utama "Most trade signals deserve a skip.", satu paragraf tentang apa yang dilakukan Ambertick, tombol **Open the dashboard** dan **See the 31-day test**, serta tiga angka: holding 10 tokens −33.2%, raw 3-candle rule −18.6%, rule with Ambertick's cost check −1.3% | `data/proof.json` |
 | Live card | SOL saat ini: pool dan DEX, harga, hitung mundur ke candle berikutnya, grafik 56 candle terakhir dalam hijau, merah, dan amber, stempel verdict untuk candle tertutup terakhir, tiga titik pola, alasan, dan biaya round‑trip dari swap 250 USD dengan rute Jupiter | `GET /api/signal?symbol=SOL&view=56` |
 | Ticker | Semua sepuluh token berputar: held, rule, Ambertick | `data/proof.json` |
 | Proof (`#proof`) | "Last month, sitting out was the winning trade.": tabel lengkap untuk sepuluh token dan catatan tentang WIF, bulan ketika pengecekan salah | `data/proof.json` |
@@ -5115,7 +5125,7 @@ Ini adalah batasan yang diketahui dari versi saat ini. Mereka dituliskan agar ti
 
 ### The rule and the test
 
-- **The rule lost money in the test window.** Selama 31 hari bukti, semua sepuluh token turun, antara 25.0% (ORCA) dan 56.5% (JTO). Aturan tiga‑candle kehilangan lebih sedikit daripada buy-and-hold pada setiap token kecuali ORCA, tetapi tetap kehilangan: antara 3.9% dan 40.9% sebelum gate. gate biaya membuat kerugian lebih kecil dengan tidak terlibat, dan pada SOL ia SKIP semua 24 trade. Ini adalah hasil yang jujur, dan ditampilkan di situs web.
+- **The rule lost money in the test window.** Selama 31 hari bukti, semua sepuluh token turun, antara 24.8% (ORCA) dan 56.4% (JTO). Aturan tiga‑candle kehilangan lebih sedikit daripada buy-and-hold pada setiap token kecuali ORCA, tetapi tetap kehilangan: antara 3.9% dan 40.9% sebelum gate. gate biaya membuat kerugian lebih kecil dengan tidak terlibat, dan pada SOL ia SKIP semua 24 trade. Ini adalah hasil yang jujur, dan ditampilkan di situs web.
 - **One window is not a track record.** 31 hari candle 15‑menit kira‑kira 3,000 candle per token. Bulan yang berbeda, terutama yang naik, dapat memberikan angka yang berbeda. Tes dapat dijalankan kembali kapan saja dengan `npm run proof`.
 - **Long only, spot only.** Aturan membeli dan menjual token itu sendiri. Ia tidak dapat menghasilkan profit dari pasar yang turun, hanya dapat menahan diri.
 - **Fills are modelled.** backtest mengisi pada open candle berikutnya. Sebuah stop mengisi pada harga stop, atau pada open berikutnya jika pasar melompati harga tersebut. Urutan harga di dalam sebuah candle tidak diketahui, sehingga candle yang menyentuh baik stop maupun sinyal jual dihitung sebagai jual.
@@ -5315,7 +5325,7 @@ Setiap candle yang telah ditutup diwarnai hijau, merah, atau amber berdasarkan d
 Amber adalah tempat momentum berhenti di dalam tren. Membeli pada jeda tersebut alih‑alih pada candle hijau ketiga menghindari membayar puncak lonjakan. Apakah ini menguntungkan tergantung pada pasar, yang diukur oleh backtest dan pemeriksaan biaya.
 
 **Did the rule make money in the test?**
-Tidak. Dalam 31 hari pengujian, setiap token turun antara 25.0% hingga 56.5%. Aturan kehilangan lebih sedikit dibandingkan buy‑and‑hold pada sembilan dari sepuluh token, tetapi tetap merugi. Gate biaya membuat kerugian lebih kecil dengan tidak melakukan perdagangan. Semua ini ada di situs web dan di [Uji 31 hari](#uji-31-hari).
+Tidak. Dalam 31 hari pengujian, setiap token turun antara 24.8% hingga 56.4%. Aturan kehilangan lebih sedikit dibandingkan buy‑and‑hold pada sembilan dari sepuluh token, tetapi tetap merugi. Gate biaya membuat kerugian lebih kecil dengan tidak melakukan perdagangan. Semua ini ada di situs web dan di [Uji 31 hari](#uji-31-hari).
 
 **Then why would anyone use it?**
 Karena ia memberi tahu Anda kapan tidak harus berdagang. Sinyal yang mengetahui biaya sendiri akan melewatkan perdagangan yang akan kalah karena fee dan dampak harga. Pada bulan yang turun, hasil terbaik adalah kehilangan lebih sedikit, dan gate melakukan itu. Pada bulan yang naik, aturan yang sama membiarkan pola menguntungkan lewat.
@@ -5515,7 +5525,7 @@ Dates are UTC.
 
 | What | Source | Notes |
 |---|---|---|
-| Pools and 15-minute candles | [CoinGecko API](https://www.coingecko.com/en/api), on-chain endpoints | Footer situs web dan menu dasbor keduanya menyatakan "Price and candle data by CoinGecko" dengan tautan |
+| Pools and 15-minute candles | [CoinGecko API](https://www.coingecko.com/en/api), on-chain endpoints | Setiap layar yang menampilkan data memuat "On-chain data provided by GeckoTerminal" dengan tautan ke https://www.geckoterminal.com dan "Powered by Coingecko API" dengan tautan ke https://www.coingecko.com/en/api/: footer situs, menu dasbor, tabel bukti di landing, dan setiap slide deck |
 | Swap quotes, routes and transactions | [Jupiter](https://jup.ag), `lite-api.jup.ag/swap/v1` | Quotes price each signal; swaps are built for your wallet |
 | Transaction simulation | Solana mainnet RPC | `https://api.mainnet-beta.solana.com` unless `SOLANA_MAINNET_RPC` is set |
 | Receipts | Solana devnet and the SPL Memo program | `https://api.devnet.solana.com` unless `SOLANA_DEVNET_RPC` is set |
@@ -5553,20 +5563,20 @@ Cara membaca kolom:
 
 | Token | Pool | Alamat pool | Jendela, UTC | Candle | Trade | Diambil gate | Bersih aturan | Cek |
 |---|---|---|---|---|---|---|---|---|
-| SOL | SOL / USDC, Orca | `Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE` | 2026-11-10 07:30 sampai 2026-12-11 12:45 | 2998 | 24 | 0 | -17.4% | trade, bersih, dan drawdown sama |
-| JUP | JUP / SOL, Meteora | `C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg` | 2026-10-24 09:30 sampai 2026-12-11 12:30 | 2998 | 27 | 0 | -9.5% | trade, bersih, dan drawdown sama |
-| BONK | Bonk / SOL, Orca | `5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9` | 2026-11-10 07:30 sampai 2026-12-11 12:45 | 2998 | 24 | 0 | -16.5% | trade, bersih, dan drawdown sama |
-| WIF | $WIF / SOL, Raydium | `EP2ib6dYdEeqD8MfE2ezHCxX3kP3K2eLKkirfPm5eyMx` | 2026-11-06 21:45 sampai 2026-12-11 13:00 | 2998 | 19 | 5 | -3.9% | trade, bersih, dan drawdown sama |
-| JTO | JTO / JitoSOL, Orca | `G2FiE1yn9N9ZJx5e1E2LxxMnHvb1H3hCuHLPfKJ98smA` | 2026-11-06 15:45 sampai 2026-12-11 12:45 | 2998 | 33 | 0 | -40.9% | trade, bersih, dan drawdown sama |
-| RAY | RAY / USDC, Raydium | `6UmmUiYoBjSrhakAobJw8BvkmJtDVxaeBtbt7rxWo1mg` | 2026-11-08 23:45 sampai 2026-12-11 12:30 | 2998 | 29 | 0 | -12.8% | trade, bersih, dan drawdown sama |
-| PYTH | PYTH / SOL 0.25%, Raydium CLMM | `9n3dSLrERZQp95dHXywft7xV8D8xnGFLaUHtEhQVaXaC` | 2026-11-08 01:30 sampai 2026-12-11 13:00 | 2998 | 24 | 5 | -12.9% | kelima angka sama |
-| ORCA | ORCA / SOL, Orca | `Hxw77h9fEx598afiiZunwHaX3vYu9UskDk9EpPNZp1mG` | 2026-11-10 02:00 sampai 2026-12-11 13:00 | 2998 | 29 | 0 | -28.0% | trade, bersih, dan drawdown sama |
-| POPCAT | POPCAT / SOL, Raydium | `FRhB8L7Y9Qq41qZXYLtC2nw8An1RJfLLxRF2x9RwLLMo` | 2026-11-08 23:45 sampai 2026-12-11 12:45 | 2998 | 30 | 0 | -19.2% | trade, bersih, dan drawdown sama |
-| RENDER | RENDER / SOL 0.25%, Raydium CLMM | `FZ8MJvdTPbp8juhtFCCzb7LsKunhexgzShGQ59SUJkNL` | 2026-11-08 09:30 sampai 2026-12-11 12:30 | 2998 | 25 | 0 | -24.9% | kelima angka sama |
+| SOL | SOL / USDC, Orca | `Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE` | 2026-11-10 06:45 sampai 2026-12-11 12:30 | 3000 | 24 | 0 | -17.4% | trade, bersih, dan drawdown sama |
+| JUP | JUP / SOL, Meteora | `C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg` | 2026-10-24 09:00 sampai 2026-12-11 12:30 | 3000 | 27 | 0 | -9.5% | trade, bersih, dan drawdown sama |
+| BONK | Bonk / SOL, Orca | `5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9` | 2026-11-10 06:45 sampai 2026-12-11 12:30 | 3000 | 24 | 0 | -16.5% | trade, bersih, dan drawdown sama |
+| WIF | $WIF / SOL, Raydium | `EP2ib6dYdEeqD8MfE2ezHCxX3kP3K2eLKkirfPm5eyMx` | 2026-11-06 20:30 sampai 2026-12-11 12:30 | 3000 | 19 | 5 | -3.9% | trade, bersih, dan drawdown sama |
+| JTO | JTO / JitoSOL, Orca | `G2FiE1yn9N9ZJx5e1E2LxxMnHvb1H3hCuHLPfKJ98smA` | 2026-11-06 15:00 sampai 2026-12-11 12:30 | 3000 | 33 | 0 | -40.9% | trade, bersih, dan drawdown sama |
+| RAY | RAY / USDC, Raydium | `6UmmUiYoBjSrhakAobJw8BvkmJtDVxaeBtbt7rxWo1mg` | 2026-11-08 23:15 sampai 2026-12-11 12:30 | 3000 | 29 | 0 | -12.8% | trade, bersih, dan drawdown sama |
+| PYTH | PYTH / SOL 0.25%, Raydium CLMM | `9n3dSLrERZQp95dHXywft7xV8D8xnGFLaUHtEhQVaXaC` | 2026-11-08 00:15 sampai 2026-12-11 12:30 | 3000 | 24 | 5 | -12.9% | kelima angka sama |
+| ORCA | ORCA / SOL, Orca | `Hxw77h9fEx598afiiZunwHaX3vYu9UskDk9EpPNZp1mG` | 2026-11-10 00:45 sampai 2026-12-11 12:30 | 3000 | 29 | 0 | -28.0% | trade, bersih, dan drawdown sama |
+| POPCAT | POPCAT / SOL, Raydium | `FRhB8L7Y9Qq41qZXYLtC2nw8An1RJfLLxRF2x9RwLLMo` | 2026-11-08 22:45 sampai 2026-12-11 12:30 | 3000 | 30 | 0 | -19.2% | trade, bersih, dan drawdown sama |
+| RENDER | RENDER / SOL 0.25%, Raydium CLMM | `FZ8MJvdTPbp8juhtFCCzb7LsKunhexgzShGQ59SUJkNL` | 2026-11-08 09:00 sampai 2026-12-11 12:30 | 3000 | 25 | 0 | -24.9% | kelima angka sama |
 
 ### SOL: SOL / USDC di Orca
 
-Pool `Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE`. Jendela 2026-11-10 07:30 sampai 2026-12-11 12:45 UTC, 2998 candle. 24 trade, win rate 21%, rata-rata kotor -0.37%, bersih aturan -17.4%, buy-and-hold -29.7% di tabel proof, drawdown terbesar 19.2%.
+Pool `Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE`. Jendela 2026-11-10 06:45 sampai 2026-12-11 12:30 UTC, 3000 candle. 24 trade, win rate 21%, rata-rata kotor -0.37%, bersih aturan -17.4%, buy-and-hold -31.6% di tabel proof, drawdown terbesar 19.2%.
 
 | # | Masuk, UTC | Keluar, UTC | Lama | Harga masuk | Harga keluar | Kotor | Bersih | Sebab keluar | Gate |
 |---|---|---|---|---|---|---|---|---|---|
@@ -5597,7 +5607,7 @@ Pool `Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE`. Jendela 2026-11-10 07:30 sa
 
 ### JUP: JUP / SOL di Meteora
 
-Pool `C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg`. Jendela 2026-10-24 09:30 sampai 2026-12-11 12:30 UTC, 2998 candle. 27 trade, win rate 22%, rata-rata kotor +0.12%, bersih aturan -9.5%, buy-and-hold -33.4% di tabel proof, drawdown terbesar 21.2%.
+Pool `C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg`. Jendela 2026-10-24 09:00 sampai 2026-12-11 12:30 UTC, 3000 candle. 27 trade, win rate 22%, rata-rata kotor +0.12%, bersih aturan -9.5%, buy-and-hold -33.6% di tabel proof, drawdown terbesar 21.2%.
 
 | # | Masuk, UTC | Keluar, UTC | Lama | Harga masuk | Harga keluar | Kotor | Bersih | Sebab keluar | Gate |
 |---|---|---|---|---|---|---|---|---|---|
@@ -5631,7 +5641,7 @@ Pool `C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg`. Jendela 2026-10-24 09:30 sa
 
 ### BONK: Bonk / SOL di Orca
 
-Pool `5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9`. Jendela 2026-11-10 07:30 sampai 2026-12-11 12:45 UTC, 2998 candle. 24 trade, win rate 25%, rata-rata kotor -0.30%, bersih aturan -16.5%, buy-and-hold -31.5% di tabel proof, drawdown terbesar 22.3%.
+Pool `5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9`. Jendela 2026-11-10 06:45 sampai 2026-12-11 12:30 UTC, 3000 candle. 24 trade, win rate 25%, rata-rata kotor -0.30%, bersih aturan -16.5%, buy-and-hold -33.6% di tabel proof, drawdown terbesar 22.3%.
 
 | # | Masuk, UTC | Keluar, UTC | Lama | Harga masuk | Harga keluar | Kotor | Bersih | Sebab keluar | Gate |
 |---|---|---|---|---|---|---|---|---|---|
@@ -5662,7 +5672,7 @@ Pool `5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9`. Jendela 2026-11-10 07:30 sa
 
 ### WIF: $WIF / SOL di Raydium
 
-Pool `EP2ib6dYdEeqD8MfE2ezHCxX3kP3K2eLKkirfPm5eyMx`. Jendela 2026-11-06 21:45 sampai 2026-12-11 13:00 UTC, 2998 candle. 19 trade, win rate 26%, rata-rata kotor +0.25%, bersih aturan -3.9%, buy-and-hold -29.6% di tabel proof, drawdown terbesar 13.7%.
+Pool `EP2ib6dYdEeqD8MfE2ezHCxX3kP3K2eLKkirfPm5eyMx`. Jendela 2026-11-06 20:30 sampai 2026-12-11 12:30 UTC, 3000 candle. 19 trade, win rate 26%, rata-rata kotor +0.25%, bersih aturan -3.9%, buy-and-hold -28.7% di tabel proof, drawdown terbesar 13.7%.
 
 | # | Masuk, UTC | Keluar, UTC | Lama | Harga masuk | Harga keluar | Kotor | Bersih | Sebab keluar | Gate |
 |---|---|---|---|---|---|---|---|---|---|
@@ -5688,7 +5698,7 @@ Pool `EP2ib6dYdEeqD8MfE2ezHCxX3kP3K2eLKkirfPm5eyMx`. Jendela 2026-11-06 21:45 sa
 
 ### JTO: JTO / JitoSOL di Orca
 
-Pool `G2FiE1yn9N9ZJx5e1E2LxxMnHvb1H3hCuHLPfKJ98smA`. Jendela 2026-11-06 15:45 sampai 2026-12-11 12:45 UTC, 2998 candle. 33 trade, win rate 15%, rata-rata kotor -1.18%, bersih aturan -40.9%, buy-and-hold -56.5% di tabel proof, drawdown terbesar 41.4%.
+Pool `G2FiE1yn9N9ZJx5e1E2LxxMnHvb1H3hCuHLPfKJ98smA`. Jendela 2026-11-06 15:00 sampai 2026-12-11 12:30 UTC, 3000 candle. 33 trade, win rate 15%, rata-rata kotor -1.18%, bersih aturan -40.9%, buy-and-hold -56.4% di tabel proof, drawdown terbesar 41.4%.
 
 | # | Masuk, UTC | Keluar, UTC | Lama | Harga masuk | Harga keluar | Kotor | Bersih | Sebab keluar | Gate |
 |---|---|---|---|---|---|---|---|---|---|
@@ -5728,7 +5738,7 @@ Pool `G2FiE1yn9N9ZJx5e1E2LxxMnHvb1H3hCuHLPfKJ98smA`. Jendela 2026-11-06 15:45 sa
 
 ### RAY: RAY / USDC di Raydium
 
-Pool `6UmmUiYoBjSrhakAobJw8BvkmJtDVxaeBtbt7rxWo1mg`. Jendela 2026-11-08 23:45 sampai 2026-12-11 12:30 UTC, 2998 candle. 29 trade, win rate 28%, rata-rata kotor -0.01%, bersih aturan -12.8%, buy-and-hold -31.9% di tabel proof, drawdown terbesar 18.7%.
+Pool `6UmmUiYoBjSrhakAobJw8BvkmJtDVxaeBtbt7rxWo1mg`. Jendela 2026-11-08 23:15 sampai 2026-12-11 12:30 UTC, 3000 candle. 29 trade, win rate 28%, rata-rata kotor -0.01%, bersih aturan -12.8%, buy-and-hold -31.4% di tabel proof, drawdown terbesar 18.7%.
 
 | # | Masuk, UTC | Keluar, UTC | Lama | Harga masuk | Harga keluar | Kotor | Bersih | Sebab keluar | Gate |
 |---|---|---|---|---|---|---|---|---|---|
@@ -5764,7 +5774,7 @@ Pool `6UmmUiYoBjSrhakAobJw8BvkmJtDVxaeBtbt7rxWo1mg`. Jendela 2026-11-08 23:45 sa
 
 ### PYTH: PYTH / SOL 0.25% di Raydium CLMM
 
-Pool `9n3dSLrERZQp95dHXywft7xV8D8xnGFLaUHtEhQVaXaC`. Jendela 2026-11-08 01:30 sampai 2026-12-11 13:00 UTC, 2998 candle. 24 trade, win rate 25%, rata-rata kotor -0.13%, bersih aturan -12.9%, buy-and-hold -34.6% di tabel proof, drawdown terbesar 16.4%.
+Pool `9n3dSLrERZQp95dHXywft7xV8D8xnGFLaUHtEhQVaXaC`. Jendela 2026-11-08 00:15 sampai 2026-12-11 12:30 UTC, 3000 candle. 24 trade, win rate 25%, rata-rata kotor -0.13%, bersih aturan -12.9%, buy-and-hold -34.4% di tabel proof, drawdown terbesar 16.4%.
 
 | # | Masuk, UTC | Keluar, UTC | Lama | Harga masuk | Harga keluar | Kotor | Bersih | Sebab keluar | Gate |
 |---|---|---|---|---|---|---|---|---|---|
@@ -5795,7 +5805,7 @@ Pool `9n3dSLrERZQp95dHXywft7xV8D8xnGFLaUHtEhQVaXaC`. Jendela 2026-11-08 01:30 sa
 
 ### ORCA: ORCA / SOL di Orca
 
-Pool `Hxw77h9fEx598afiiZunwHaX3vYu9UskDk9EpPNZp1mG`. Jendela 2026-11-10 02:00 sampai 2026-12-11 13:00 UTC, 2998 candle. 29 trade, win rate 14%, rata-rata kotor -0.70%, bersih aturan -28.0%, buy-and-hold -25.0% di tabel proof, drawdown terbesar 28.0%.
+Pool `Hxw77h9fEx598afiiZunwHaX3vYu9UskDk9EpPNZp1mG`. Jendela 2026-11-10 00:45 sampai 2026-12-11 12:30 UTC, 3000 candle. 29 trade, win rate 14%, rata-rata kotor -0.70%, bersih aturan -28.0%, buy-and-hold -24.8% di tabel proof, drawdown terbesar 28.0%.
 
 | # | Masuk, UTC | Keluar, UTC | Lama | Harga masuk | Harga keluar | Kotor | Bersih | Sebab keluar | Gate |
 |---|---|---|---|---|---|---|---|---|---|
@@ -5831,7 +5841,7 @@ Pool `Hxw77h9fEx598afiiZunwHaX3vYu9UskDk9EpPNZp1mG`. Jendela 2026-11-10 02:00 sa
 
 ### POPCAT: POPCAT / SOL di Raydium
 
-Pool `FRhB8L7Y9Qq41qZXYLtC2nw8An1RJfLLxRF2x9RwLLMo`. Jendela 2026-11-08 23:45 sampai 2026-12-11 12:45 UTC, 2998 candle. 30 trade, win rate 20%, rata-rata kotor -0.28%, bersih aturan -19.2%, buy-and-hold -27.9% di tabel proof, drawdown terbesar 19.2%.
+Pool `FRhB8L7Y9Qq41qZXYLtC2nw8An1RJfLLxRF2x9RwLLMo`. Jendela 2026-11-08 22:45 sampai 2026-12-11 12:30 UTC, 3000 candle. 30 trade, win rate 20%, rata-rata kotor -0.28%, bersih aturan -19.2%, buy-and-hold -27.4% di tabel proof, drawdown terbesar 19.2%.
 
 | # | Masuk, UTC | Keluar, UTC | Lama | Harga masuk | Harga keluar | Kotor | Bersih | Sebab keluar | Gate |
 |---|---|---|---|---|---|---|---|---|---|
@@ -5868,7 +5878,7 @@ Pool `FRhB8L7Y9Qq41qZXYLtC2nw8An1RJfLLxRF2x9RwLLMo`. Jendela 2026-11-08 23:45 sa
 
 ### RENDER: RENDER / SOL 0.25% di Raydium CLMM
 
-Pool `FZ8MJvdTPbp8juhtFCCzb7LsKunhexgzShGQ59SUJkNL`. Jendela 2026-11-08 09:30 sampai 2026-12-11 12:30 UTC, 2998 candle. 25 trade, win rate 24%, rata-rata kotor -0.73%, bersih aturan -24.9%, buy-and-hold -30.5% di tabel proof, drawdown terbesar 24.9%.
+Pool `FZ8MJvdTPbp8juhtFCCzb7LsKunhexgzShGQ59SUJkNL`. Jendela 2026-11-08 09:00 sampai 2026-12-11 12:30 UTC, 3000 candle. 25 trade, win rate 24%, rata-rata kotor -0.73%, bersih aturan -24.9%, buy-and-hold -30.3% di tabel proof, drawdown terbesar 24.9%.
 
 | # | Masuk, UTC | Keluar, UTC | Lama | Harga masuk | Harga keluar | Kotor | Bersih | Sebab keluar | Gate |
 |---|---|---|---|---|---|---|---|---|---|
