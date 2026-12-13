@@ -2,7 +2,7 @@
  "startedAt": "2026-12-13T07:05:35.714Z",
  "source": "https://ambertick.vercel.app",
  "slice": 100,
- "ticks": 3,
+ "ticks": 4,
  "decisions": [
   {
    "at": "2026-12-13T06:45:00.000Z",
@@ -303,6 +303,141 @@
    "ambertick": null,
    "every": null,
    "receipt": "2JohF7m5i53ETcAqLoQbJZPqA9c3T52Dv4RiGdwh5pt3m2F8BjmNszoKijhqgdLBpcvVM8PkmwyZMF8n1CSWYGkc"
+  },
+  {
+   "at": "2026-12-13T07:30:00.000Z",
+   "candleTime": 1797147000,
+   "sym": "SOL",
+   "pool": "SOL / USDC",
+   "dex": "orca",
+   "action": "HOLD",
+   "pattern": "HOLD",
+   "reason": "No green-green-amber or red-red-amber pattern on the last three candles.",
+   "price": 58.17301927624757,
+   "costPerSide": 0.001187378633196789,
+   "ambertick": null,
+   "every": null,
+   "receipt": "4JqdNdFgwWenUxMrF5DVRSX1aunMYfRdTamTfBC53uHvG7EiJtqS4qQWCgvG4V2toPxt7GCYRpDeGMbxyPrKfYC5"
+  },
+  {
+   "at": "2026-12-13T07:30:00.000Z",
+   "candleTime": 1797147000,
+   "sym": "BONK",
+   "pool": "Bonk / SOL",
+   "dex": "orca",
+   "action": "HOLD",
+   "pattern": "HOLD",
+   "reason": "No green-green-amber or red-red-amber pattern on the last three candles.",
+   "price": 0.0000019025869789992608,
+   "costPerSide": 0.0013526428045801948,
+   "ambertick": null,
+   "every": null,
+   "receipt": "2y8sVd5Fz1aRwf55ZsMY8j2psua71qEzL7yPGe1j8NujzrsxW5WhJBAptXnqVfJ1Zbr3wsD3sycp4VdCq2BFLTTa"
+  },
+  {
+   "at": "2026-12-13T07:30:00.000Z",
+   "candleTime": 1797147000,
+   "sym": "WIF",
+   "pool": "$WIF / SOL",
+   "dex": "raydium",
+   "action": "HOLD",
+   "pattern": "HOLD",
+   "reason": "Market is flat: ADX 16.5 is under 20.",
+   "price": 0.11423657703891985,
+   "costPerSide": 0.0047380450259496,
+   "ambertick": null,
+   "every": null,
+   "receipt": "4LbEHi5bfKTiY6FYW4MHRykKQ5WhC4t8tTrSkNtmKDBP6ibNnzMeKbyzcWVLuESTqSG3Xyk3ZWow1SRrSjBTy2nJ"
+  },
+  {
+   "at": "2026-12-13T07:30:00.000Z",
+   "candleTime": 1797147000,
+   "sym": "JTO",
+   "pool": "JTO / JitoSOL",
+   "dex": "orca",
+   "action": "HOLD",
+   "pattern": "HOLD",
+   "reason": "No green-green-amber or red-red-amber pattern on the last three candles.",
+   "price": 0.1580760778253973,
+   "costPerSide": 0.007538951370969882,
+   "ambertick": null,
+   "every": null,
+   "receipt": "2jQuLFtbQvXHKpydYrQTcd8hTf55kAZ8wmqLnQnHJTX4oGHs68s45dQpXQ3YmWBWCdN4F41mxVosEjdNvQJGh71c"
+  },
+  {
+   "at": "2026-12-13T07:30:00.000Z",
+   "candleTime": 1797147000,
+   "sym": "RAY",
+   "pool": "RAY / USDC",
+   "dex": "raydium",
+   "action": "HOLD",
+   "pattern": "HOLD",
+   "reason": "No green-green-amber or red-red-amber pattern on the last three candles.",
+   "price": 1.1304647890741408,
+   "costPerSide": 0.0005,
+   "ambertick": null,
+   "every": null,
+   "receipt": "2XQXPXKFv8PYpKpim336rHc67HHYDyHWwjBoLPNs5XoY2hPgnJg3rHn7GGQJnFdK8NHuz21u2ZFiNo387GDQ46Ym"
+  },
+  {
+   "at": "2026-12-13T07:30:00.000Z",
+   "candleTime": 1797147000,
+   "sym": "PYTH",
+   "pool": "PYTH / SOL 0.25%",
+   "dex": "raydium-clmm",
+   "action": "HOLD",
+   "pattern": "HOLD",
+   "reason": "No green-green-amber or red-red-amber pattern on the last three candles.",
+   "price": 0.042095793932766155,
+   "costPerSide": 0.003153896842387149,
+   "ambertick": null,
+   "every": null,
+   "receipt": "4E2tQKZkLZrtr7vQ4LvtbwHNpyCjGcoZJG6eGtmo32Losc18eNB79kYZJ41J5o9nBj5iAusccSnCbgxdmZLePixk"
+  },
+  {
+   "at": "2026-12-13T07:30:00.000Z",
+   "candleTime": 1797147000,
+   "sym": "ORCA",
+   "pool": "ORCA / SOL",
+   "dex": "orca",
+   "action": "HOLD",
+   "pattern": "HOLD",
+   "reason": "No green-green-amber or red-red-amber pattern on the last three candles.",
+   "price": 1.0320866101207213,
+   "costPerSide": 0.002844917974791305,
+   "ambertick": null,
+   "every": null,
+   "receipt": "J88SwoU8PqMraqALsTUrS6V63L9p1LUfmgmzZ8r4xR7Mqf9bfSnFU47qFb4TSokHxVvzd7B4zzpzWarDbWr7hHc"
+  },
+  {
+   "at": "2026-12-13T07:30:00.000Z",
+   "candleTime": 1797147000,
+   "sym": "POPCAT",
+   "pool": "POPCAT / SOL",
+   "dex": "raydium",
+   "action": "HOLD",
+   "pattern": "HOLD",
+   "reason": "Market is flat: ADX 11.2 is under 20.",
+   "price": 0.024575610778506694,
+   "costPerSide": 0.0059724540571778895,
+   "ambertick": null,
+   "every": null,
+   "receipt": "62Ad1QF2TxRehw8T4JWFGiAx9Z4uz5e3Z3Gt3dWvjD2NFRsQNqBwYr1uDQh8TiZHd7qj84P1bWToEaF87KoxyuQL"
+  },
+  {
+   "at": "2026-12-13T07:15:00.000Z",
+   "candleTime": 1797146100,
+   "sym": "RENDER",
+   "pool": "RENDER / SOL 0.25%",
+   "dex": "raydium-clmm",
+   "action": "HOLD",
+   "pattern": "HOLD",
+   "reason": "Market is flat: ADX 16.4 is under 20.",
+   "price": 1.0629482531251844,
+   "costPerSide": 0.0089628203466659,
+   "ambertick": null,
+   "every": null,
+   "receipt": "2JohF7m5i53ETcAqLoQbJZPqA9c3T52Dv4RiGdwh5pt3m2F8BjmNszoKijhqgdLBpcvVM8PkmwyZMF8n1CSWYGkc"
   }
  ],
  "books": {
@@ -336,5 +471,5 @@
    "closed": []
   }
  },
- "updatedAt": "2026-12-13T07:31:05.443Z"
+ "updatedAt": "2026-12-13T07:46:07.910Z"
 }
