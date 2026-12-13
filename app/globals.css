@@ -1039,6 +1039,8 @@ font {
 .dk-slide p { max-width: 58ch; color: var(--ink-2); margin: 0 0 14px; }
 .dk-kicker { color: var(--amber) !important; font-weight: 700; margin-bottom: 18px !important; }
 .dk-lede { font-size: 1.2rem; }
+.dk-attr { display: flex; flex-wrap: wrap; gap: 16px; margin: 20px 0 0 !important; font-size: 0.8rem; }
+.dk-attr a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
 .dk-note { font-size: 0.9rem; color: var(--muted) !important; margin-top: 18px !important; }
 .dk-split { display: grid; grid-template-columns: 1.3fr 1fr; gap: 56px; align-items: center; }
 .dk-media { display: grid; grid-template-columns: 0.8fr 1.4fr; gap: 48px; align-items: center; }

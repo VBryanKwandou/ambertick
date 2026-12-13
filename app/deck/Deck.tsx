@@ -48,12 +48,12 @@ const SLIDES: Slide[] = [
             <tr><th>Approach</th><th>Average result</th><th>Trades taken</th></tr>
           </thead>
           <tbody>
-            <tr><td>Hold the token</td><td className="neg">−33.1%</td><td>0</td></tr>
+            <tr><td>Hold the token</td><td className="neg">−33.2%</td><td>0</td></tr>
             <tr><td>Take every signal</td><td className="neg">−18.6%</td><td>264</td></tr>
             <tr className="dk-row-hi"><td>Ambertick, cost check on</td><td>−1.3%</td><td>10</td></tr>
           </tbody>
         </table>
-        <p className="dk-note">15-minute CoinGecko candles from 10 November to 11 December 2026, 0.2% cost per side, stop at 2 ATR. Re-run it with <code>npm run proof</code>; <code>npm run ledger</code> rebuilds every trade from the candles.</p>
+        <p className="dk-note">Cost assumption: 0.2% per side on every buy and sell (0.4% round trip), stop at 2 ATR. 3,000 closed 15-minute candles per token ending 11 December 2026 12:45 UTC. The live endpoint returns these exact figures: <code>GET /api/backtest</code>. On WIF the cost check made it worse: −3.9% without it, −7.7% with it.</p>
       </div>
     ),
   },
@@ -216,7 +216,7 @@ const SLIDES: Slide[] = [
           <li><a href="/demo.mp4">Demo video, 2 min 27 s</a></li>
           <li><a href="https://github.com/bryankwandou/ambertick">github.com/bryankwandou/ambertick</a></li>
         </ul>
-        <p className="dk-note">Market data by CoinGecko. Swap quotes by Jupiter.</p>
+        <p className="dk-note">Swap quotes by Jupiter.</p>
       </div>
     ),
   },
@@ -242,6 +242,11 @@ export function Deck() {
     <div className="dk">
       <section className="dk-slide" key={SLIDES[i].id} aria-roledescription="slide" aria-label={`${i + 1} of ${SLIDES.length}`}>
         {SLIDES[i].body}
+        <p className="dk-attr">
+          <a href="https://www.geckoterminal.com" target="_blank" rel="noreferrer">On-chain data provided by GeckoTerminal</a>
+          {" "}
+          <a href="https://www.coingecko.com/en/api/" target="_blank" rel="noreferrer">Powered by Coingecko API</a>
+        </p>
       </section>
       <nav className="dk-bar" aria-label="Slides">
         <button type="button" onClick={() => go(-1)} disabled={i === 0}>Previous</button>

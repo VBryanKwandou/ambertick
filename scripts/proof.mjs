@@ -39,10 +39,12 @@ async function topPool(mint) {
   return { address: p.attributes.address, name: p.attributes.name, reserveUsd: +p.attributes.reserve_in_usd, dex: p.relationships?.dex?.data?.id };
 }
 
-async function candles(pool, pages = 3, mint) {
+// Fixed window so the numbers match GET /api/backtest: 3,000 closed candles ending 11 Dec 2026 12:45 UTC.
+const END = Date.UTC(2026, 11, 11, 12, 45) / 1000;
+async function candles(pool, pages = 4, mint) {
   let all = [];
-  let before;
-  for (let p = 0; p < pages; p++) {
+  let before = END;
+  for (let p = 0; p < pages && all.length < 3010; p++) {
     const q = new URLSearchParams({ aggregate: "15", limit: "1000", currency: "usd", token: mint });
     if (before) q.set("before_timestamp", String(before));
     const d = await j(`${CG}/onchain/networks/solana/pools/${pool}/ohlcv/minute?${q}`, { headers: H });
@@ -52,7 +54,7 @@ async function candles(pool, pages = 3, mint) {
     before = list[list.length - 1][0];
   }
   const seen = new Set();
-  return all.filter((c) => (seen.has(c[0]) ? false : seen.add(c[0]))).sort((a, b) => a[0] - b[0]);
+  return all.filter((c) => c[0] < END && (seen.has(c[0]) ? false : seen.add(c[0]))).sort((a, b) => a[0] - b[0]).slice(-3000);
 }
 
 

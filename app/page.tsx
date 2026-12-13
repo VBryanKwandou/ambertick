@@ -136,8 +136,9 @@ export default function Home() {
               you out, which is the point. On WIF it took five trades and lost 7.7% while the skipped ones would have made 4.1%, so it can be wrong too.
             </p>
             <p className="muted" style={{ margin: 0, fontSize: 15 }}>
-              Data: CoinGecko on-chain 15-minute candles for each token&apos;s deepest pool, about 3,000 candles per token, generated{" "}
-              {new Date(proof.generatedAt).toUTCString().slice(5, 22)} UTC. Run <code>node scripts/proof.mjs</code> in the repo to get today&apos;s numbers.
+              Cost assumption: 0.2% per side on every buy and sell, 0.4% round trip, stop at 2 ATR. Data: 3,000 closed 15-minute on-chain candles per token
+              from each token&apos;s deepest pool, ending 11 Dec 2026 12:45 UTC. <code>GET /api/backtest</code> returns these exact figures.{" "}
+              <a href="https://www.geckoterminal.com" target="_blank" rel="noreferrer">On-chain data provided by GeckoTerminal</a>.
             </p>
           </div>
         </div>
