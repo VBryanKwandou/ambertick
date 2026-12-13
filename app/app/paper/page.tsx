@@ -7,7 +7,16 @@ type Decision = {
 };
 type Closed = { sym: string; entry: number; exit: number; net: number; reason: string; openedAt: string; closedAt: string };
 type Book = { cash: number; open: Record<string, { entry: number; stop: number; openedAt: string }>; closed: Closed[] };
-type Run = { startedAt: string; updatedAt: string; source: string; slice: number; ticks: number; decisions: Decision[]; books: { ambertick: Book; every: Book } };
+type Run = {
+  startedAt: string; updatedAt: string; source: string; slice: number; ticks: number; runner?: string;
+  totals?: { decisions: number; sealed: number }; decisions: Decision[]; books: { ambertick: Book; every: Book };
+};
+
+// The scheduled GitHub Actions job commits each round to the paper-data branch; the copy bundled with
+// the site is only a fallback.
+const LIVE = "https://raw.githubusercontent.com/bryankwandou/ambertick/paper-data/paper-run.json";
+const WORKFLOW = "https://github.com/bryankwandou/ambertick/actions/workflows/paper.yml";
+const HISTORY = "https://github.com/bryankwandou/ambertick/commits/paper-data";
 
 const fmt = (iso: string) => new Date(iso).toISOString().slice(5, 16).replace("T", " ");
 const px = (n: number) => (n < 0.01 ? n.toPrecision(4) : n.toFixed(n < 1 ? 5 : 3));
@@ -51,13 +60,15 @@ export default function PaperPage() {
   const [run, setRun] = useState<Run | null>(null);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
-    fetch("/paper-run.json", { cache: "no-store" })
-      .then((r) => (r.ok ? r.json() : Promise.reject()))
+    const get = (url: string) => fetch(url, { cache: "no-store" }).then((r) => (r.ok ? (r.json() as Promise<Run>) : Promise.reject(new Error(String(r.status)))));
+    get(LIVE)
+      .catch(() => get("/paper-run.json"))
       .then(setRun)
       .catch(() => setFailed(true));
   }, []);
 
-  const sealed = run?.decisions.filter((d) => d.receipt).length ?? 0;
+  const total = run?.totals?.decisions ?? run?.decisions.length ?? 0;
+  const sealed = run?.totals?.sealed ?? run?.decisions.filter((d) => d.receipt).length ?? 0;
   const tokens = run ? new Set(run.decisions.map((d) => d.sym)).size : 0;
 
   return (
@@ -66,8 +77,10 @@ export default function PaperPage() {
         <div>
           <h1 className="display">Paper run</h1>
           <p>
-            The bot runs by itself with <code>npm run paper</code>. Each time a 15-minute candle closes it reads every token&apos;s signal, fills paper trades at the
-            live price moved by the cost Jupiter quoted for that swap, and seals the decision on Solana devnet. No mainnet transaction is sent.
+            The bot runs by itself on GitHub Actions, with no computer switched on. Each time a 15-minute candle closes it reads every token&apos;s signal, fills
+            paper trades at the live price moved by the cost Jupiter quoted for that swap, seals the decision on Solana devnet, and commits the round to the{" "}
+            <a href={HISTORY} target="_blank" rel="noreferrer">paper-data branch</a>. No mainnet transaction is sent.{" "}
+            <a href={WORKFLOW} target="_blank" rel="noreferrer">See every run</a>.
           </p>
         </div>
       </div>
@@ -81,7 +94,8 @@ export default function PaperPage() {
             <div><dt>Running since</dt><dd>{fmt(run.startedAt)} UTC</dd></div>
             <div><dt>Last update</dt><dd>{fmt(run.updatedAt)} UTC</dd></div>
             <div><dt>Rounds, tokens</dt><dd>{run.ticks}, {tokens}</dd></div>
-            <div><dt>Decisions sealed on devnet</dt><dd>{sealed} of {run.decisions.length}</dd></div>
+            <div><dt>Decisions sealed on devnet</dt><dd>{sealed} of {total}</dd></div>
+            <div><dt>Last round ran on</dt><dd>{run.runner ?? "local machine"}</dd></div>
           </dl>
           <div className="grid-2" style={{ marginBottom: 20 }}>
             <BookCard title="Ambertick, cost check on" note="Buys only when past moves of the pattern on this pool beat twice the swap cost." book={run.books.ambertick} slice={run.slice} />

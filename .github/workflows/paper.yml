@@ -1,0 +1,53 @@
+# Runs the Ambertick paper bot in the cloud, so it keeps trading on paper with no computer switched on.
+# Every 5 minutes GitHub wakes the job; the bot only works once per closed 15-minute candle.
+# It reads the live site's signals, fills paper trades at live prices adjusted by the Jupiter-quoted
+# cost, seals each decision on Solana devnet through the site, and commits its state to the
+# paper-data branch. No key or secret is needed here: the devnet signer lives on the server.
+name: Paper run
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paper-run
+  cancel-in-progress: false
+
+jobs:
+  round:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check out the paper state
+        uses: actions/checkout@v4
+        with:
+          ref: paper-data
+          path: paper-state
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run one round
+        env:
+          PAPER_FILE: paper-state/paper-run.json
+        run: node bot/paper.mjs --once
+
+      - name: Save the round
+        working-directory: paper-state
+        run: |
+          if git diff --quiet; then
+            echo "No new decisions this time."
+            exit 0
+          fi
+          git config user.name "ambertick-paper-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add paper-run.json
+          git commit -q -m "Paper round $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q

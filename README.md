@@ -116,15 +116,15 @@ Ambertick is not:
 
 ## Paper run: the bot trading by itself
 
-`npm run paper` (`bot/paper.mjs`) runs without anyone pressing a button. Forty seconds after each 15-minute candle closes it:
+The paper bot (`bot/paper.mjs`) runs in the cloud on GitHub Actions, so it keeps going with no computer switched on. The workflow `.github/workflows/paper.yml` wakes every 5 minutes and works once per closed 15-minute candle. Each round it:
 
 1. asks `/api/signal` for each of the ten tokens, which reads the closed candle from CoinGecko and the swap cost from a live Jupiter quote;
 2. walks two paper books: **Ambertick** follows the cost check, **Every signal** takes every green-green-amber buy;
 3. fills a buy at the live price plus the quoted cost per side, a sell at the price minus that cost, and a stop at 2 ATR below the entry;
 4. seals the decision on Solana devnet through `POST /api/receipt`, so each round carries an on-chain block time;
-5. writes everything to `data/paper-run.json` and `public/paper-run.json`.
+5. commits the new state to the `paper-data` branch, one commit per round, so the history of every round is public: https://github.com/bryankwandou/ambertick/commits/paper-data
 
-The dashboard page **Paper run** (`/app/paper`) shows both books, every decision and a link to each devnet receipt on Solana Explorer. The file on the live site is the snapshot from the last deploy; the receipts on devnet are written live and can be checked on the **Devnet receipts** page at any time.
+The dashboard page **Paper run** (`/app/paper`) reads that branch directly and shows both books, every decision and a link to each devnet receipt on Solana Explorer. Every run of the job is listed at https://github.com/bryankwandou/ambertick/actions/workflows/paper.yml. To run the same loop on your own machine instead, use `npm run paper`; it writes `data/paper-run.json` and `public/paper-run.json`.
 
 ## The 31-day test
 
@@ -3365,15 +3365,15 @@ Ambertick bukan:
 
 ## Paper run: bot yang trading sendiri
 
-`npm run paper` (`bot/paper.mjs`) berjalan tanpa perlu ada yang menekan tombol. Empat puluh detik setelah setiap candle 15 menit ditutup, skrip ini:
+Bot paper (`bot/paper.mjs`) berjalan di cloud lewat GitHub Actions, jadi tetap jalan walau tidak ada komputer yang menyala. Workflow `.github/workflows/paper.yml` bangun setiap 5 menit dan bekerja sekali untuk setiap candle 15 menit yang sudah ditutup. Setiap putaran, bot ini:
 
 1. meminta `/api/signal` untuk kesepuluh token, yang membaca candle tertutup dari CoinGecko dan biaya swap dari quote Jupiter langsung;
 2. menjalankan dua buku paper: **Ambertick** mengikuti pemeriksaan biaya, **Every signal** mengambil setiap buy hijau-hijau-amber;
 3. mengisi buy pada harga langsung ditambah biaya per sisi dari quote, sell pada harga dikurangi biaya itu, dan stop 2 ATR di bawah harga masuk;
 4. menyegel keputusan di Solana devnet lewat `POST /api/receipt`, sehingga setiap putaran punya block time on-chain;
-5. menulis semuanya ke `data/paper-run.json` dan `public/paper-run.json`.
+5. meng-commit state baru ke branch `paper-data`, satu commit per putaran, sehingga riwayat setiap putaran terbuka untuk umum: https://github.com/bryankwandou/ambertick/commits/paper-data
 
-Halaman dashboard **Paper run** (`/app/paper`) menampilkan kedua buku, setiap keputusan, dan tautan ke setiap receipt devnet di Solana Explorer. File di situs live adalah snapshot dari deploy terakhir; receipt di devnet ditulis langsung dan bisa dicek kapan saja di halaman **Devnet receipts**.
+Halaman dashboard **Paper run** (`/app/paper`) membaca branch itu langsung dan menampilkan kedua buku, setiap keputusan, dan tautan ke setiap receipt devnet di Solana Explorer. Setiap run job tercantum di https://github.com/bryankwandou/ambertick/actions/workflows/paper.yml. Untuk menjalankan loop yang sama di komputer sendiri, pakai `npm run paper`; skrip itu menulis `data/paper-run.json` dan `public/paper-run.json`.
 
 ## Uji 31 hari
 
