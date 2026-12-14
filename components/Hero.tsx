@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { CandleChart, PatternDots } from "./CandleChart";
+import { GeckoAttribution } from "./GeckoAttribution";
 import { VerdictStamp } from "./Verdict";
 import { fmtPrice, useCountdown, useSignal } from "./useSignal";
 
@@ -90,6 +91,7 @@ export function Hero() {
               {data.candleCache.fromCache ? `${data.candleCache.held} candles served from cache.` : `Fetched ${data.candleCache.fetched} new candles.`}
             </p>
           )}
+          <GeckoAttribution compact className="hero-cg" />
         </div>
       </div>
     </section>
