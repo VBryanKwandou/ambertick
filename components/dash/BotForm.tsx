@@ -168,9 +168,9 @@ export function BotForm({ initial, onSaved, editId }: { initial?: Partial<FormVa
           save();
         }}
       >
-        <label className="field">
+        <label className="field" htmlFor="bot-name">
           Bot name
-          <input className="input" value={v.name} placeholder={`${v.symbol} ${STRATEGY_LABEL[v.strategy].toLowerCase()}`} onChange={(e) => set("name", e.target.value)} maxLength={40} />
+          <input id="bot-name" name="name" className="input" value={v.name} placeholder={`${v.symbol} ${STRATEGY_LABEL[v.strategy].toLowerCase()}`} onChange={(e) => set("name", e.target.value)} maxLength={40} />
         </label>
 
         <div className="field">
@@ -197,22 +197,22 @@ export function BotForm({ initial, onSaved, editId }: { initial?: Partial<FormVa
         </div>
 
         <div className="grid-3" style={{ gap: 12 }}>
-          <label className="field">
+          <label className="field" htmlFor="bot-budget">
             Budget (USD)
-            <input className="input" type="number" min={10} step={10} value={v.budgetUsd} onChange={(e) => set("budgetUsd", Math.max(10, Number(e.target.value) || 10))} />
+            <input id="bot-budget" name="budgetUsd" className="input" type="number" min={10} step={10} value={v.budgetUsd} onChange={(e) => set("budgetUsd", Math.max(10, Number(e.target.value) || 10))} />
           </label>
-          <label className="field">
+          <label className="field" htmlFor="bot-tp">
             Take profit
-            <select className="select" value={v.takeProfit} onChange={(e) => set("takeProfit", Number(e.target.value))}>
+            <select id="bot-tp" name="takeProfit" className="select" value={v.takeProfit} onChange={(e) => set("takeProfit", Number(e.target.value))}>
               <option value={0}>Off</option>
               {[0.01, 0.02, 0.03, 0.05, 0.08, 0.12].map((x) => (
                 <option key={x} value={x}>+{x * 100}%</option>
               ))}
             </select>
           </label>
-          <label className="field">
+          <label className="field" htmlFor="bot-sl">
             Stop loss
-            <select className="select" value={v.stopAtr} onChange={(e) => set("stopAtr", Number(e.target.value))}>
+            <select id="bot-sl" name="stopAtr" className="select" value={v.stopAtr} onChange={(e) => set("stopAtr", Number(e.target.value))}>
               <option value={0}>Off</option>
               {[1, 1.5, 2, 3, 4].map((x) => (
                 <option key={x} value={x}>{x} x ATR</option>
@@ -223,17 +223,17 @@ export function BotForm({ initial, onSaved, editId }: { initial?: Partial<FormVa
 
         {v.strategy === "dca" && (
           <div className="grid-3" style={{ gap: 12, gridTemplateColumns: "1fr 1fr" }}>
-            <label className="field">
+            <label className="field" htmlFor="bot-dca-every">
               Buy every
-              <select className="select" value={v.dcaEvery} onChange={(e) => set("dcaEvery", Number(e.target.value))}>
+              <select id="bot-dca-every" name="dcaEvery" className="select" value={v.dcaEvery} onChange={(e) => set("dcaEvery", Number(e.target.value))}>
                 {[4, 8, 16, 32, 96].map((x) => (
                   <option key={x} value={x}>{x * 15 >= 60 ? `${(x * 15) / 60} h` : `${x * 15} min`}</option>
                 ))}
               </select>
             </label>
-            <label className="field">
+            <label className="field" htmlFor="bot-dca-max">
               Max slices
-              <select className="select" value={v.dcaMax} onChange={(e) => set("dcaMax", Number(e.target.value))}>
+              <select id="bot-dca-max" name="dcaMax" className="select" value={v.dcaMax} onChange={(e) => set("dcaMax", Number(e.target.value))}>
                 {[2, 3, 4, 6, 8].map((x) => (
                   <option key={x} value={x}>{x}</option>
                 ))}
@@ -251,9 +251,9 @@ export function BotForm({ initial, onSaved, editId }: { initial?: Partial<FormVa
             <Switch checked={v.useGate} onChange={(x) => set("useGate", x)} label="Cost check" />
           </div>
           {v.useGate && (
-            <label className="field">
+            <label className="field" htmlFor="bot-min-edge">
               Extra edge required on top of cost
-              <select className="select" value={v.minEdge} onChange={(e) => set("minEdge", Number(e.target.value))}>
+              <select id="bot-min-edge" name="minEdge" className="select" value={v.minEdge} onChange={(e) => set("minEdge", Number(e.target.value))}>
                 {[0, 0.001, 0.002, 0.005].map((x) => (
                   <option key={x} value={x}>{x === 0 ? "None" : `+${(x * 100).toFixed(1)}%`}</option>
                 ))}
@@ -271,9 +271,9 @@ export function BotForm({ initial, onSaved, editId }: { initial?: Partial<FormVa
             </div>
             <small>{v.mode === "paper" ? "Simulated fills at the live Jupiter cost." : "Each signal asks you to approve a Jupiter swap in your wallet."}</small>
           </div>
-          <label className="field">
+          <label className="field" htmlFor="bot-daily-loss">
             Daily loss cap
-            <select className="select" value={v.dailyLossCap} onChange={(e) => set("dailyLossCap", Number(e.target.value))}>
+            <select id="bot-daily-loss" name="dailyLossCap" className="select" value={v.dailyLossCap} onChange={(e) => set("dailyLossCap", Number(e.target.value))}>
               <option value={0}>Off</option>
               {[0.02, 0.05, 0.1].map((x) => (
                 <option key={x} value={x}>{x * 100}% of budget</option>

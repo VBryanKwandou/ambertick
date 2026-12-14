@@ -115,6 +115,9 @@ export function LanguagePicker() {
         <div className="panel" style={{ position: "absolute", right: 0, top: "calc(100% + 8px)", width: 280, padding: 10, zIndex: 60, boxShadow: "var(--shadow)", animation: "sheet-in .22s ease both" }}>
           <input
             ref={input}
+            id="ambertick-lang-search"
+            name="lang-search"
+            type="search"
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder={`Search ${LANGUAGES.length} languages`}
