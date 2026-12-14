@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { GeckoAttribution } from "../GeckoAttribution";
 import { Icon } from "./Icon";
 import { useBots } from "@/lib/bots";
 
@@ -80,15 +81,9 @@ export function Sidebar() {
           <Link href="/" className="muted" style={{ fontSize: 13 }}>
             Back to the website
           </Link>
+          <GeckoAttribution compact className="side-cg" />
           <p className="muted" style={{ margin: 0, fontSize: 12 }}>
-            <a href="https://www.geckoterminal.com" target="_blank" rel="noreferrer" style={{ color: "var(--ink-2)" }}>
-              On-chain data provided by GeckoTerminal
-            </a>
-            .{" "}
-            <a href="https://www.coingecko.com/en/api/" target="_blank" rel="noreferrer" style={{ color: "var(--ink-2)" }}>
-              Powered by Coingecko API
-            </a>
-            . Swap quotes by{" "}
+            Swap quotes by{" "}
             <a href="https://jup.ag" target="_blank" rel="noreferrer" style={{ color: "var(--ink-2)" }}>
               Jupiter
             </a>

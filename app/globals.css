@@ -1084,3 +1084,71 @@ font {
 .panel:has(> .proof-table) {
   overflow-x: auto;
 }
+
+/* ---------- gecko attribution ---------- */
+.cg-attrib {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.cg-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.cg-mark {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.cg-logo {
+  height: 18px;
+  width: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.cg-attrib.compact {
+  gap: 6px 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.cg-attrib.compact .cg-link {
+  color: var(--ink-2);
+}
+.cg-attrib.compact .cg-mark {
+  width: 15px;
+  height: 15px;
+}
+.cg-attrib.compact .cg-logo {
+  height: 15px;
+}
+.cg-logo-dark {
+  display: inline-block;
+}
+.cg-logo-light {
+  display: none;
+}
+[data-theme="light"] .cg-logo-light {
+  display: inline-block;
+}
+[data-theme="light"] .cg-logo-dark {
+  display: none;
+}
+.hero-cg {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  width: 100%;
+}
+.proof-cg {
+  margin-top: 12px;
+}
+.side-cg {
+  gap: 6px;
+}

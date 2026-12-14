@@ -3,6 +3,7 @@ import proof from "@/data/proof.json";
 import { Hero } from "@/components/Hero";
 import { Receipts } from "@/components/Receipts";
 import { Footer } from "@/components/Footer";
+import { GeckoAttribution } from "@/components/GeckoAttribution";
 import { DemoVideo } from "@/components/DemoVideo";
 
 interface ProofRow {
@@ -135,11 +136,13 @@ export default function Home() {
               What this does not show: a winning strategy. The rule lost money on every token in a month when everything fell. The cost check mostly kept
               you out, which is the point. On WIF it took five trades and lost 7.7% while the skipped ones would have made 4.1%, so it can be wrong too.
             </p>
-            <p className="muted" style={{ margin: 0, fontSize: 15 }}>
-              Cost assumption: 0.2% per side on every buy and sell, 0.4% round trip, stop at 2 ATR. Data: 3,000 closed 15-minute on-chain candles per token
-              from each token&apos;s deepest pool, ending 11 Dec 2026 12:45 UTC. <code>GET /api/backtest</code> returns these exact figures.{" "}
-              <a href="https://www.geckoterminal.com" target="_blank" rel="noreferrer">On-chain data provided by GeckoTerminal</a>.
-            </p>
+            <div>
+              <p className="muted" style={{ margin: 0, fontSize: 15 }}>
+                Cost assumption: 0.2% per side on every buy and sell, 0.4% round trip, stop at 2 ATR. Data: 3,000 closed 15-minute on-chain candles per token
+                from each token&apos;s deepest pool, ending 11 Dec 2026 12:45 UTC. <code>GET /api/backtest</code> returns these exact figures.
+              </p>
+              <GeckoAttribution className="proof-cg" />
+            </div>
           </div>
         </div>
       </section>

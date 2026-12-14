@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
+import { GeckoAttribution } from "@/components/GeckoAttribution";
 
 type Slide = { id: string; body: React.ReactNode };
 
@@ -242,11 +243,9 @@ export function Deck() {
     <div className="dk">
       <section className="dk-slide" key={SLIDES[i].id} aria-roledescription="slide" aria-label={`${i + 1} of ${SLIDES.length}`}>
         {SLIDES[i].body}
-        <p className="dk-attr">
-          <a href="https://www.geckoterminal.com" target="_blank" rel="noreferrer">On-chain data provided by GeckoTerminal</a>
-          {" "}
-          <a href="https://www.coingecko.com/en/api/" target="_blank" rel="noreferrer">Powered by Coingecko API</a>
-        </p>
+        <div className="dk-attr">
+          <GeckoAttribution compact />
+        </div>
       </section>
       <nav className="dk-bar" aria-label="Slides">
         <button type="button" onClick={() => go(-1)} disabled={i === 0}>Previous</button>
