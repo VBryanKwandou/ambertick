@@ -257,7 +257,7 @@ export default function Home() {
             </ol>
           </div>
           <div>
-            <pre className="codeblock">{`git clone https://github.com/bryankwandou/ambertick
+            <pre className="codeblock">{`git clone https://github.com/VBryanKwandou/ambertick
 cd ambertick
 npm run launcher             # control panel on 127.0.0.1:4170
 

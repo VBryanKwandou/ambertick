@@ -77,7 +77,7 @@ export default function ConnectionsPage() {
           <p style={{ margin: "0 0 8px", color: "var(--ink-2)", fontSize: 14 }}>
             Bots in this dashboard run while the tab is open. For a loop that keeps going, clone the repo and run <code>npm run launcher</code>, or run <code>npm run bot</code> directly. Keys stay in a local <code>.env.local</code> file on your machine.
           </p>
-          <a className="btn btn-ghost" href="https://github.com/bryankwandou/ambertick#run-it-on-your-own-computer" target="_blank" rel="noreferrer">
+          <a className="btn btn-ghost" href="https://github.com/VBryanKwandou/ambertick#running-it-on-your-own-machine" target="_blank" rel="noreferrer">
             Launcher setup <Icon name="external" size={14} />
           </a>
         </div>

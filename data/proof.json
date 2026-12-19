@@ -1,7 +1,11 @@
 {
   "generatedAt": "2026-12-11T12:45:00Z",
+  "windowEnd": "2026-12-11T12:45:00.000Z",
   "candle": "15m",
   "costPerSide": 0.002,
+  "candlesPerToken": 3000,
+  "costNote": "0.2% cost per side on every buy and sell (0.4% round trip), fixed for every token. Stop at 2 ATR.",
+  "source": "GET https://ambertick.vercel.app/api/backtest returns these figures",
   "rows": [
     {
       "sym": "SOL",
@@ -193,9 +197,5 @@
       "skippedNet": "-24.9",
       "poolAddress": "FZ8MJvdTPbp8juhtFCCzb7LsKunhexgzShGQ59SUJkNL"
     }
-  ],
-  "windowEnd": "2026-12-11T12:45:00.000Z",
-  "candlesPerToken": 3000,
-  "costNote": "0.2% cost per side on every buy and sell (0.4% round trip), fixed for every token. Stop at 2 ATR.",
-  "source": "GET https://ambertick.vercel.app/api/backtest returns these figures"
+  ]
 }

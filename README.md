@@ -7,7 +7,7 @@ Ambertick is a 15-minute signal bot for Solana tokens that knows when to sit out
 | Live website | https://ambertick.vercel.app |
 | Bot dashboard | https://ambertick.vercel.app/app |
 | Demo video, 2 min 27 s, English voice-over | https://ambertick.vercel.app/demo.mp4 |
-| Source code | https://github.com/bryankwandou/ambertick |
+| Source code | https://github.com/VBryanKwandou/ambertick |
 | Pitch deck, 14 slides | https://ambertick.vercel.app/deck |
 | Paper run, the bot trading by itself | https://ambertick.vercel.app/app/paper |
 | Demo post on X | https://x.com/nayrbryanGaming/status/2132007381366345894 |
@@ -121,15 +121,17 @@ Ambertick is not:
 
 ## Paper run: the bot trading by itself
 
-The paper bot (`bot/paper.mjs`) runs in the cloud on GitHub Actions, so it keeps going with no computer switched on. The workflow `.github/workflows/paper.yml` wakes every 5 minutes and works once per closed 15-minute candle. Each round it:
+The paper bot (`bot/paper.mjs`) runs in the cloud on GitHub Actions, so it keeps going with no computer switched on. The workflow `.github/workflows/paper.yml` is scheduled every 5 minutes and works at most once per closed 15-minute candle. Each round it:
 
 1. asks `/api/signal` for each of the ten tokens, which reads the closed candle from CoinGecko and the swap cost from a live Jupiter quote;
 2. walks two paper books: **Ambertick** follows the cost check, **Every signal** takes every green-green-amber buy;
 3. fills a buy at the live price plus the quoted cost per side, a sell at the price minus that cost, and a stop at 2 ATR below the entry;
 4. seals the decision on Solana devnet through `POST /api/receipt`, so each round carries an on-chain block time;
-5. commits the new state to the `paper-data` branch, one commit per round, so the history of every round is public: https://github.com/bryankwandou/ambertick/commits/paper-data
+5. commits the new state to the `paper-data` branch, one commit per round, so the history of every round is public: https://github.com/VBryanKwandou/ambertick/commits/paper-data
 
-The dashboard page **Paper run** (`/app/paper`) reads that branch directly and shows both books, every decision and a link to each devnet receipt on Solana Explorer. Every run of the job is listed at https://github.com/bryankwandou/ambertick/actions/workflows/paper.yml. Because GitHub Actions `schedule` cron triggers can experience queue jitter, workflow runs on `paper-data` occur at irregular intervals rather than strict 5- or 15-minute marks. To run the same loop on your own machine instead, use `npm run paper`; it writes `data/paper-run.json` and `public/paper-run.json`.
+The dashboard page **Paper run** (`/app/paper`) reads that branch directly and shows both books, every decision and a link to each devnet receipt on Solana Explorer. Every run of the job is listed at https://github.com/VBryanKwandou/ambertick/actions/workflows/paper.yml. GitHub does not promise the exact minute of a `schedule` trigger: between 18 December 23:59 and 19 December 10:35 UTC the job started 17 times, 40 minutes apart on average, so some 15-minute candles have no round. To run the same loop on your own machine instead, use `npm run paper`; it writes `data/paper-run.json` and `public/paper-run.json`.
+
+The repository moved to its current address on 18 December 2026. The state file was carried over, so the public history holds the first rounds of 13 December and then continues from 18 December 23:59 UTC. Rounds between those two points are not on the branch.
 
 ## The 31-day test
 
@@ -176,14 +178,14 @@ The averages are simple means of the ten tokens, not a portfolio. A portfolio th
 ### Reading the table token by token
 
 - **SOL.** The deepest pool in the set, 14.2 million USD on Orca. The rule traded 24 times and won 21% of them. The average move before costs was −0.37%, which means the pattern was catching losing moves even before anyone paid for a swap. The check skipped all 24.
-- **JUP.** One of only two tokens where the average move before costs was positive, +0.12%. That is still far below a 0.4% round trip, so the check skipped all 27 trades and the rule's −9.5% never happened. The Meteora pool has gaps, which is why 2,998 candles cover 48.1 days.
+- **JUP.** One of only two tokens where the average move before costs was positive, +0.12%. That is still far below a 0.4% round trip, so the check skipped all 27 trades and the rule's −9.5% never happened. The Meteora pool has gaps, which is why 3,000 candles cover 48.1 days.
 - **BONK.** The thinnest pool of the ten, 181 thousand USD. On a pool this size the live Jupiter cost for 250 USDC is usually higher than the 0.2% used in the test, so the real result of trading it would have been worse than −16.5%.
 - **WIF.** The month the check was wrong, and the page says so. Early WIF trades averaged more than the round trip, so the check let 5 trades through. Those 5 lost 7.7% together, while the raw rule over all 19 trades lost only 3.9%. The 14 trades it refused would have made +4.1%. The check is a filter on cost. It does not predict the next trade.
 - **JTO.** The worst month in the set: holding lost 56.4%, the rule lost 40.9% over 33 trades with a 15% win rate and a 41.4% worst drop. The pool pairs JTO with JitoSOL, so part of the move on the chart is the price of staked SOL.
 - **RAY.** An average move before costs of −0.01%. The pattern caught nothing at all, and each of the 29 round trips paid the swap cost for it.
 - **PYTH.** The second token where the check took trades: 5 taken for −5.4%. Here the check still helped against the raw rule (−12.9%), and the 19 trades it refused would have lost 7.8% more.
 - **ORCA.** The one token where the raw rule did worse than holding: −28.0% against −24.8%, with a 14% win rate. A rule that trades 29 times in a falling month adds its costs to the fall.
-- **POPCAT.** 30 trades, 20% wins, −19.2% against −27.9% for holding.
+- **POPCAT.** 30 trades, 20% wins, −19.2% against −27.4% for holding.
 - **RENDER.** −24.9% for the rule against −30.3% for holding, with an average move before costs of −0.73%.
 
 ### What the test does not show
@@ -197,14 +199,14 @@ The averages are simple means of the ten tokens, not a portfolio. A portfolio th
 ### Run it yourself
 
 ```bash
-git clone https://github.com/bryankwandou/ambertick
+git clone https://github.com/VBryanKwandou/ambertick
 cd ambertick
 npm install
 echo "COINGECKO_API_KEY=your-key" > .env.local
 npm run proof
 ```
 
-The script prints a table to the console and writes `data/proof.json`. It makes 4 CoinGecko calls per token (one pool lookup, three pages of candles), 40 calls for the full set, and retries with a growing wait when the API answers 429.
+The script prints a table to the console and writes `data/proof.json`. It makes 5 CoinGecko calls per token (one pool lookup, four pages of candles), 50 calls for the full set, and retries with a growing wait when the API answers 429.
 
 ## How a signal is made, every 15 minutes
 
@@ -439,7 +441,7 @@ A cold server instance needs 4 calls per token to start: one pool lookup and thr
 | First view of one token on a fresh server | 4 |
 | Each new candle after that, per token being watched | 1 |
 | All 10 tokens watched all day on one instance | at most 10 x 96 = 960 candle calls, plus 40 pool lookups |
-| `npm run proof` for 10 tokens | 40 |
+| `npm run proof` for 10 tokens | 50 |
 | Service check on `/api/status` | 1 ping, at most once per 30 seconds per edge location |
 
 On top of the in-memory cache, `/api/signal` responses carry `Cache-Control: public, s-maxage=60, stale-while-revalidate=<seconds to the next candle>`, so many visitors looking at the same token share one server computation.
@@ -1318,7 +1320,7 @@ Errors with status 400: `Send JSON with symbol, side, usd and wallet.`, `Unknown
 ### The quickest way: the launcher
 
 ```bash
-git clone https://github.com/bryankwandou/ambertick
+git clone https://github.com/VBryanKwandou/ambertick
 cd ambertick
 npm run launcher
 ```
@@ -1328,7 +1330,7 @@ A control panel opens at `http://127.0.0.1:4170`. Press **Install**, paste the C
 ### By hand
 
 ```bash
-git clone https://github.com/bryankwandou/ambertick
+git clone https://github.com/VBryanKwandou/ambertick
 cd ambertick
 cp .env.example .env.local      # then put your key after COINGECKO_API_KEY=
 npm install
@@ -1887,7 +1889,7 @@ These are the known limits of the current version. They are written down so that
 ### Data
 
 - **Candles come from one pool per token.** Ambertick uses the token's top pool on CoinGecko's on-chain data, with the token as the base token. Other pools can print slightly different candles.
-- **Thin pools have gaps.** A 15-minute candle exists only if someone traded in those 15 minutes. JUP's pool needed 48.1 days to fill 2,998 candles. Gaps do not break the indicators, but they stretch the time each candle covers.
+- **Thin pools have gaps.** A 15-minute candle exists only if someone traded in those 15 minutes. JUP's pool needed 48.1 days to fill 3,000 candles. Gaps do not break the indicators, but they stretch the time each candle covers.
 - **Fresh data means waiting for the candle to close.** Candles are cached until the next candle closes plus 20 seconds, so a signal can be up to 20 seconds behind the close.
 
 ### The product
@@ -1926,7 +1928,7 @@ Set `LAUNCHER_NO_OPEN=1` before starting it.
 CoinGecko answered HTTP 429 five times in a row. Both scripts already wait and retry. Wait a minute and run again, or run them when nothing else uses the same key.
 
 **`npm run ledger` prints `partial` for some tokens.**
-That is expected. The proof run read its last candle while it was still forming, so its buy-and-hold figure used an unfinished close. The ledger rebuilds the same window from finished candles. Trades, net result and drawdown must match, and they do for all ten tokens. Only buy-and-hold can differ, by at most 1.1 points (BONK).
+It means a rebuilt figure no longer equals `data/proof.json`. On 19 December 2026 all ten tokens printed `MATCH`. If CoinGecko later re-indexes an old candle, run `npm run proof` first and then `npm run ledger`, so both files describe the same data.
 
 ### Data and signals
 
@@ -2301,7 +2303,7 @@ Ambertick is a minimum viable product. It is not financial advice, an offer, or 
 
 This appendix lists every trade behind the proof table in [The 31-day test](#the-31-day-test), so any row of that table can be checked by hand against a chart.
 
-The list comes from `npm run ledger` (`scripts/ledger.mjs`), which rebuilds each token's candle window from CoinGecko (same pool, same three pages of 15-minute candles, ending where the proof run ended), runs the same backtest with 0.2% cost per side, and writes `data/ledger.json`. For all ten tokens the rebuilt trade count, net result and drawdown equal the proof table. For PYTH and RENDER buy-and-hold matches too. For the other eight, the proof run read its last candle while it was still forming, so its buy-and-hold figure differs from the finished candle by at most 1.1 points (BONK); no trade depends on that close.
+The list comes from `npm run ledger` (`scripts/ledger.mjs`), which rebuilds each token's candle window from CoinGecko (same pool, same 3,000 closed 15-minute candles ending 11 December 2026 12:45 UTC), runs the same backtest with 0.2% cost per side, and writes `data/ledger.json`. For all ten tokens the rebuilt candle count, trade count, net result, buy-and-hold and drawdown equal the proof table and `GET /api/backtest`. Last run on 19 December 2026.
 
 How to read the columns:
 
@@ -2317,15 +2319,15 @@ How to read the columns:
 
 | Token | Pool | Pool address | Window, UTC | Candles | Trades | Taken by the gate | Rule net | Check |
 |---|---|---|---|---|---|---|---|---|
-| SOL | SOL / USDC, Orca | `Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE` | 2026-11-10 06:45 to 2026-12-11 12:30 | 3000 | 24 | 0 | -17.4% | trades, net and drawdown match |
-| JUP | JUP / SOL, Meteora | `C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg` | 2026-10-24 09:00 to 2026-12-11 12:30 | 3000 | 27 | 0 | -9.5% | trades, net and drawdown match |
-| BONK | Bonk / SOL, Orca | `5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9` | 2026-11-10 06:45 to 2026-12-11 12:30 | 3000 | 24 | 0 | -16.5% | trades, net and drawdown match |
-| WIF | $WIF / SOL, Raydium | `EP2ib6dYdEeqD8MfE2ezHCxX3kP3K2eLKkirfPm5eyMx` | 2026-11-06 20:30 to 2026-12-11 12:30 | 3000 | 19 | 5 | -3.9% | trades, net and drawdown match |
-| JTO | JTO / JitoSOL, Orca | `G2FiE1yn9N9ZJx5e1E2LxxMnHvb1H3hCuHLPfKJ98smA` | 2026-11-06 15:00 to 2026-12-11 12:30 | 3000 | 33 | 0 | -40.9% | trades, net and drawdown match |
-| RAY | RAY / USDC, Raydium | `6UmmUiYoBjSrhakAobJw8BvkmJtDVxaeBtbt7rxWo1mg` | 2026-11-08 23:15 to 2026-12-11 12:30 | 3000 | 29 | 0 | -12.8% | trades, net and drawdown match |
+| SOL | SOL / USDC, Orca | `Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE` | 2026-11-10 06:45 to 2026-12-11 12:30 | 3000 | 24 | 0 | -17.4% | all five figures match |
+| JUP | JUP / SOL, Meteora | `C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg` | 2026-10-24 09:00 to 2026-12-11 12:30 | 3000 | 27 | 0 | -9.5% | all five figures match |
+| BONK | Bonk / SOL, Orca | `5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9` | 2026-11-10 06:45 to 2026-12-11 12:30 | 3000 | 24 | 0 | -16.5% | all five figures match |
+| WIF | $WIF / SOL, Raydium | `EP2ib6dYdEeqD8MfE2ezHCxX3kP3K2eLKkirfPm5eyMx` | 2026-11-06 20:30 to 2026-12-11 12:30 | 3000 | 19 | 5 | -3.9% | all five figures match |
+| JTO | JTO / JitoSOL, Orca | `G2FiE1yn9N9ZJx5e1E2LxxMnHvb1H3hCuHLPfKJ98smA` | 2026-11-06 15:00 to 2026-12-11 12:30 | 3000 | 33 | 0 | -40.9% | all five figures match |
+| RAY | RAY / USDC, Raydium | `6UmmUiYoBjSrhakAobJw8BvkmJtDVxaeBtbt7rxWo1mg` | 2026-11-08 23:15 to 2026-12-11 12:30 | 3000 | 29 | 0 | -12.8% | all five figures match |
 | PYTH | PYTH / SOL 0.25%, Raydium CLMM | `9n3dSLrERZQp95dHXywft7xV8D8xnGFLaUHtEhQVaXaC` | 2026-11-08 00:15 to 2026-12-11 12:30 | 3000 | 24 | 5 | -12.9% | all five figures match |
-| ORCA | ORCA / SOL, Orca | `Hxw77h9fEx598afiiZunwHaX3vYu9UskDk9EpPNZp1mG` | 2026-11-10 00:45 to 2026-12-11 12:30 | 3000 | 29 | 0 | -28.0% | trades, net and drawdown match |
-| POPCAT | POPCAT / SOL, Raydium | `FRhB8L7Y9Qq41qZXYLtC2nw8An1RJfLLxRF2x9RwLLMo` | 2026-11-08 22:45 to 2026-12-11 12:30 | 3000 | 30 | 0 | -19.2% | trades, net and drawdown match |
+| ORCA | ORCA / SOL, Orca | `Hxw77h9fEx598afiiZunwHaX3vYu9UskDk9EpPNZp1mG` | 2026-11-10 00:45 to 2026-12-11 12:30 | 3000 | 29 | 0 | -28.0% | all five figures match |
+| POPCAT | POPCAT / SOL, Raydium | `FRhB8L7Y9Qq41qZXYLtC2nw8An1RJfLLxRF2x9RwLLMo` | 2026-11-08 22:45 to 2026-12-11 12:30 | 3000 | 30 | 0 | -19.2% | all five figures match |
 | RENDER | RENDER / SOL 0.25%, Raydium CLMM | `FZ8MJvdTPbp8juhtFCCzb7LsKunhexgzShGQ59SUJkNL` | 2026-11-08 09:00 to 2026-12-11 12:30 | 3000 | 25 | 0 | -24.9% | all five figures match |
 
 ### SOL: SOL / USDC on Orca
@@ -2595,26 +2597,26 @@ Pool `Hxw77h9fEx598afiiZunwHaX3vYu9UskDk9EpPNZp1mG`. Window 2026-11-10 00:45 to 
 
 ### POPCAT: POPCAT / SOL on Raydium
 
-Pool `FRhB8L7Y9Qq41qZXYLtC2nw8An1RJfLLxRF2x9RwLLMo`. Window 2026-11-08 22:45 to 2026-12-11 12:30 UTC, 3000 candles. 30 trades, win rate 20%, average gross -0.28%, rule net -19.2%, buy-and-hold -27.4% in the proof table, largest drawdown 19.2%.
+Pool `FRhB8L7Y9Qq41qZXYLtC2nw8An1RJfLLxRF2x9RwLLMo`. Window 2026-11-08 22:45 to 2026-12-11 12:30 UTC, 3000 candles. 30 trades, win rate 20%, average gross -0.29%, rule net -19.2%, buy-and-hold -27.4% in the proof table, largest drawdown 19.2%.
 
 | # | Entry, UTC | Exit, UTC | Held | Entry price | Exit price | Gross | Net | Exit | Gate |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | 2026-11-09 11:00 | 2026-11-10 05:30 | 74 | 0.034263 | 0.033859 | -1.18% | -1.58% | `stop` | skipped (0 earlier, avg +0.00%) |
-| 2 | 2026-11-10 07:30 | 2026-11-10 10:30 | 12 | 0.034417 | 0.034304 | -0.33% | -0.73% | `signal` | skipped (1 earlier, avg -1.18%) |
-| 3 | 2026-11-10 15:30 | 2026-11-10 15:45 | 1 | 0.034599 | 0.033967 | -1.82% | -2.22% | `stop` | skipped (2 earlier, avg -0.75%) |
-| 4 | 2026-11-11 16:45 | 2026-11-11 18:00 | 5 | 0.034153 | 0.033721 | -1.26% | -1.66% | `stop` | skipped (3 earlier, avg -1.11%) |
-| 5 | 2026-11-13 08:15 | 2026-11-14 08:45 | 98 | 0.031509 | 0.031665 | +0.49% | +0.09% | `signal` | skipped (4 earlier, avg -1.15%) |
-| 6 | 2026-11-15 03:45 | 2026-11-15 18:15 | 58 | 0.028429 | 0.028251 | -0.63% | -1.02% | `signal` | skipped (5 earlier, avg -0.82%) |
-| 7 | 2026-11-16 17:30 | 2026-11-17 18:00 | 98 | 0.028 | 0.027968 | -0.11% | -0.51% | `signal` | skipped (6 earlier, avg -0.79%) |
-| 8 | 2026-11-17 22:00 | 2026-11-18 03:15 | 21 | 0.028394 | 0.028172 | -0.78% | -1.18% | `signal` | skipped (7 earlier, avg -0.69%) |
-| 9 | 2026-11-20 09:00 | 2026-11-20 09:30 | 2 | 0.02673 | 0.026386 | -1.29% | -1.68% | `stop` | skipped (8 earlier, avg -0.70%) |
+| 1 | 2026-11-09 11:00 | 2026-11-10 05:30 | 74 | 0.034263 | 0.033842 | -1.23% | -1.63% | `stop` | skipped (0 earlier, avg +0.00%) |
+| 2 | 2026-11-10 07:30 | 2026-11-10 10:30 | 12 | 0.034417 | 0.034304 | -0.33% | -0.73% | `signal` | skipped (1 earlier, avg -1.23%) |
+| 3 | 2026-11-10 15:30 | 2026-11-10 15:45 | 1 | 0.034599 | 0.033967 | -1.82% | -2.22% | `stop` | skipped (2 earlier, avg -0.78%) |
+| 4 | 2026-11-11 16:45 | 2026-11-11 18:00 | 5 | 0.034153 | 0.033721 | -1.26% | -1.66% | `stop` | skipped (3 earlier, avg -1.13%) |
+| 5 | 2026-11-13 08:15 | 2026-11-14 08:45 | 98 | 0.031509 | 0.031665 | +0.49% | +0.09% | `signal` | skipped (4 earlier, avg -1.16%) |
+| 6 | 2026-11-15 03:45 | 2026-11-15 18:15 | 58 | 0.028429 | 0.028251 | -0.63% | -1.02% | `signal` | skipped (5 earlier, avg -0.83%) |
+| 7 | 2026-11-16 17:30 | 2026-11-17 18:00 | 98 | 0.028000 | 0.027968 | -0.11% | -0.51% | `signal` | skipped (6 earlier, avg -0.80%) |
+| 8 | 2026-11-17 22:00 | 2026-11-18 03:15 | 21 | 0.028394 | 0.028172 | -0.78% | -1.18% | `signal` | skipped (7 earlier, avg -0.70%) |
+| 9 | 2026-11-20 09:00 | 2026-11-20 09:30 | 2 | 0.026730 | 0.026386 | -1.29% | -1.68% | `stop` | skipped (8 earlier, avg -0.71%) |
 | 10 | 2026-11-21 14:30 | 2026-11-22 02:30 | 48 | 0.024852 | 0.024402 | -1.81% | -2.20% | `stop` | skipped (9 earlier, avg -0.77%) |
-| 11 | 2026-11-22 10:15 | 2026-11-22 23:30 | 53 | 0.024671 | 0.024352 | -1.30% | -1.69% | `stop` | skipped (10 earlier, avg -0.87%) |
-| 12 | 2026-11-23 05:15 | 2026-11-23 20:15 | 60 | 0.024536 | 0.025887 | +5.51% | +5.08% | `signal` | skipped (11 earlier, avg -0.91%) |
+| 11 | 2026-11-22 10:15 | 2026-11-22 23:30 | 53 | 0.024671 | 0.024352 | -1.30% | -1.69% | `stop` | skipped (10 earlier, avg -0.88%) |
+| 12 | 2026-11-23 05:15 | 2026-11-23 20:15 | 60 | 0.024536 | 0.025887 | +5.51% | +5.08% | `signal` | skipped (11 earlier, avg -0.92%) |
 | 13 | 2026-11-25 07:00 | 2026-11-25 12:45 | 23 | 0.025329 | 0.024832 | -1.96% | -2.35% | `stop` | skipped (12 earlier, avg -0.38%) |
-| 14 | 2026-11-25 18:30 | 2026-11-26 15:45 | 85 | 0.02541 | 0.027012 | +6.31% | +5.88% | `signal` | skipped (13 earlier, avg -0.50%) |
-| 15 | 2026-11-26 18:45 | 2026-11-27 15:00 | 81 | 0.027285 | 0.026749 | -1.96% | -2.36% | `stop` | skipped (14 earlier, avg -0.01%) |
-| 16 | 2026-11-27 21:45 | 2026-11-28 05:30 | 31 | 0.027667 | 0.027778 | +0.40% | +0.00% | `signal` | skipped (15 earlier, avg -0.14%) |
+| 14 | 2026-11-25 18:30 | 2026-11-26 15:45 | 85 | 0.025410 | 0.027012 | +6.31% | +5.88% | `signal` | skipped (13 earlier, avg -0.50%) |
+| 15 | 2026-11-26 18:45 | 2026-11-27 15:00 | 81 | 0.027285 | 0.026749 | -1.96% | -2.36% | `stop` | skipped (14 earlier, avg -0.02%) |
+| 16 | 2026-11-27 21:45 | 2026-11-28 05:30 | 31 | 0.027667 | 0.027778 | +0.40% | +0.00% | `signal` | skipped (15 earlier, avg -0.15%) |
 | 17 | 2026-11-29 00:30 | 2026-11-29 03:45 | 13 | 0.026816 | 0.026599 | -0.81% | -1.20% | `signal` | skipped (16 earlier, avg -0.11%) |
 | 18 | 2026-11-29 14:15 | 2026-11-29 22:15 | 32 | 0.026997 | 0.026629 | -1.36% | -1.76% | `stop` | skipped (17 earlier, avg -0.15%) |
 | 19 | 2026-11-30 01:15 | 2026-11-30 15:00 | 55 | 0.027075 | 0.027093 | +0.07% | -0.33% | `signal` | skipped (18 earlier, avg -0.22%) |
@@ -2789,7 +2791,7 @@ Rule net without the gate, then the gated result with the number of trades the g
 | RAY | -7.6% | -12.8% | -17.8% | -26.8% | -5.0% (3) | +0.0% (0) | +0.0% (0) | +0.0% (0) |
 | PYTH | -8.6% | -12.9% | -16.9% | -24.6% | -8.5% (9) | -5.4% (5) | -2.0% (3) | -1.8% (2) |
 | ORCA | -23.6% | -28.0% | -32.0% | -39.5% | +0.0% (0) | +0.0% (0) | +0.0% (0) | +0.0% (0) |
-| POPCAT | -14.2% | -19.2% | -23.9% | -32.5% | +0.0% (0) | +0.0% (0) | +0.0% (0) | +0.0% (0) |
+| POPCAT | -14.2% | -19.2% | -23.9% | -32.6% | +0.0% (0) | +0.0% (0) | +0.0% (0) | +0.0% (0) |
 | RENDER | -21.1% | -24.9% | -28.6% | -35.4% | +0.0% (0) | +0.0% (0) | +0.0% (0) | +0.0% (0) |
 
 ### Flat-market threshold (ADX)
@@ -2803,10 +2805,10 @@ A higher threshold calls more of the market flat, so the rule trades less. The d
 | BONK | 42 | 24 | 14 | 9 | -30.1% | -16.5% | -11.4% | -8.1% |
 | WIF | 39 | 19 | 13 | 7 | -20.3% | -3.9% | +0.9% | -3.8% |
 | JTO | 43 | 33 | 20 | 9 | -41.6% | -40.9% | -25.8% | -13.7% |
-| RAY | 38 | 29 | 19 | 10 | -18.2% | -12.8% | -2.7% | -6.3% |
+| RAY | 38 | 29 | 19 | 10 | -18.2% | -12.8% | -2.7% | -6.9% |
 | PYTH | 34 | 24 | 15 | 10 | -7.9% | -12.9% | -8.4% | -13.0% |
 | ORCA | 41 | 29 | 16 | 9 | -37.4% | -28.0% | -11.2% | -14.1% |
-| POPCAT | 40 | 30 | 24 | 15 | -22.5% | -19.2% | -25.3% | -18.1% |
+| POPCAT | 40 | 30 | 24 | 15 | -22.5% | -19.2% | -25.3% | -18.2% |
 | RENDER | 40 | 25 | 15 | 9 | -28.9% | -24.9% | -16.6% | -14.1% |
 
 ### Stop distance
@@ -2817,7 +2819,7 @@ The stop sits this many ATRs under the entry. 99 ATR is effectively no stop. The
 |---|---|---|---|---|---|
 | SOL | -20.5% (24) | -21.8% (18) | -17.4% (12) | -12.3% (4) | -6.8% (0) |
 | JUP | -20.7% (34) | -16.9% (23) | -9.5% (19) | -12.2% (13) | -11.2% (0) |
-| BONK | -24.3% (29) | -24.1% (25) | -16.5% (17) | -19.0% (11) | -22.6% (0) |
+| BONK | -24.3% (29) | -24.0% (25) | -16.5% (17) | -19.0% (11) | -22.6% (0) |
 | WIF | -13.6% (26) | -9.3% (17) | -3.9% (11) | -8.8% (9) | -19.6% (0) |
 | JTO | -31.6% (32) | -35.0% (27) | -40.9% (25) | -44.9% (20) | -43.5% (0) |
 | RAY | -23.0% (35) | -28.0% (30) | -12.8% (18) | -17.5% (13) | -25.6% (0) |
@@ -2832,16 +2834,16 @@ The builder's three strategies on the same windows, with and without the gate. E
 
 | Token | Three-candle | Three-candle, gated | Trend | Trend, gated | DCA | DCA, gated |
 |---|---|---|---|---|---|---|
-| SOL | -17.4% (24) | +0.0% (0) | -7.3% (29) | +0.0% (0) | -44.1% (17) | +0.0% (0) |
-| JUP | -10.3% (27) | +0.0% (0) | -23.0% (40) | +0.0% (0) | -49.8% (17) | +0.0% (0) |
-| BONK | -16.5% (24) | +0.0% (0) | -34.4% (35) | +0.0% (0) | -38.9% (14) | +0.0% (0) |
-| WIF | -4.4% (19) | -8.1% (5) | -13.9% (27) | -14.0% (10) | -38.2% (15) | +0.0% (0) |
-| JTO | -40.9% (33) | +0.0% (0) | -45.9% (44) | +0.0% (0) | -64.0% (36) | +0.0% (0) |
-| RAY | -12.8% (29) | +0.0% (0) | -29.4% (39) | -1.4% (1) | -53.7% (20) | +0.0% (0) |
-| PYTH | -12.9% (24) | -5.4% (5) | -33.2% (33) | -1.4% (1) | -54.6% (25) | +0.0% (0) |
-| ORCA | -28.0% (29) | +0.0% (0) | -28.7% (37) | +0.0% (0) | -39.5% (18) | +0.0% (0) |
-| POPCAT | -19.2% (30) | +0.0% (0) | -26.0% (43) | +0.0% (0) | -43.9% (15) | +0.0% (0) |
-| RENDER | -24.9% (25) | +0.0% (0) | -33.2% (34) | +0.0% (0) | -51.2% (24) | +0.0% (0) |
+| SOL | -17.4% (24) | +0.0% (0) | -7.3% (29) | +0.0% (0) | -45.6% (20) | +0.0% (0) |
+| JUP | -10.3% (27) | +0.0% (0) | -23.0% (40) | +0.0% (0) | -58.9% (22) | +0.0% (0) |
+| BONK | -16.5% (24) | +0.0% (0) | -34.4% (35) | +0.0% (0) | -52.3% (22) | +0.0% (0) |
+| WIF | -4.4% (19) | -8.1% (5) | -13.9% (27) | -14.0% (10) | -40.2% (15) | +0.0% (0) |
+| JTO | -40.9% (33) | +0.0% (0) | -45.9% (44) | +0.0% (0) | -58.4% (33) | +0.0% (0) |
+| RAY | -12.8% (29) | +0.0% (0) | -29.4% (39) | -1.4% (1) | -56.0% (21) | +0.0% (0) |
+| PYTH | -12.9% (24) | -5.4% (5) | -33.2% (33) | -1.4% (1) | -54.4% (24) | +0.0% (0) |
+| ORCA | -28.0% (29) | +0.0% (0) | -30.2% (37) | +0.0% (0) | -40.0% (19) | +0.0% (0) |
+| POPCAT | -19.2% (30) | +0.0% (0) | -26.1% (43) | +0.0% (0) | -46.1% (20) | +0.0% (0) |
+| RENDER | -24.9% (25) | +0.0% (0) | -33.2% (34) | +0.0% (0) | -51.2% (22) | +0.0% (0) |
 
 ## Appendix D: Countries and their starting languages
 
@@ -3377,15 +3379,17 @@ Ambertick bukan:
 
 ## Paper run: bot yang trading sendiri
 
-Bot paper (`bot/paper.mjs`) berjalan di cloud lewat GitHub Actions, jadi tetap jalan walau tidak ada komputer yang menyala. Workflow `.github/workflows/paper.yml` bangun setiap 5 menit dan bekerja sekali untuk setiap candle 15 menit yang sudah ditutup. Setiap putaran, bot ini:
+Bot paper (`bot/paper.mjs`) berjalan di cloud lewat GitHub Actions, jadi tetap jalan walau tidak ada komputer yang menyala. Workflow `.github/workflows/paper.yml` dijadwalkan setiap 5 menit dan bekerja paling banyak sekali per candle 15 menit yang sudah ditutup. Setiap putaran, bot ini:
 
 1. meminta `/api/signal` untuk kesepuluh token, yang membaca candle tertutup dari CoinGecko dan biaya swap dari quote Jupiter langsung;
 2. menjalankan dua buku paper: **Ambertick** mengikuti pemeriksaan biaya, **Every signal** mengambil setiap buy hijau-hijau-amber;
 3. mengisi buy pada harga langsung ditambah biaya per sisi dari quote, sell pada harga dikurangi biaya itu, dan stop 2 ATR di bawah harga masuk;
 4. menyegel keputusan di Solana devnet lewat `POST /api/receipt`, sehingga setiap putaran punya block time on-chain;
-5. meng-commit state baru ke branch `paper-data`, satu commit per putaran, sehingga riwayat setiap putaran terbuka untuk umum: https://github.com/bryankwandou/ambertick/commits/paper-data
+5. meng-commit state baru ke branch `paper-data`, satu commit per putaran, sehingga riwayat setiap putaran terbuka untuk umum: https://github.com/VBryanKwandou/ambertick/commits/paper-data
 
-Halaman dashboard **Paper run** (`/app/paper`) membaca branch itu langsung dan menampilkan kedua buku, setiap keputusan, dan tautan ke setiap receipt devnet di Solana Explorer. Setiap run job tercantum di https://github.com/bryankwandou/ambertick/actions/workflows/paper.yml. Karena penjadwal cron `schedule` GitHub Actions mengalami antrean/jitter, waktu eksekusi pada `paper-data` terjadi pada interval yang bervariasi, tidak selalu tepat 5 atau 15 menit. Untuk menjalankan loop yang sama di komputer sendiri, pakai `npm run paper`; skrip itu menulis `data/paper-run.json` dan `public/paper-run.json`.
+Halaman dashboard **Paper run** (`/app/paper`) membaca branch itu langsung dan menampilkan kedua buku, setiap keputusan, dan tautan ke setiap receipt devnet di Solana Explorer. Setiap run job tercantum di https://github.com/VBryanKwandou/ambertick/actions/workflows/paper.yml. GitHub tidak menjanjikan menit yang tepat untuk pemicu `schedule`: antara 18 Desember 23:59 dan 19 Desember 10:35 UTC job ini mulai 17 kali, rata-rata berjarak 40 menit, jadi sebagian candle 15 menit tidak punya putaran. Untuk menjalankan loop yang sama di komputer sendiri, pakai `npm run paper`; skrip itu menulis `data/paper-run.json` dan `public/paper-run.json`.
+
+Repositori pindah ke alamat sekarang pada 18 Desember 2026. File state ikut dipindahkan, jadi riwayat publik memuat putaran pertama tanggal 13 Desember lalu berlanjut sejak 18 Desember 23:59 UTC. Putaran di antara dua titik itu tidak ada di branch.
 
 ## Uji 31 hari
 
@@ -3432,14 +3436,14 @@ Rata‑rata tersebut merupakan rata‑rata sederhana dari sepuluh token, bukan p
 ### Membaca tabel token per token
 
 - **SOL.** Pool terdalam dalam kumpulan ini, 14.2 juta USD di Orca. Aturan ini melakukan 24 trade dan menang di 21% di antaranya. Rata-rata pergerakan sebelum biaya adalah −0.37%, artinya pola ini menangkap pergerakan yang merugi bahkan sebelum ada yang membayar swap. Pemeriksaan melewati (SKIP) ke-24 trade itu.
-- **JUP.** One of only two tokens where the average move before costs was positive, +0.12%. That is still far below a 0.4% round trip, so the check skipped all 27 trades and the rule's −9.5% never happened. The Meteora pool has gaps, which is why 2,998 candles cover 48.1 days.
+- **JUP.** One of only two tokens where the average move before costs was positive, +0.12%. That is still far below a 0.4% round trip, so the check skipped all 27 trades and the rule's −9.5% never happened. The Meteora pool has gaps, which is why 3,000 candles cover 48.1 days.
 - **BONK.** The thinnest pool of the ten, 181 thousand USD. On a pool this size the live Jupiter cost for 250 USDC is usually higher than the 0.2% used in the test, so the real result of trading it would have been worse than −16.5%.
 - **WIF.** The month the check was wrong, and the page says so. Early WIF trades averaged more than the round trip, so the check let 5 trades through. Those 5 lost 7.7% together, while the raw rule over all 19 trades lost only 3.9%. The 14 trades it refused would have made +4.1%. The check is a filter on cost. It does not predict the next trade.
 - **JTO.** The worst month in the set: holding lost 56.4%, the rule lost 40.9% over 33 trades with a 15% win rate and a 41.4% worst drop. The pool pairs JTO with JitoSOL, so part of the move on the chart is the price of staked SOL.
 - **RAY.** An average move before costs of −0.01%. The pattern caught nothing at all, and each of the 29 round trips paid the swap cost for it.
 - **PYTH.** The second token where the check took trades: 5 taken for −5.4%. Here the check still helped against the raw rule (−12.9%), and the 19 trades it refused would have lost 7.8% more.
 - **ORCA.** The one token where the raw rule did worse than holding: −28.0% against −24.8%, with a 14% win rate. A rule that trades 29 times in a falling month adds its costs to the fall.
-- **POPCAT.** 30 trades, 20% wins, −19.2% against −27.9% for holding.
+- **POPCAT.** 30 trades, 20% wins, −19.2% against −27.4% for holding.
 - **RENDER.** −24.9% for the rule against −30.3% for holding, with an average move before costs of −0.73%.
 
 ### Apa yang tidak ditunjukkan oleh tes
@@ -3453,14 +3457,14 @@ Rata‑rata tersebut merupakan rata‑rata sederhana dari sepuluh token, bukan p
 ### Jalankan sendiri
 
 ```bash
-git clone https://github.com/bryankwandou/ambertick
+git clone https://github.com/VBryanKwandou/ambertick
 cd ambertick
 npm install
 echo "COINGECKO_API_KEY=your-key" > .env.local
 npm run proof
 ```
 
-Skrip mencetak tabel ke konsol dan menulis `data/proof.json`. Skrip melakukan 4 panggilan CoinGecko per token (satu pencarian pool, tiga halaman candle), 40 panggilan untuk seluruh set, dan mencoba kembali dengan penundaan yang meningkat ketika API menjawab 429.
+Skrip mencetak tabel ke konsol dan menulis `data/proof.json`. Skrip melakukan 5 panggilan CoinGecko per token (satu pencarian pool, empat halaman candle), 50 panggilan untuk seluruh set, dan mencoba kembali dengan penundaan yang meningkat ketika API menjawab 429.
 
 ## How a signal is made, every 15 minutes
 
@@ -3695,7 +3699,7 @@ Sebuah instance server dingin membutuhkan 4 panggilan per token untuk memulai: s
 | First view of one token on a fresh server | 4 |
 | Each new candle after that, per token being watched | 1 |
 | All 10 tokens watched all day on one instance | at most 10 x 96 = 960 candle calls, plus 40 pool lookups |
-| `npm run proof` for 10 tokens | 40 |
+| `npm run proof` for 10 tokens | 50 |
 | Service check on `/api/status` | 1 ping, at most once per 30 seconds per edge location |
 
 On top of the in-memory cache, `/api/signal` responses carry `Cache-Control: public, s-maxage=60, stale-while-revalidate=<seconds to the next candle>`, so many visitors looking at the same token share one server computation.
@@ -4567,7 +4571,7 @@ Error dengan status 400: `Send JSON with symbol, side, usd and wallet.`, `Unknow
 ### Cara tercepat: launcher
 
 ```bash
-git clone https://github.com/bryankwandou/ambertick
+git clone https://github.com/VBryanKwandou/ambertick
 cd ambertick
 npm run launcher
 ```
@@ -4577,7 +4581,7 @@ Panel kontrol terbuka pada `http://127.0.0.1:4170`. Tekan **Install**, tempel ku
 ### Secara manual
 
 ```bash
-git clone https://github.com/bryankwandou/ambertick
+git clone https://github.com/VBryanKwandou/ambertick
 cd ambertick
 cp .env.example .env.local      # then put your key after COINGECKO_API_KEY=
 npm install
@@ -5136,7 +5140,7 @@ Ini adalah batasan yang diketahui dari versi saat ini. Mereka dituliskan agar ti
 ### Data
 
 - **Candles come from one pool per token.** Ambertick menggunakan pool teratas token pada data on‑chain CoinGecko, dengan token sebagai token dasar. Pool lain dapat menghasilkan candle yang sedikit berbeda.
-- **Thin pools have gaps.** Candle 15‑menit hanya ada jika ada perdagangan dalam 15 menit tersebut. Pool JUP membutuhkan 48.1 hari untuk mengisi 2,998 candle. Gap tidak memutus indikator, tetapi memperpanjang rentang waktu tiap candle.
+- **Thin pools have gaps.** Candle 15‑menit hanya ada jika ada perdagangan dalam 15 menit tersebut. Pool JUP membutuhkan 48.1 hari untuk mengisi 3,000 candle. Gap tidak memutus indikator, tetapi memperpanjang rentang waktu tiap candle.
 - **Fresh data means waiting for the candle to close.** Candle di‑cache hingga candle berikutnya tutup ditambah 20 detik, sehingga sinyal dapat tertinggal hingga 20 detik dari penutupan.
 
 ### The product
@@ -5175,7 +5179,7 @@ Atur `LAUNCHER_NO_OPEN=1` sebelum memulainya.
 CoinGecko menjawab HTTP 429 lima kali berturut‑turut. Kedua skrip sudah menunggu dan mencoba kembali. Tunggu satu menit lalu jalankan lagi, atau jalankan ketika tidak ada yang lain menggunakan kunci yang sama.
 
 **`npm run ledger` prints `partial` for some tokens.**
-Itu diharapkan. Run bukti membaca candle terakhirnya saat masih terbentuk, sehingga angka buy-and-hold menggunakan close yang belum selesai. Ledger membangun kembali jendela yang sama dari candle yang sudah selesai. Trade, hasil bersih, dan drawdown harus cocok, dan memang cocok untuk semua sepuluh token. Hanya buy-and-hold yang dapat berbeda, maksimal 1,1 poin (BONK).
+Artinya ada angka hasil rekonstruksi yang tidak lagi sama dengan `data/proof.json`. Pada 19 Desember 2026 kesepuluh token mencetak `MATCH`. Kalau CoinGecko kelak mengindeks ulang candle lama, jalankan `npm run proof` dulu, lalu `npm run ledger`, supaya kedua file memakai data yang sama.
 
 ### Data and signals
 
@@ -5549,7 +5553,7 @@ Ambertick adalah produk minimum viable. Ini bukan nasihat keuangan, tawaran, ata
 
 Lampiran ini memuat setiap trade di balik tabel bukti pada [Uji 31 hari](#uji-31-hari), sehingga setiap baris tabel itu bisa dicek manual terhadap grafik.
 
-Daftar ini dibuat oleh `npm run ledger` (`scripts/ledger.mjs`). Skrip itu membangun ulang jendela candle tiap token dari CoinGecko (pool yang sama, tiga halaman candle 15 menit yang sama, berakhir di titik akhir proof), menjalankan backtest yang sama dengan biaya 0.2% per sisi, lalu menulis `data/ledger.json`. Untuk kesepuluh token, jumlah trade, hasil bersih, dan drawdown hasil rekonstruksi sama dengan tabel proof. Untuk PYTH dan RENDER, buy-and-hold juga sama. Untuk delapan token lain, proof membaca candle terakhir ketika candle itu belum tutup, sehingga angka buy-and-hold-nya berbeda paling banyak 1,1 poin (BONK) dari candle yang sudah selesai; tidak ada trade yang bergantung pada harga tutup itu.
+Daftar ini dibuat oleh `npm run ledger` (`scripts/ledger.mjs`). Skrip itu membangun ulang jendela candle tiap token dari CoinGecko (pool yang sama, 3.000 candle 15 menit tertutup yang sama, berakhir 11 Desember 2026 12:45 UTC), menjalankan backtest yang sama dengan biaya 0,2% per sisi, lalu menulis `data/ledger.json`. Untuk kesepuluh token, jumlah candle, jumlah trade, hasil bersih, buy-and-hold, dan drawdown sama dengan tabel proof dan `GET /api/backtest`. Terakhir dijalankan 19 Desember 2026.
 
 Cara membaca kolom:
 
@@ -5565,15 +5569,15 @@ Cara membaca kolom:
 
 | Token | Pool | Alamat pool | Jendela, UTC | Candle | Trade | Diambil gate | Bersih aturan | Cek |
 |---|---|---|---|---|---|---|---|---|
-| SOL | SOL / USDC, Orca | `Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE` | 2026-11-10 06:45 sampai 2026-12-11 12:30 | 3000 | 24 | 0 | -17.4% | trade, bersih, dan drawdown sama |
-| JUP | JUP / SOL, Meteora | `C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg` | 2026-10-24 09:00 sampai 2026-12-11 12:30 | 3000 | 27 | 0 | -9.5% | trade, bersih, dan drawdown sama |
-| BONK | Bonk / SOL, Orca | `5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9` | 2026-11-10 06:45 sampai 2026-12-11 12:30 | 3000 | 24 | 0 | -16.5% | trade, bersih, dan drawdown sama |
-| WIF | $WIF / SOL, Raydium | `EP2ib6dYdEeqD8MfE2ezHCxX3kP3K2eLKkirfPm5eyMx` | 2026-11-06 20:30 sampai 2026-12-11 12:30 | 3000 | 19 | 5 | -3.9% | trade, bersih, dan drawdown sama |
-| JTO | JTO / JitoSOL, Orca | `G2FiE1yn9N9ZJx5e1E2LxxMnHvb1H3hCuHLPfKJ98smA` | 2026-11-06 15:00 sampai 2026-12-11 12:30 | 3000 | 33 | 0 | -40.9% | trade, bersih, dan drawdown sama |
-| RAY | RAY / USDC, Raydium | `6UmmUiYoBjSrhakAobJw8BvkmJtDVxaeBtbt7rxWo1mg` | 2026-11-08 23:15 sampai 2026-12-11 12:30 | 3000 | 29 | 0 | -12.8% | trade, bersih, dan drawdown sama |
+| SOL | SOL / USDC, Orca | `Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE` | 2026-11-10 06:45 sampai 2026-12-11 12:30 | 3000 | 24 | 0 | -17.4% | kelima angka sama |
+| JUP | JUP / SOL, Meteora | `C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg` | 2026-10-24 09:00 sampai 2026-12-11 12:30 | 3000 | 27 | 0 | -9.5% | kelima angka sama |
+| BONK | Bonk / SOL, Orca | `5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9` | 2026-11-10 06:45 sampai 2026-12-11 12:30 | 3000 | 24 | 0 | -16.5% | kelima angka sama |
+| WIF | $WIF / SOL, Raydium | `EP2ib6dYdEeqD8MfE2ezHCxX3kP3K2eLKkirfPm5eyMx` | 2026-11-06 20:30 sampai 2026-12-11 12:30 | 3000 | 19 | 5 | -3.9% | kelima angka sama |
+| JTO | JTO / JitoSOL, Orca | `G2FiE1yn9N9ZJx5e1E2LxxMnHvb1H3hCuHLPfKJ98smA` | 2026-11-06 15:00 sampai 2026-12-11 12:30 | 3000 | 33 | 0 | -40.9% | kelima angka sama |
+| RAY | RAY / USDC, Raydium | `6UmmUiYoBjSrhakAobJw8BvkmJtDVxaeBtbt7rxWo1mg` | 2026-11-08 23:15 sampai 2026-12-11 12:30 | 3000 | 29 | 0 | -12.8% | kelima angka sama |
 | PYTH | PYTH / SOL 0.25%, Raydium CLMM | `9n3dSLrERZQp95dHXywft7xV8D8xnGFLaUHtEhQVaXaC` | 2026-11-08 00:15 sampai 2026-12-11 12:30 | 3000 | 24 | 5 | -12.9% | kelima angka sama |
-| ORCA | ORCA / SOL, Orca | `Hxw77h9fEx598afiiZunwHaX3vYu9UskDk9EpPNZp1mG` | 2026-11-10 00:45 sampai 2026-12-11 12:30 | 3000 | 29 | 0 | -28.0% | trade, bersih, dan drawdown sama |
-| POPCAT | POPCAT / SOL, Raydium | `FRhB8L7Y9Qq41qZXYLtC2nw8An1RJfLLxRF2x9RwLLMo` | 2026-11-08 22:45 sampai 2026-12-11 12:30 | 3000 | 30 | 0 | -19.2% | trade, bersih, dan drawdown sama |
+| ORCA | ORCA / SOL, Orca | `Hxw77h9fEx598afiiZunwHaX3vYu9UskDk9EpPNZp1mG` | 2026-11-10 00:45 sampai 2026-12-11 12:30 | 3000 | 29 | 0 | -28.0% | kelima angka sama |
+| POPCAT | POPCAT / SOL, Raydium | `FRhB8L7Y9Qq41qZXYLtC2nw8An1RJfLLxRF2x9RwLLMo` | 2026-11-08 22:45 sampai 2026-12-11 12:30 | 3000 | 30 | 0 | -19.2% | kelima angka sama |
 | RENDER | RENDER / SOL 0.25%, Raydium CLMM | `FZ8MJvdTPbp8juhtFCCzb7LsKunhexgzShGQ59SUJkNL` | 2026-11-08 09:00 sampai 2026-12-11 12:30 | 3000 | 25 | 0 | -24.9% | kelima angka sama |
 
 ### SOL: SOL / USDC di Orca
@@ -5843,26 +5847,26 @@ Pool `Hxw77h9fEx598afiiZunwHaX3vYu9UskDk9EpPNZp1mG`. Jendela 2026-11-10 00:45 sa
 
 ### POPCAT: POPCAT / SOL di Raydium
 
-Pool `FRhB8L7Y9Qq41qZXYLtC2nw8An1RJfLLxRF2x9RwLLMo`. Jendela 2026-11-08 22:45 sampai 2026-12-11 12:30 UTC, 3000 candle. 30 trade, win rate 20%, rata-rata kotor -0.28%, bersih aturan -19.2%, buy-and-hold -27.4% di tabel proof, drawdown terbesar 19.2%.
+Pool `FRhB8L7Y9Qq41qZXYLtC2nw8An1RJfLLxRF2x9RwLLMo`. Jendela 2026-11-08 22:45 sampai 2026-12-11 12:30 UTC, 3000 candle. 30 trade, win rate 20%, rata-rata kotor -0.29%, bersih aturan -19.2%, buy-and-hold -27.4% di tabel proof, drawdown terbesar 19.2%.
 
 | # | Masuk, UTC | Keluar, UTC | Lama | Harga masuk | Harga keluar | Kotor | Bersih | Sebab keluar | Gate |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | 2026-11-09 11:00 | 2026-11-10 05:30 | 74 | 0.034263 | 0.033859 | -1.18% | -1.58% | `stop` | skipped (0 sebelumnya, rata-rata +0.00%) |
-| 2 | 2026-11-10 07:30 | 2026-11-10 10:30 | 12 | 0.034417 | 0.034304 | -0.33% | -0.73% | `signal` | skipped (1 sebelumnya, rata-rata -1.18%) |
-| 3 | 2026-11-10 15:30 | 2026-11-10 15:45 | 1 | 0.034599 | 0.033967 | -1.82% | -2.22% | `stop` | skipped (2 sebelumnya, rata-rata -0.75%) |
-| 4 | 2026-11-11 16:45 | 2026-11-11 18:00 | 5 | 0.034153 | 0.033721 | -1.26% | -1.66% | `stop` | skipped (3 sebelumnya, rata-rata -1.11%) |
-| 5 | 2026-11-13 08:15 | 2026-11-14 08:45 | 98 | 0.031509 | 0.031665 | +0.49% | +0.09% | `signal` | skipped (4 sebelumnya, rata-rata -1.15%) |
-| 6 | 2026-11-15 03:45 | 2026-11-15 18:15 | 58 | 0.028429 | 0.028251 | -0.63% | -1.02% | `signal` | skipped (5 sebelumnya, rata-rata -0.82%) |
-| 7 | 2026-11-16 17:30 | 2026-11-17 18:00 | 98 | 0.028 | 0.027968 | -0.11% | -0.51% | `signal` | skipped (6 sebelumnya, rata-rata -0.79%) |
-| 8 | 2026-11-17 22:00 | 2026-11-18 03:15 | 21 | 0.028394 | 0.028172 | -0.78% | -1.18% | `signal` | skipped (7 sebelumnya, rata-rata -0.69%) |
-| 9 | 2026-11-20 09:00 | 2026-11-20 09:30 | 2 | 0.02673 | 0.026386 | -1.29% | -1.68% | `stop` | skipped (8 sebelumnya, rata-rata -0.70%) |
+| 1 | 2026-11-09 11:00 | 2026-11-10 05:30 | 74 | 0.034263 | 0.033842 | -1.23% | -1.63% | `stop` | skipped (0 sebelumnya, rata-rata +0.00%) |
+| 2 | 2026-11-10 07:30 | 2026-11-10 10:30 | 12 | 0.034417 | 0.034304 | -0.33% | -0.73% | `signal` | skipped (1 sebelumnya, rata-rata -1.23%) |
+| 3 | 2026-11-10 15:30 | 2026-11-10 15:45 | 1 | 0.034599 | 0.033967 | -1.82% | -2.22% | `stop` | skipped (2 sebelumnya, rata-rata -0.78%) |
+| 4 | 2026-11-11 16:45 | 2026-11-11 18:00 | 5 | 0.034153 | 0.033721 | -1.26% | -1.66% | `stop` | skipped (3 sebelumnya, rata-rata -1.13%) |
+| 5 | 2026-11-13 08:15 | 2026-11-14 08:45 | 98 | 0.031509 | 0.031665 | +0.49% | +0.09% | `signal` | skipped (4 sebelumnya, rata-rata -1.16%) |
+| 6 | 2026-11-15 03:45 | 2026-11-15 18:15 | 58 | 0.028429 | 0.028251 | -0.63% | -1.02% | `signal` | skipped (5 sebelumnya, rata-rata -0.83%) |
+| 7 | 2026-11-16 17:30 | 2026-11-17 18:00 | 98 | 0.028000 | 0.027968 | -0.11% | -0.51% | `signal` | skipped (6 sebelumnya, rata-rata -0.80%) |
+| 8 | 2026-11-17 22:00 | 2026-11-18 03:15 | 21 | 0.028394 | 0.028172 | -0.78% | -1.18% | `signal` | skipped (7 sebelumnya, rata-rata -0.70%) |
+| 9 | 2026-11-20 09:00 | 2026-11-20 09:30 | 2 | 0.026730 | 0.026386 | -1.29% | -1.68% | `stop` | skipped (8 sebelumnya, rata-rata -0.71%) |
 | 10 | 2026-11-21 14:30 | 2026-11-22 02:30 | 48 | 0.024852 | 0.024402 | -1.81% | -2.20% | `stop` | skipped (9 sebelumnya, rata-rata -0.77%) |
-| 11 | 2026-11-22 10:15 | 2026-11-22 23:30 | 53 | 0.024671 | 0.024352 | -1.30% | -1.69% | `stop` | skipped (10 sebelumnya, rata-rata -0.87%) |
-| 12 | 2026-11-23 05:15 | 2026-11-23 20:15 | 60 | 0.024536 | 0.025887 | +5.51% | +5.08% | `signal` | skipped (11 sebelumnya, rata-rata -0.91%) |
+| 11 | 2026-11-22 10:15 | 2026-11-22 23:30 | 53 | 0.024671 | 0.024352 | -1.30% | -1.69% | `stop` | skipped (10 sebelumnya, rata-rata -0.88%) |
+| 12 | 2026-11-23 05:15 | 2026-11-23 20:15 | 60 | 0.024536 | 0.025887 | +5.51% | +5.08% | `signal` | skipped (11 sebelumnya, rata-rata -0.92%) |
 | 13 | 2026-11-25 07:00 | 2026-11-25 12:45 | 23 | 0.025329 | 0.024832 | -1.96% | -2.35% | `stop` | skipped (12 sebelumnya, rata-rata -0.38%) |
-| 14 | 2026-11-25 18:30 | 2026-11-26 15:45 | 85 | 0.02541 | 0.027012 | +6.31% | +5.88% | `signal` | skipped (13 sebelumnya, rata-rata -0.50%) |
-| 15 | 2026-11-26 18:45 | 2026-11-27 15:00 | 81 | 0.027285 | 0.026749 | -1.96% | -2.36% | `stop` | skipped (14 sebelumnya, rata-rata -0.01%) |
-| 16 | 2026-11-27 21:45 | 2026-11-28 05:30 | 31 | 0.027667 | 0.027778 | +0.40% | +0.00% | `signal` | skipped (15 sebelumnya, rata-rata -0.14%) |
+| 14 | 2026-11-25 18:30 | 2026-11-26 15:45 | 85 | 0.025410 | 0.027012 | +6.31% | +5.88% | `signal` | skipped (13 sebelumnya, rata-rata -0.50%) |
+| 15 | 2026-11-26 18:45 | 2026-11-27 15:00 | 81 | 0.027285 | 0.026749 | -1.96% | -2.36% | `stop` | skipped (14 sebelumnya, rata-rata -0.02%) |
+| 16 | 2026-11-27 21:45 | 2026-11-28 05:30 | 31 | 0.027667 | 0.027778 | +0.40% | +0.00% | `signal` | skipped (15 sebelumnya, rata-rata -0.15%) |
 | 17 | 2026-11-29 00:30 | 2026-11-29 03:45 | 13 | 0.026816 | 0.026599 | -0.81% | -1.20% | `signal` | skipped (16 sebelumnya, rata-rata -0.11%) |
 | 18 | 2026-11-29 14:15 | 2026-11-29 22:15 | 32 | 0.026997 | 0.026629 | -1.36% | -1.76% | `stop` | skipped (17 sebelumnya, rata-rata -0.15%) |
 | 19 | 2026-11-30 01:15 | 2026-11-30 15:00 | 55 | 0.027075 | 0.027093 | +0.07% | -0.33% | `signal` | skipped (18 sebelumnya, rata-rata -0.22%) |
@@ -6037,7 +6041,7 @@ Hasil bersih aturan tanpa gate, lalu hasil dengan gate beserta jumlah trade yang
 | RAY | -7.6% | -12.8% | -17.8% | -26.8% | -5.0% (3) | +0.0% (0) | +0.0% (0) | +0.0% (0) |
 | PYTH | -8.6% | -12.9% | -16.9% | -24.6% | -8.5% (9) | -5.4% (5) | -2.0% (3) | -1.8% (2) |
 | ORCA | -23.6% | -28.0% | -32.0% | -39.5% | +0.0% (0) | +0.0% (0) | +0.0% (0) | +0.0% (0) |
-| POPCAT | -14.2% | -19.2% | -23.9% | -32.5% | +0.0% (0) | +0.0% (0) | +0.0% (0) | +0.0% (0) |
+| POPCAT | -14.2% | -19.2% | -23.9% | -32.6% | +0.0% (0) | +0.0% (0) | +0.0% (0) | +0.0% (0) |
 | RENDER | -21.1% | -24.9% | -28.6% | -35.4% | +0.0% (0) | +0.0% (0) | +0.0% (0) | +0.0% (0) |
 
 ### Ambang pasar datar (ADX)
@@ -6051,10 +6055,10 @@ Ambang lebih tinggi menganggap lebih banyak waktu pasar sebagai datar, jadi atur
 | BONK | 42 | 24 | 14 | 9 | -30.1% | -16.5% | -11.4% | -8.1% |
 | WIF | 39 | 19 | 13 | 7 | -20.3% | -3.9% | +0.9% | -3.8% |
 | JTO | 43 | 33 | 20 | 9 | -41.6% | -40.9% | -25.8% | -13.7% |
-| RAY | 38 | 29 | 19 | 10 | -18.2% | -12.8% | -2.7% | -6.3% |
+| RAY | 38 | 29 | 19 | 10 | -18.2% | -12.8% | -2.7% | -6.9% |
 | PYTH | 34 | 24 | 15 | 10 | -7.9% | -12.9% | -8.4% | -13.0% |
 | ORCA | 41 | 29 | 16 | 9 | -37.4% | -28.0% | -11.2% | -14.1% |
-| POPCAT | 40 | 30 | 24 | 15 | -22.5% | -19.2% | -25.3% | -18.1% |
+| POPCAT | 40 | 30 | 24 | 15 | -22.5% | -19.2% | -25.3% | -18.2% |
 | RENDER | 40 | 25 | 15 | 9 | -28.9% | -24.9% | -16.6% | -14.1% |
 
 ### Jarak stop
@@ -6065,7 +6069,7 @@ Stop diletakkan sejauh sekian ATR di bawah harga masuk. 99 ATR praktis berarti t
 |---|---|---|---|---|---|
 | SOL | -20.5% (24) | -21.8% (18) | -17.4% (12) | -12.3% (4) | -6.8% (0) |
 | JUP | -20.7% (34) | -16.9% (23) | -9.5% (19) | -12.2% (13) | -11.2% (0) |
-| BONK | -24.3% (29) | -24.1% (25) | -16.5% (17) | -19.0% (11) | -22.6% (0) |
+| BONK | -24.3% (29) | -24.0% (25) | -16.5% (17) | -19.0% (11) | -22.6% (0) |
 | WIF | -13.6% (26) | -9.3% (17) | -3.9% (11) | -8.8% (9) | -19.6% (0) |
 | JTO | -31.6% (32) | -35.0% (27) | -40.9% (25) | -44.9% (20) | -43.5% (0) |
 | RAY | -23.0% (35) | -28.0% (30) | -12.8% (18) | -17.5% (13) | -25.6% (0) |
@@ -6080,16 +6084,16 @@ Tiga strategi di pembuat bot pada jendela yang sama, dengan dan tanpa gate. Seti
 
 | Token | Tiga candle | Tiga candle, gate | Tren | Tren, gate | DCA | DCA, gate |
 |---|---|---|---|---|---|---|
-| SOL | -17.4% (24) | +0.0% (0) | -7.3% (29) | +0.0% (0) | -44.1% (17) | +0.0% (0) |
-| JUP | -10.3% (27) | +0.0% (0) | -23.0% (40) | +0.0% (0) | -49.8% (17) | +0.0% (0) |
-| BONK | -16.5% (24) | +0.0% (0) | -34.4% (35) | +0.0% (0) | -38.9% (14) | +0.0% (0) |
-| WIF | -4.4% (19) | -8.1% (5) | -13.9% (27) | -14.0% (10) | -38.2% (15) | +0.0% (0) |
-| JTO | -40.9% (33) | +0.0% (0) | -45.9% (44) | +0.0% (0) | -64.0% (36) | +0.0% (0) |
-| RAY | -12.8% (29) | +0.0% (0) | -29.4% (39) | -1.4% (1) | -53.7% (20) | +0.0% (0) |
-| PYTH | -12.9% (24) | -5.4% (5) | -33.2% (33) | -1.4% (1) | -54.6% (25) | +0.0% (0) |
-| ORCA | -28.0% (29) | +0.0% (0) | -28.7% (37) | +0.0% (0) | -39.5% (18) | +0.0% (0) |
-| POPCAT | -19.2% (30) | +0.0% (0) | -26.0% (43) | +0.0% (0) | -43.9% (15) | +0.0% (0) |
-| RENDER | -24.9% (25) | +0.0% (0) | -33.2% (34) | +0.0% (0) | -51.2% (24) | +0.0% (0) |
+| SOL | -17.4% (24) | +0.0% (0) | -7.3% (29) | +0.0% (0) | -45.6% (20) | +0.0% (0) |
+| JUP | -10.3% (27) | +0.0% (0) | -23.0% (40) | +0.0% (0) | -58.9% (22) | +0.0% (0) |
+| BONK | -16.5% (24) | +0.0% (0) | -34.4% (35) | +0.0% (0) | -52.3% (22) | +0.0% (0) |
+| WIF | -4.4% (19) | -8.1% (5) | -13.9% (27) | -14.0% (10) | -40.2% (15) | +0.0% (0) |
+| JTO | -40.9% (33) | +0.0% (0) | -45.9% (44) | +0.0% (0) | -58.4% (33) | +0.0% (0) |
+| RAY | -12.8% (29) | +0.0% (0) | -29.4% (39) | -1.4% (1) | -56.0% (21) | +0.0% (0) |
+| PYTH | -12.9% (24) | -5.4% (5) | -33.2% (33) | -1.4% (1) | -54.4% (24) | +0.0% (0) |
+| ORCA | -28.0% (29) | +0.0% (0) | -30.2% (37) | +0.0% (0) | -40.0% (19) | +0.0% (0) |
+| POPCAT | -19.2% (30) | +0.0% (0) | -26.1% (43) | +0.0% (0) | -46.1% (20) | +0.0% (0) |
+| RENDER | -24.9% (25) | +0.0% (0) | -33.2% (34) | +0.0% (0) | -51.2% (22) | +0.0% (0) |
 
 ## Lampiran D: Negara dan bahasa awalnya
 

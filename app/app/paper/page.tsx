@@ -14,9 +14,9 @@ type Run = {
 
 // The scheduled GitHub Actions job commits each round to the paper-data branch; the copy bundled with
 // the site is only a fallback.
-const LIVE = "https://raw.githubusercontent.com/bryankwandou/ambertick/paper-data/paper-run.json";
-const WORKFLOW = "https://github.com/bryankwandou/ambertick/actions/workflows/paper.yml";
-const HISTORY = "https://github.com/bryankwandou/ambertick/commits/paper-data";
+const LIVE = "https://raw.githubusercontent.com/VBryanKwandou/ambertick/paper-data/paper-run.json";
+const WORKFLOW = "https://github.com/VBryanKwandou/ambertick/actions/workflows/paper.yml";
+const HISTORY = "https://github.com/VBryanKwandou/ambertick/commits/paper-data";
 
 const fmt = (iso: string) => new Date(iso).toISOString().slice(5, 16).replace("T", " ");
 const px = (n: number) => (n < 0.01 ? n.toPrecision(4) : n.toFixed(n < 1 ? 5 : 3));
@@ -77,10 +77,11 @@ export default function PaperPage() {
         <div>
           <h1 className="display">Paper run</h1>
           <p>
-            The bot runs by itself on GitHub Actions, with no computer switched on. Each time a 15-minute candle closes it reads every token&apos;s signal, fills
+            The bot runs by itself on GitHub Actions, with no computer switched on. Each round reads the latest closed 15-minute candle for every token, fills
             paper trades at the live price moved by the cost Jupiter quoted for that swap, seals the decision on Solana devnet, and commits the round to the{" "}
             <a href={HISTORY} target="_blank" rel="noreferrer">paper-data branch</a>. No mainnet transaction is sent.{" "}
-            <a href={WORKFLOW} target="_blank" rel="noreferrer">See every run</a>.
+            <a href={WORKFLOW} target="_blank" rel="noreferrer">See every run</a>. GitHub starts the job about every 40
+            minutes, so some candles have no round, and there are no rounds between 13 December 08:08 and 18 December 23:59 UTC.
           </p>
         </div>
       </div>
