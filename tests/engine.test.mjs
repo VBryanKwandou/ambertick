@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { ema, colourCandles, signalAt, backtest, backtestGated, gate, atrAdx } from "../lib/engine.mjs";
+import { ema, colourCandles, signalAt, backtest, backtestGated, gate, atrAdx, mergePages } from "../lib/engine.mjs";
 
 // synthetic 15-minute candles from a close series
 function candlesFrom(closes) {
@@ -78,6 +78,16 @@ test("gated backtest only uses trades closed before each entry", () => {
   const raw = backtest(rows, 0.002);
   assert.equal(g.taken + g.skipped, raw.count);
   assert.ok(g.skipped >= Math.min(3, raw.count), "first trades are always skipped for lack of history");
+});
+
+test("mergePages keeps the overlap copy that continues from the previous close", () => {
+  const c = (t, o, cl) => [t, o, Math.max(o, cl), Math.min(o, cl), cl, 1];
+  // newest page first; 1800 is the oldest candle of page one (raw open 10.5) and the newest of page two
+  const pages = [[c(3600, 12, 13), c(2700, 11, 12), c(1800, 10.5, 11)], [c(1800, 10, 11), c(900, 9, 10), c(0, 8.7, 9)]];
+  const out = mergePages(pages, { end: 3600, keep: 3 });
+  assert.deepEqual(out.map((x) => x[0]), [900, 1800, 2700]);
+  assert.equal(out[1][1], 10);
+  for (let i = 1; i < out.length; i++) assert.equal(out[i][1], out[i - 1][4]);
 });
 
 test("ATR is positive once warmed up", () => {

@@ -1,5 +1,5 @@
 import "server-only";
-import { backtest, backtestGated, colourCandles, type Candle } from "./engine.mjs";
+import { backtest, backtestGated, colourCandles, mergePages, type Candle } from "./engine.mjs";
 import { TOKENS, type TokenInfo } from "./tokens";
 import { cgHeaders } from "./market";
 
@@ -46,17 +46,15 @@ async function page(pool: string, mint: string, before: number): Promise<Candle[
 
 async function run(token: TokenInfo) {
   const pool = PROOF.pools[token.symbol];
-  let all: Candle[] = [];
+  const pages: Candle[][] = [];
   let before = PROOF.end;
-  for (let p = 0; p < 4 && all.length < PROOF.candles + 10; p++) {
+  for (let p = 0; p < 4; p++) {
     const list = await page(pool, token.mint, before);
     if (!list.length) break;
-    all = all.concat(list);
+    pages.push(list);
     before = list[list.length - 1][0];
   }
-  const byT = new Map<number, Candle>();
-  for (const c of all) if (c[0] < PROOF.end) byT.set(c[0], c);
-  const c = [...byT.values()].sort((a, b) => a[0] - b[0]).slice(-PROOF.candles);
+  const c = mergePages(pages, { end: PROOF.end, keep: PROOF.candles });
   const rows = colourCandles(c);
   const bt = backtest(rows, PROOF.costPerSide);
   const g = backtestGated(rows, PROOF.costPerSide);

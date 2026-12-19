@@ -47,6 +47,7 @@ export const RULES: {
   emaFast: number; emaSlow: number; adxPeriod: number; adxSideways: number;
   atrPeriod: number; stopAtr: number; botFeeOnProfit: number;
 };
+export function mergePages(pages: Candle[][], opts?: { end?: number; keep?: number }): Candle[];
 export function ema(values: number[], n: number): number[];
 export function macdHistogram(closes: number[]): number[];
 export function atrAdx(candles: Candle[], n?: number): { atr: number[]; adx: number[] };

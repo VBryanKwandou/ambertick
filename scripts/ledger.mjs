@@ -4,7 +4,7 @@
 // count, net, hold and drawdown all equal the proof row.
 // Run: node scripts/ledger.mjs   (needs COINGECKO_API_KEY in env or .env.local)
 import fs from "node:fs";
-import { RULES, colourCandles, backtest, backtestGated, runStrategy, signalAt } from "../lib/engine.mjs";
+import { RULES, colourCandles, backtest, backtestGated, mergePages, runStrategy, signalAt } from "../lib/engine.mjs";
 
 let KEY = process.env.COINGECKO_API_KEY;
 if (!KEY && fs.existsSync(".env.local")) KEY = (fs.readFileSync(".env.local", "utf8").match(/COINGECKO_API_KEY=(.+)/) || [])[1]?.trim().replace(/"/g, "");
@@ -35,19 +35,18 @@ const j = async (url) => {
   throw new Error("rate limited");
 };
 
-async function candles(pool, mint, end, want) {
-  let all = [];
+async function candles(pool, mint, end, keep) {
+  const pages = [];
   let before = end;
-  for (let p = 0; p < 4 && all.length < want + 10; p++) {
+  for (let p = 0; p < 4; p++) {
     const q = new URLSearchParams({ aggregate: "15", limit: "1000", currency: "usd", token: mint, before_timestamp: String(before) });
     const d = await j(`${CG}/onchain/networks/solana/pools/${pool}/ohlcv/minute?${q}`);
     const list = d.data.attributes.ohlcv_list;
     if (!list.length) break;
-    all = all.concat(list);
+    pages.push(list);
     before = list[list.length - 1][0];
   }
-  const seen = new Set();
-  return all.filter((c) => c[0] < end && (seen.has(c[0]) ? false : seen.add(c[0]))).sort((a, b) => a[0] - b[0]).slice(-want);
+  return mergePages(pages, { end, keep });
 }
 
 const pct = (x, d = 1) => (x * 100).toFixed(d);
