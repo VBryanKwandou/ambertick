@@ -1,7 +1,7 @@
-// Trade ledger behind data/proof.json. Rebuilds the same candle window for each token
-// (same pool, same three pages of 15-minute candles, ending where the proof run ended),
-// re-runs the same backtest and writes every trade plus the gate's decision for it.
-// A token is marked "matches" only when count, net, hold and drawdown equal the proof row.
+// Trade ledger behind data/proof.json. Rebuilds the same candle window for each token (same pool,
+// same 3,000 closed 15-minute candles ending at proof.windowEnd), re-runs the same backtest and
+// writes every trade plus the gate's decision for it. A token is marked "matches" only when candles,
+// count, net, hold and drawdown all equal the proof row.
 // Run: node scripts/ledger.mjs   (needs COINGECKO_API_KEY in env or .env.local)
 import fs from "node:fs";
 import { RULES, colourCandles, backtest, backtestGated, runStrategy, signalAt } from "../lib/engine.mjs";
@@ -35,23 +35,11 @@ const j = async (url) => {
   throw new Error("rate limited");
 };
 
-async function findPool(mint, name, dex) {
-  for (let page = 1; page <= 3; page++) {
-    const d = await j(`${CG}/onchain/networks/solana/tokens/${mint}/pools?page=${page}`);
-    const hit = d.data.find((p) => p.attributes.name === name && p.relationships?.dex?.data?.id === dex && p.relationships?.base_token?.data?.id === `solana_${mint}`)
-      ?? d.data.find((p) => p.attributes.name === name && p.relationships?.dex?.data?.id === dex);
-    if (hit) return { address: hit.attributes.address, name, dex };
-    if (!d.data.length) break;
-  }
-  return null;
-}
-
-async function candles(pool, mint, end) {
+async function candles(pool, mint, end, want) {
   let all = [];
   let before = end;
-  for (let p = 0; p < 3; p++) {
-    const q = new URLSearchParams({ aggregate: "15", limit: "1000", currency: "usd", token: mint });
-    if (before) q.set("before_timestamp", String(before));
+  for (let p = 0; p < 4 && all.length < want + 10; p++) {
+    const q = new URLSearchParams({ aggregate: "15", limit: "1000", currency: "usd", token: mint, before_timestamp: String(before) });
     const d = await j(`${CG}/onchain/networks/solana/pools/${pool}/ohlcv/minute?${q}`);
     const list = d.data.attributes.ohlcv_list;
     if (!list.length) break;
@@ -59,34 +47,24 @@ async function candles(pool, mint, end) {
     before = list[list.length - 1][0];
   }
   const seen = new Set();
-  return all.filter((c) => (seen.has(c[0]) ? false : seen.add(c[0]))).sort((a, b) => a[0] - b[0]);
+  return all.filter((c) => c[0] < end && (seen.has(c[0]) ? false : seen.add(c[0]))).sort((a, b) => a[0] - b[0]).slice(-want);
 }
 
 const pct = (x, d = 1) => (x * 100).toFixed(d);
 const proof = JSON.parse(fs.readFileSync("data/proof.json", "utf8"));
-const runAt = Math.floor(Date.parse(proof.generatedAt) / 1000);
+const END = Math.floor(Date.parse(proof.windowEnd) / 1000);
 const COST = proof.costPerSide;
-const out = { generatedAt: new Date().toISOString(), proofGeneratedAt: proof.generatedAt, costPerSide: COST, tokens: [] };
+const out = { generatedAt: new Date().toISOString(), windowEnd: proof.windowEnd, costPerSide: COST, tokens: [] };
 
 for (const row of proof.rows) {
   const mint = MINTS[row.sym];
-  const pool = await findPool(mint, row.pool, row.dex);
-  if (!pool) { out.tokens.push({ sym: row.sym, error: "pool not found" }); console.log(row.sym, "pool not found"); continue; }
-  let best = null;
-  for (const shift of [900, 0, 1800, -900, 2700]) {
-    const c = await candles(pool.address, mint, runAt + shift);
-    const rows = colourCandles(c);
-    const bt = backtest(rows, COST);
-    const got = { candles: c.length, trades: bt.count, net: pct(bt.netReturn), hold: pct(bt.buyHold), dd: pct(bt.maxDrawdown) };
-    const want = { candles: row.candles, trades: row.trades, net: row.net, hold: row.hold, dd: row.dd };
-    const same = Object.keys(want).filter((k) => String(got[k]) === String(want[k]));
-    if (!best || same.length > best.same.length) best = { shift, c, rows, bt, got, same, want };
-    // Several end points can give the same trades. Keep looking until buy-and-hold matches too;
-    // when none does (the proof run read its last candle while it was still forming), the
-    // closest window wins. Trades, net and drawdown never depend on that last close.
-    if (same.length === Object.keys(want).length) break;
-  }
-  const { c, rows, bt, got, want, same } = best;
+  const pool = { address: row.poolAddress, name: row.pool, dex: row.dex };
+  const c = await candles(pool.address, mint, END, row.candles);
+  const rows = colourCandles(c);
+  const bt = backtest(rows, COST);
+  const got = { candles: c.length, trades: bt.count, net: pct(bt.netReturn), hold: pct(bt.buyHold), dd: pct(bt.maxDrawdown) };
+  const want = { candles: row.candles, trades: row.trades, net: row.net, hold: row.hold, dd: row.dd };
+  const same = Object.keys(want).filter((k) => String(got[k]) === String(want[k]));
   const trades = bt.trades.map((t, k) => {
     const prior = bt.trades.slice(0, k).filter((p) => p.exitT <= t.entryT);
     const avg = prior.length ? prior.reduce((s, p) => s + p.gross, 0) / prior.length : 0;
@@ -141,7 +119,7 @@ for (const row of proof.rows) {
     }) };
   }
   out.tokens.push(entry);
-  console.log(row.sym.padEnd(7), pool.address, "shift", best.shift, entry.check.matches ? "MATCH" : `partial ${same.join(",")}`, JSON.stringify(got));
+  console.log(row.sym.padEnd(7), pool.address, entry.check.matches ? "MATCH" : `partial ${same.join(",")}`, JSON.stringify(got));
 }
 
 fs.writeFileSync("data/ledger.json", JSON.stringify(out, null, 1));

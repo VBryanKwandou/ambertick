@@ -215,7 +215,7 @@ const SLIDES: Slide[] = [
         <ul className="dk-links">
           <li><a href="/app">ambertick.vercel.app/app</a></li>
           <li><a href="/demo.mp4">Demo video, 2 min 27 s</a></li>
-          <li><a href="https://github.com/bryankwandou/ambertick">github.com/bryankwandou/ambertick</a></li>
+          <li><a href="https://github.com/VBryanKwandou/ambertick">github.com/VBryanKwandou/ambertick</a></li>
         </ul>
         <p className="dk-note">Swap quotes by Jupiter.</p>
       </div>

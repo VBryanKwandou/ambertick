@@ -11,7 +11,7 @@ export function Footer() {
             <Wordmark size={28} />
           </span>
           <nav aria-label="Footer" style={{ display: "flex", gap: 20, flexWrap: "wrap" }}>
-            <a href="https://github.com/bryankwandou/ambertick" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://github.com/VBryanKwandou/ambertick" target="_blank" rel="noreferrer">GitHub</a>
             <Link href="/app">Dashboard</Link>
             <Link href="/#receipts">Receipts</Link>
             <Link href="/#run">Run it yourself</Link>

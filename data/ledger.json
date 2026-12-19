@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-12T19:48:47.093Z",
- "proofGeneratedAt": "2026-12-11T12:45:00Z",
+ "generatedAt": "2026-12-19T10:45:54.889Z",
+ "windowEnd": "2026-12-11T12:45:00.000Z",
  "costPerSide": 0.002,
  "tokens": [
   {
@@ -12,41 +12,42 @@
     "dex": "orca"
    },
    "window": {
-    "from": 1794295800,
-    "to": 1796993100,
-    "candles": 2998
+    "from": 1794293100,
+    "to": 1796992200,
+    "candles": 3000
    },
    "check": {
-    "matches": false,
+    "matches": true,
     "matched": [
      "candles",
      "trades",
      "net",
+     "hold",
      "dd"
     ],
     "proof": {
-     "candles": 2998,
+     "candles": 3000,
      "trades": 24,
      "net": "-17.4",
-     "hold": "-29.7",
+     "hold": "-31.6",
      "dd": "19.2"
     },
     "rebuilt": {
-     "candles": 2998,
+     "candles": 3000,
      "trades": 24,
      "net": "-17.4",
-     "hold": "-30.4",
+     "hold": "-31.6",
      "dd": "19.2"
     }
    },
    "summary": {
     "trades": 24,
     "winRate": 0.20833333333333334,
-    "netReturn": -0.17364317194378986,
-    "buyHold": -0.3036197663731858,
-    "maxDrawdown": 0.1920187596252092,
-    "avgGross": -0.0036821386820371366,
-    "avgNet": -0.007663424855863725,
+    "netReturn": -0.17364317194361711,
+    "buyHold": -0.31628840170419925,
+    "maxDrawdown": 0.19201875962504023,
+    "avgGross": -0.0036821386820285553,
+    "avgNet": -0.007663424855855171,
     "botFees": 0
    },
    "trades": [
@@ -70,9 +71,9 @@
      "exitT": 1794583800,
      "candlesHeld": 19,
      "entry": 80.33044844879191,
-     "exit": 79.10607383393273,
-     "gross": -0.015241725130411665,
-     "net": -0.019176819196790595,
+     "exit": 79.10607383394927,
+     "gross": -0.015241725130205719,
+     "net": -0.019176819196585315,
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 1,
@@ -90,7 +91,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 2,
-     "priorAvgGross": -0.009801246856264656
+     "priorAvgGross": -0.009801246856161683
     },
     {
      "n": 4,
@@ -104,7 +105,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 3,
-     "priorAvgGross": -0.015228066608865554
+     "priorAvgGross": -0.015228066608796905
     },
     {
      "n": 5,
@@ -118,7 +119,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 4,
-     "priorAvgGross": -0.014020733396778534
+     "priorAvgGross": -0.014020733396727048
     },
     {
      "n": 6,
@@ -132,7 +133,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 5,
-     "priorAvgGross": -0.005352034020371055
+     "priorAvgGross": -0.005352034020329866
     },
     {
      "n": 7,
@@ -146,7 +147,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 6,
-     "priorAvgGross": -0.0051331368450120984
+     "priorAvgGross": -0.005133136844977774
     },
     {
      "n": 8,
@@ -160,7 +161,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 7,
-     "priorAvgGross": -0.006664679221496875
+     "priorAvgGross": -0.006664679221467454
     },
     {
      "n": 9,
@@ -174,7 +175,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 8,
-     "priorAvgGross": -0.0009556860505547243
+     "priorAvgGross": -0.000955686050528981
     },
     {
      "n": 10,
@@ -188,7 +189,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 9,
-     "priorAvgGross": -0.0015077956514379684
+     "priorAvgGross": -0.0015077956514150854
     },
     {
      "n": 11,
@@ -202,7 +203,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 10,
-     "priorAvgGross": -0.0027963194461397057
+     "priorAvgGross": -0.002796319446119111
     },
     {
      "n": 12,
@@ -216,7 +217,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 11,
-     "priorAvgGross": -0.0010816047154777312
+     "priorAvgGross": -0.0010816047154590088
     },
     {
      "n": 13,
@@ -230,7 +231,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 12,
-     "priorAvgGross": -0.002209128058396496
+     "priorAvgGross": -0.002209128058379334
     },
     {
      "n": 14,
@@ -244,7 +245,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 13,
-     "priorAvgGross": -0.0030776813468573836
+     "priorAvgGross": -0.0030776813468415412
     },
     {
      "n": 15,
@@ -258,7 +259,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 14,
-     "priorAvgGross": -0.0030783090655909944
+     "priorAvgGross": -0.003078309065576284
     },
     {
      "n": 16,
@@ -272,7 +273,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 15,
-     "priorAvgGross": -0.0038915869398354675
+     "priorAvgGross": -0.0038915869398217376
     },
     {
      "n": 17,
@@ -286,7 +287,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 16,
-     "priorAvgGross": -0.004617264971331504
+     "priorAvgGross": -0.0046172649713186326
     },
     {
      "n": 18,
@@ -300,7 +301,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 17,
-     "priorAvgGross": -0.004661316371734927
+     "priorAvgGross": -0.004661316371722813
     },
     {
      "n": 19,
@@ -314,7 +315,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 18,
-     "priorAvgGross": -0.00593817544465917
+     "priorAvgGross": -0.005938175444647729
     },
     {
      "n": 20,
@@ -328,7 +329,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 19,
-     "priorAvgGross": -0.007044569371571221
+     "priorAvgGross": -0.007044569371560383
     },
     {
      "n": 21,
@@ -342,7 +343,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 20,
-     "priorAvgGross": -0.003096627149662229
+     "priorAvgGross": -0.0030966271496519317
     },
     {
      "n": 22,
@@ -356,7 +357,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 21,
-     "priorAvgGross": -0.0034987978468028957
+     "priorAvgGross": -0.0034987978467930884
     },
     {
      "n": 23,
@@ -370,7 +371,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 22,
-     "priorAvgGross": -0.0041325184287298285
+     "priorAvgGross": -0.004132518428720467
     },
     {
      "n": 24,
@@ -384,7 +385,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 23,
-     "priorAvgGross": -0.0031732796788776375
+     "priorAvgGross": -0.0031732796788686833
     }
    ],
    "sensitivity": {
@@ -392,32 +393,32 @@
      {
       "cost": 0.001,
       "trades": 24,
-      "net": -0.13294814243088715,
-      "avgGross": -0.0036821386820371366,
+      "net": -0.13294814243070585,
+      "avgGross": -0.0036821386820285553,
       "gatedTaken": 0,
       "gatedNet": 0
      },
      {
       "cost": 0.002,
       "trades": 24,
-      "net": -0.17364317194378986,
-      "avgGross": -0.0036821386820371366,
+      "net": -0.17364317194361711,
+      "avgGross": -0.0036821386820285553,
       "gatedTaken": 0,
       "gatedNet": 0
      },
      {
       "cost": 0.003,
       "trades": 24,
-      "net": -0.21246613678649795,
-      "avgGross": -0.0036821386820371366,
+      "net": -0.21246613678633308,
+      "avgGross": -0.0036821386820285553,
       "gatedTaken": 0,
       "gatedNet": 0
      },
      {
       "cost": 0.005,
       "trades": 24,
-      "net": -0.2848296285014751,
-      "avgGross": -0.0036821386820371366,
+      "net": -0.28482962850132554,
+      "avgGross": -0.0036821386820285553,
       "gatedTaken": 0,
       "gatedNet": 0
      }
@@ -426,60 +427,60 @@
      {
       "adx": 15,
       "trades": 38,
-      "net": -0.3074793719396278,
+      "net": -0.30747937193948316,
       "winRate": 0.18421052631578946,
-      "avgGross": -0.005466050373100451
+      "avgGross": -0.0054660503730950315
      },
      {
       "adx": 20,
       "trades": 24,
-      "net": -0.17364317194378986,
+      "net": -0.17364317194361711,
       "winRate": 0.20833333333333334,
-      "avgGross": -0.0036821386820371366
+      "avgGross": -0.0036821386820285553
      },
      {
       "adx": 25,
       "trades": 17,
-      "net": -0.16572619483647022,
+      "net": -0.16572619483640905,
       "winRate": 0.17647058823529413,
-      "avgGross": -0.006323220888587513
+      "avgGross": -0.006323220888583274
      },
      {
       "adx": 30,
       "trades": 10,
-      "net": -0.09134924413686596,
+      "net": -0.09134924413679935,
       "winRate": 0.4,
-      "avgGross": -0.005347974036095859
+      "avgGross": -0.005347974036088654
      }
     ],
     "stop": [
      {
       "stop": 1,
       "trades": 29,
-      "net": -0.20543848139621035,
+      "net": -0.20543595777010937,
       "stops": 24,
-      "maxDrawdown": 0.20543848139621035
+      "maxDrawdown": 0.20543595777010937
      },
      {
       "stop": 1.5,
       "trades": 27,
-      "net": -0.21783942995147765,
+      "net": -0.21783568781289375,
       "stops": 18,
-      "maxDrawdown": 0.21783942995147765
+      "maxDrawdown": 0.21783568781289375
      },
      {
       "stop": 2,
       "trades": 24,
-      "net": -0.17364317194378986,
+      "net": -0.17364317194361711,
       "stops": 12,
-      "maxDrawdown": 0.1920187596252092
+      "maxDrawdown": 0.19201875962504023
      },
      {
       "stop": 3,
       "trades": 23,
-      "net": -0.12263977741334953,
+      "net": -0.1226397774130723,
       "stops": 4,
-      "maxDrawdown": 0.13445706469666574
+      "maxDrawdown": 0.1344570646963923
      },
      {
       "stop": 99,
@@ -495,8 +496,8 @@
       "useGate": false,
       "trades": 24,
       "skipped": 0,
-      "net": -0.17364317194378986,
-      "maxDrawdown": 0.1920187596252092,
+      "net": -0.17364317194361711,
+      "maxDrawdown": 0.19201875962504023,
       "winRate": 0.20833333333333334
      },
      {
@@ -513,8 +514,8 @@
       "useGate": false,
       "trades": 29,
       "skipped": 0,
-      "net": -0.07327821490778463,
-      "maxDrawdown": 0.08670307952688616,
+      "net": -0.07327821490727682,
+      "maxDrawdown": 0.08670307952638578,
       "winRate": 0.27586206896551724
      },
      {
@@ -529,17 +530,17 @@
      {
       "strategy": "dca",
       "useGate": false,
-      "trades": 17,
+      "trades": 20,
       "skipped": 0,
-      "net": -0.4412930078525572,
-      "maxDrawdown": 0.4412930078525572,
+      "net": -0.4562409527048469,
+      "maxDrawdown": 0.4562409527048469,
       "winRate": 0
      },
      {
       "strategy": "dca",
       "useGate": true,
       "trades": 0,
-      "skipped": 18,
+      "skipped": 21,
       "net": 0,
       "maxDrawdown": 0,
       "winRate": 0
@@ -1906,41 +1907,42 @@
     "dex": "meteora"
    },
    "window": {
-    "from": 1792834200,
+    "from": 1792832400,
     "to": 1796992200,
-    "candles": 2998
+    "candles": 3000
    },
    "check": {
-    "matches": false,
+    "matches": true,
     "matched": [
      "candles",
      "trades",
      "net",
+     "hold",
      "dd"
     ],
     "proof": {
-     "candles": 2998,
+     "candles": 3000,
      "trades": 27,
      "net": "-9.5",
-     "hold": "-33.4",
+     "hold": "-33.6",
      "dd": "21.2"
     },
     "rebuilt": {
-     "candles": 2998,
+     "candles": 3000,
      "trades": 27,
      "net": "-9.5",
-     "hold": "-33.3",
+     "hold": "-33.6",
      "dd": "21.2"
     }
    },
    "summary": {
     "trades": 27,
     "winRate": 0.2222222222222222,
-    "netReturn": -0.09471993492395614,
-    "buyHold": -0.3331406571078894,
-    "maxDrawdown": 0.2115167152335219,
-    "avgGross": 0.001151580680299697,
-    "avgNet": -0.002849021036098779,
+    "netReturn": -0.0947195738576202,
+    "buyHold": -0.33588312197461867,
+    "maxDrawdown": 0.21151640075098588,
+    "avgGross": 0.0011515952162357073,
+    "avgNet": -0.002849006558248371,
     "botFees": 0
    },
    "trades": [
@@ -1950,9 +1952,9 @@
      "exitT": 1793032200,
      "candlesHeld": 2,
      "entry": 0.28195852915583,
-     "exit": 0.2774857795303438,
-     "gross": -0.015863147104921205,
-     "net": -0.019795757969089944,
+     "exit": 0.2774858874902281,
+     "gross": -0.015862764212143943,
+     "net": -0.01979537660635211,
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 0,
@@ -1964,13 +1966,13 @@
      "exitT": 1793239200,
      "candlesHeld": 140,
      "entry": 0.27725092537952617,
-     "exit": 0.2715010808460153,
-     "gross": -0.020738774904501933,
-     "net": -0.024651902759983524,
+     "exit": 0.2715010835007935,
+     "gross": -0.020738765329139208,
+     "net": -0.02465189322288397,
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 1,
-     "priorAvgGross": -0.015863147104921205
+     "priorAvgGross": -0.015862764212143943
     },
     {
      "n": 3,
@@ -1978,13 +1980,13 @@
      "exitT": 1793295000,
      "candlesHeld": 4,
      "entry": 0.28198434501866937,
-     "exit": 0.275949685033726,
-     "gross": -0.0214006915332261,
-     "net": -0.0253111743698593,
+     "exit": 0.27594968503429484,
+     "gross": -0.021400691531208937,
+     "net": -0.025311174367850242,
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 2,
-     "priorAvgGross": -0.01830096100471157
+     "priorAvgGross": -0.018300764770641575
     },
     {
      "n": 4,
@@ -1992,13 +1994,13 @@
      "exitT": 1793634300,
      "candlesHeld": 323,
      "entry": 0.2548717355286757,
-     "exit": 0.24770213799774043,
-     "gross": -0.02813021819019479,
-     "net": -0.032013809838306706,
+     "exit": 0.24770213799776977,
+     "gross": -0.02813021819007966,
+     "net": -0.03201380983819213,
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 3,
-     "priorAvgGross": -0.019334204514216413
+     "priorAvgGross": -0.019334073690830695
     },
     {
      "n": 5,
@@ -2012,7 +2014,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 4,
-     "priorAvgGross": -0.021533207933211007
+     "priorAvgGross": -0.021533109815642937
     },
     {
      "n": 6,
@@ -2026,7 +2028,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 5,
-     "priorAvgGross": -0.020379921118259016
+     "priorAvgGross": -0.02037984262420456
     },
     {
      "n": 7,
@@ -2040,7 +2042,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 6,
-     "priorAvgGross": -0.019752785825422153
+     "priorAvgGross": -0.019752720413710106
     },
     {
      "n": 8,
@@ -2054,7 +2056,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 7,
-     "priorAvgGross": -0.0201594144264347
+     "priorAvgGross": -0.020159358359252946
     },
     {
      "n": 9,
@@ -2068,7 +2070,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 8,
-     "priorAvgGross": -0.0202155324962624
+     "priorAvgGross": -0.020215483437478365
     },
     {
      "n": 10,
@@ -2082,7 +2084,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 9,
-     "priorAvgGross": -0.009104808525281123
+     "priorAvgGross": -0.009104764917473092
     },
     {
      "n": 11,
@@ -2096,7 +2098,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 10,
-     "priorAvgGross": -0.010176975277845446
+     "priorAvgGross": -0.010176936030818217
     },
     {
      "n": 12,
@@ -2110,7 +2112,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 11,
-     "priorAvgGross": -0.008168860027118282
+     "priorAvgGross": -0.00816882434800262
     },
     {
      "n": 13,
@@ -2124,7 +2126,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 12,
-     "priorAvgGross": -0.007711126319052177
+     "priorAvgGross": -0.007711093613196153
     },
     {
      "n": 14,
@@ -2138,7 +2140,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 13,
-     "priorAvgGross": -0.008805273679580488
+     "priorAvgGross": -0.008805243489559543
     },
     {
      "n": 15,
@@ -2152,7 +2154,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 14,
-     "priorAvgGross": -0.008891537573046773
+     "priorAvgGross": -0.008891509539455897
     },
     {
      "n": 16,
@@ -2166,7 +2168,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 15,
-     "priorAvgGross": -0.009814854530645989
+     "priorAvgGross": -0.00981482836596117
     },
     {
      "n": 17,
@@ -2180,7 +2182,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 16,
-     "priorAvgGross": -0.010486986630159047
+     "priorAvgGross": -0.010486962100767029
     },
     {
      "n": 18,
@@ -2194,7 +2196,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 17,
-     "priorAvgGross": -0.005273830850787684
+     "priorAvgGross": -0.005273807764301079
     },
     {
      "n": 19,
@@ -2208,7 +2210,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 18,
-     "priorAvgGross": 0.00028115492359278817
+     "priorAvgGross": 0.0002811767274968038
     },
     {
      "n": 20,
@@ -2222,7 +2224,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 19,
-     "priorAvgGross": -0.0006140083474618304
+     "priorAvgGross": -0.0006139876911317104
     },
     {
      "n": 21,
@@ -2236,7 +2238,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 20,
-     "priorAvgGross": -0.0011951097600559457
+     "priorAvgGross": -0.0011950901365423317
     },
     {
      "n": 22,
@@ -2250,7 +2252,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 21,
-     "priorAvgGross": -0.002017966643213499
+     "priorAvgGross": -0.002017947954152914
     },
     {
      "n": 23,
@@ -2264,7 +2266,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 22,
-     "priorAvgGross": -0.0028320002465804543
+     "priorAvgGross": -0.0028319824070226233
     },
     {
      "n": 24,
@@ -2278,7 +2280,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 23,
-     "priorAvgGross": -0.0011683160626061691
+     "priorAvgGross": -0.0011682989986812873
     },
     {
      "n": 25,
@@ -2292,7 +2294,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 24,
-     "priorAvgGross": -0.0025233213704574328
+     "priorAvgGross": -0.002523305017529421
     },
     {
      "n": 26,
@@ -2306,7 +2308,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 25,
-     "priorAvgGross": 0.0026701124018001423
+     "priorAvgGross": 0.0026701281006110333
     },
     {
      "n": 27,
@@ -2320,7 +2322,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 26,
-     "priorAvgGross": 0.0018393196675693306
+     "priorAvgGross": 0.0018393347625798029
     }
    ],
    "sensitivity": {
@@ -2328,32 +2330,32 @@
      {
       "cost": 0.001,
       "trades": 27,
-      "net": -0.04441331069919652,
-      "avgGross": 0.001151580680299697,
+      "net": -0.0444129295683201,
+      "avgGross": 0.0011515952162357073,
       "gatedTaken": 1,
       "gatedNet": -0.020891656621323307
      },
      {
       "cost": 0.002,
       "trades": 27,
-      "net": -0.09471993492395614,
-      "avgGross": 0.001151580680299697,
+      "net": -0.0947195738576202,
+      "avgGross": 0.0011515952162357073,
       "gatedTaken": 0,
       "gatedNet": 0
      },
      {
       "cost": 0.003,
       "trades": 27,
-      "net": -0.14242467553972005,
-      "avgGross": 0.001151580680299697,
+      "net": -0.14242433350017647,
+      "avgGross": 0.0011515952162357073,
       "gatedTaken": 0,
       "gatedNet": 0
      },
      {
       "cost": 0.005,
       "trades": 27,
-      "net": -0.2305505602876755,
-      "avgGross": 0.001151580680299697,
+      "net": -0.23055025339669166,
+      "avgGross": 0.0011515952162357073,
       "gatedTaken": 0,
       "gatedNet": 0
      }
@@ -2362,60 +2364,60 @@
      {
       "adx": 15,
       "trades": 40,
-      "net": -0.1650474896104388,
+      "net": -0.165047164670583,
       "winRate": 0.225,
-      "avgGross": 0.00013425492396060555
+      "avgGross": 0.00013426449890061032
      },
      {
       "adx": 20,
       "trades": 27,
-      "net": -0.09471993492395614,
+      "net": -0.0947195738576202,
       "winRate": 0.2222222222222222,
-      "avgGross": 0.001151580680299697
+      "avgGross": 0.0011515952162357073
      },
      {
       "adx": 25,
       "trades": 16,
-      "net": -0.11980372450744281,
+      "net": -0.11980371941460755,
       "winRate": 0.1875,
-      "avgGross": -0.003309766722607327
+      "avgGross": -0.0033097663690207085
      },
      {
       "adx": 30,
       "trades": 10,
-      "net": -0.1417584206157394,
+      "net": -0.14175842061397026,
       "winRate": 0.2,
-      "avgGross": -0.010853792397117612
+      "avgGross": -0.010853792396915895
      }
     ],
     "stop": [
      {
       "stop": 1,
       "trades": 38,
-      "net": -0.20736427587971185,
+      "net": -0.20736411908374253,
       "stops": 34,
-      "maxDrawdown": 0.2755233055713281
+      "maxDrawdown": 0.2755231622583003
      },
      {
       "stop": 1.5,
       "trades": 30,
-      "net": -0.16930296665812705,
+      "net": -0.1693027191736297,
       "stops": 23,
-      "maxDrawdown": 0.23385848678923615
+      "maxDrawdown": 0.23385825853737097
      },
      {
       "stop": 2,
       "trades": 27,
-      "net": -0.09471993492395614,
+      "net": -0.0947195738576202,
       "stops": 19,
-      "maxDrawdown": 0.2115167152335219
+      "maxDrawdown": 0.21151640075098588
      },
      {
       "stop": 3,
       "trades": 24,
-      "net": -0.12229182426365204,
+      "net": -0.12229129486005474,
       "stops": 13,
-      "maxDrawdown": 0.23898054029574167
+      "maxDrawdown": 0.23898008127479298
      },
      {
       "stop": 99,
@@ -2431,8 +2433,8 @@
       "useGate": false,
       "trades": 27,
       "skipped": 0,
-      "net": -0.10252139059767806,
-      "maxDrawdown": 0.2183116482414189,
+      "net": -0.10252103264291301,
+      "maxDrawdown": 0.21831133646900736,
       "winRate": 0.2222222222222222
      },
      {
@@ -2449,8 +2451,8 @@
       "useGate": false,
       "trades": 40,
       "skipped": 0,
-      "net": -0.22996751545560024,
-      "maxDrawdown": 0.319061020477135,
+      "net": -0.22993601570831323,
+      "maxDrawdown": 0.31903316528114845,
       "winRate": 0.2
      },
      {
@@ -2465,17 +2467,17 @@
      {
       "strategy": "dca",
       "useGate": false,
-      "trades": 17,
+      "trades": 22,
       "skipped": 0,
-      "net": -0.49842724712713316,
-      "maxDrawdown": 0.49842724712713316,
+      "net": -0.5885628844597744,
+      "maxDrawdown": 0.5885628844597744,
       "winRate": 0
      },
      {
       "strategy": "dca",
       "useGate": true,
       "trades": 0,
-      "skipped": 18,
+      "skipped": 23,
       "net": 0,
       "maxDrawdown": 0,
       "winRate": 0
@@ -2492,41 +2494,42 @@
     "dex": "orca"
    },
    "window": {
-    "from": 1794295800,
-    "to": 1796993100,
-    "candles": 2998
+    "from": 1794293100,
+    "to": 1796992200,
+    "candles": 3000
    },
    "check": {
-    "matches": false,
+    "matches": true,
     "matched": [
      "candles",
      "trades",
      "net",
+     "hold",
      "dd"
     ],
     "proof": {
-     "candles": 2998,
+     "candles": 3000,
      "trades": 24,
      "net": "-16.5",
-     "hold": "-31.5",
+     "hold": "-33.6",
      "dd": "22.3"
     },
     "rebuilt": {
-     "candles": 2998,
+     "candles": 3000,
      "trades": 24,
      "net": "-16.5",
-     "hold": "-32.6",
+     "hold": "-33.6",
      "dd": "22.3"
     }
    },
    "summary": {
     "trades": 24,
     "winRate": 0.25,
-    "netReturn": -0.16464103579019185,
-    "buyHold": -0.3259123556982554,
-    "maxDrawdown": 0.2228961959344813,
-    "avgGross": -0.002969541510824731,
-    "avgNet": -0.006953675222947468,
+    "netReturn": -0.16464103576608224,
+    "buyHold": -0.3356935184012525,
+    "maxDrawdown": 0.2228961959120529,
+    "avgGross": -0.0029695415096439443,
+    "avgNet": -0.006953675221771399,
     "botFees": 0
    },
    "trades": [
@@ -2550,9 +2553,9 @@
      "exitT": 1794539700,
      "candlesHeld": 30,
      "entry": 0.0000026726196241158915,
-     "exit": 0.000002624426548812262,
-     "gross": -0.01803214900795025,
-     "net": -0.02195609254051445,
+     "exit": 0.0000026244265488859096,
+     "gross": -0.018032148980393847,
+     "net": -0.02195609251306818,
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 1,
@@ -2564,13 +2567,13 @@
      "exitT": 1794622500,
      "candlesHeld": 74,
      "entry": 0.000002683801330068152,
-     "exit": 0.00000262734930240267,
-     "gross": -0.021034354157670965,
-     "net": -0.02494630087845695,
+     "exit": 0.00000262734930240477,
+     "gross": -0.02103435415688848,
+     "net": -0.024946300877677574,
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 2,
-     "priorAvgGross": -0.01172333650153945
+     "priorAvgGross": -0.011723336487761249
     },
     {
      "n": 4,
@@ -2584,7 +2587,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 3,
-     "priorAvgGross": -0.014827009053583287
+     "priorAvgGross": -0.014827009044136993
     },
     {
      "n": 5,
@@ -2598,7 +2601,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 4,
-     "priorAvgGross": -0.008688907312209226
+     "priorAvgGross": -0.008688907305124505
     },
     {
      "n": 6,
@@ -2612,7 +2615,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 5,
-     "priorAvgGross": -0.010152182253238995
+     "priorAvgGross": -0.010152182247571218
     },
     {
      "n": 7,
@@ -2626,7 +2629,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 6,
-     "priorAvgGross": -0.005008764539545407
+     "priorAvgGross": -0.005008764534822259
     },
     {
      "n": 8,
@@ -2640,7 +2643,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 7,
-     "priorAvgGross": -0.006665591429964257
+     "priorAvgGross": -0.0066655914259158445
     },
     {
      "n": 9,
@@ -2654,7 +2657,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 8,
-     "priorAvgGross": -0.00810237200612228
+     "priorAvgGross": -0.008102372002579919
     },
     {
      "n": 10,
@@ -2668,7 +2671,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 9,
-     "priorAvgGross": -0.008973901516207547
+     "priorAvgGross": -0.00897390151305878
     },
     {
      "n": 11,
@@ -2682,7 +2685,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 10,
-     "priorAvgGross": -0.010435896367576535
+     "priorAvgGross": -0.010435896364742648
     },
     {
      "n": 12,
@@ -2696,7 +2699,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 11,
-     "priorAvgGross": -0.011418797055325074
+     "priorAvgGross": -0.011418797052748812
     },
     {
      "n": 13,
@@ -2710,7 +2713,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 12,
-     "priorAvgGross": -0.011966648586088147
+     "priorAvgGross": -0.011966648583726572
     },
     {
      "n": 14,
@@ -2724,7 +2727,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 13,
-     "priorAvgGross": -0.008244276097854993
+     "priorAvgGross": -0.008244276095675077
     },
     {
      "n": 15,
@@ -2738,7 +2741,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 14,
-     "priorAvgGross": -0.008806542792571632
+     "priorAvgGross": -0.008806542790547425
     },
     {
      "n": 16,
@@ -2752,7 +2755,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 15,
-     "priorAvgGross": -0.00544972525719345
+     "priorAvgGross": -0.005449725255304191
     },
     {
      "n": 17,
@@ -2766,7 +2769,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 16,
-     "priorAvgGross": -0.005872175532810574
+     "priorAvgGross": -0.005872175531039393
     },
     {
      "n": 18,
@@ -2780,7 +2783,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 17,
-     "priorAvgGross": -0.006434250934883401
+     "priorAvgGross": -0.006434250933216407
     },
     {
      "n": 19,
@@ -2794,7 +2797,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 18,
-     "priorAvgGross": -0.004689180269338295
+     "priorAvgGross": -0.004689180267763913
     },
     {
      "n": 20,
@@ -2808,7 +2811,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 19,
-     "priorAvgGross": -0.005440281879993721
+     "priorAvgGross": -0.005440281878502201
     },
     {
      "n": 21,
@@ -2822,7 +2825,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 20,
-     "priorAvgGross": -0.006745555651725715
+     "priorAvgGross": -0.006745555650308771
     },
     {
      "n": 22,
@@ -2836,7 +2839,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 21,
-     "priorAvgGross": -0.007761061161438704
+     "priorAvgGross": -0.007761061160089233
     },
     {
      "n": 23,
@@ -2850,7 +2853,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 22,
-     "priorAvgGross": -0.0017564141470573806
+     "priorAvgGross": -0.0017564141457692493
     },
     {
      "n": 24,
@@ -2864,7 +2867,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 23,
-     "priorAvgGross": -0.0024244023758045945
+     "priorAvgGross": -0.002424402374572469
     }
    ],
    "sensitivity": {
@@ -2872,32 +2875,32 @@
      {
       "cost": 0.001,
       "trades": 24,
-      "net": -0.12350268423527122,
-      "avgGross": -0.002969541510824731,
+      "net": -0.1235026842099739,
+      "avgGross": -0.0029695415096439443,
       "gatedTaken": 0,
       "gatedNet": 0
      },
      {
       "cost": 0.002,
       "trades": 24,
-      "net": -0.16464103579019185,
-      "avgGross": -0.002969541510824731,
+      "net": -0.16464103576608224,
+      "avgGross": -0.0029695415096439443,
       "gatedTaken": 0,
       "gatedNet": 0
      },
      {
       "cost": 0.003,
       "trades": 24,
-      "net": -0.2038869288444607,
-      "avgGross": -0.002969541510824731,
+      "net": -0.20388692882148318,
+      "avgGross": -0.0029695415096439443,
       "gatedTaken": 0,
       "gatedNet": 0
      },
      {
       "cost": 0.005,
       "trades": 24,
-      "net": -0.27703873135067336,
-      "avgGross": -0.002969541510824731,
+      "net": -0.2770387313298073,
+      "avgGross": -0.0029695415096439443,
       "gatedTaken": 0,
       "gatedNet": 0
      }
@@ -2906,60 +2909,60 @@
      {
       "adx": 15,
       "trades": 42,
-      "net": -0.301308632574774,
+      "net": -0.3013086325550681,
       "winRate": 0.2619047619047619,
-      "avgGross": -0.0043792333746738
+      "avgGross": -0.004379233374014395
      },
      {
       "adx": 20,
       "trades": 24,
-      "net": -0.16464103579019185,
+      "net": -0.16464103576608224,
       "winRate": 0.25,
-      "avgGross": -0.002969541510824731
+      "avgGross": -0.0029695415096439443
      },
      {
       "adx": 25,
       "trades": 14,
-      "net": -0.11430224367967112,
+      "net": -0.11430224366737696,
       "winRate": 0.21428571428571427,
-      "avgGross": -0.003948661264281894
+      "avgGross": -0.003948661263307863
      },
      {
       "adx": 30,
       "trades": 9,
-      "net": -0.0806145774174003,
+      "net": -0.08061457741730282,
       "winRate": 0.3333333333333333,
-      "avgGross": -0.005063028520093018
+      "avgGross": -0.005063028520081435
      }
     ],
     "stop": [
      {
       "stop": 1,
       "trades": 33,
-      "net": -0.24335875976256938,
+      "net": -0.2433502052827503,
       "stops": 29,
-      "maxDrawdown": 0.25756426882433514
+      "maxDrawdown": 0.25755587495001053
      },
      {
       "stop": 1.5,
       "trades": 30,
-      "net": -0.24050273223914453,
+      "net": -0.2404897968262918,
       "stops": 25,
-      "maxDrawdown": 0.28872518421570104
+      "maxDrawdown": 0.2887130701057701
      },
      {
       "stop": 2,
       "trades": 24,
-      "net": -0.16464103579019185,
+      "net": -0.16464103576608224,
       "stops": 17,
-      "maxDrawdown": 0.2228961959344813
+      "maxDrawdown": 0.2228961959120529
      },
      {
       "stop": 3,
       "trades": 23,
-      "net": -0.19047290299876796,
+      "net": -0.1904729029633948,
       "stops": 11,
-      "maxDrawdown": 0.2505469284583315
+      "maxDrawdown": 0.25054692842558324
      },
      {
       "stop": 99,
@@ -2975,8 +2978,8 @@
       "useGate": false,
       "trades": 24,
       "skipped": 0,
-      "net": -0.16464103579019185,
-      "maxDrawdown": 0.2228961959344813,
+      "net": -0.16464103576608224,
+      "maxDrawdown": 0.2228961959120529,
       "winRate": 0.25
      },
      {
@@ -3009,17 +3012,17 @@
      {
       "strategy": "dca",
       "useGate": false,
-      "trades": 14,
+      "trades": 22,
       "skipped": 0,
-      "net": -0.38942512052910117,
-      "maxDrawdown": 0.38942512052910117,
+      "net": -0.5234315164769332,
+      "maxDrawdown": 0.5234315164769332,
       "winRate": 0
      },
      {
       "strategy": "dca",
       "useGate": true,
       "trades": 0,
-      "skipped": 15,
+      "skipped": 23,
       "net": 0,
       "maxDrawdown": 0,
       "winRate": 0
@@ -3036,27 +3039,28 @@
     "dex": "raydium"
    },
    "window": {
-    "from": 1794001500,
-    "to": 1796994000,
-    "candles": 2998
+    "from": 1793997000,
+    "to": 1796992200,
+    "candles": 3000
    },
    "check": {
-    "matches": false,
+    "matches": true,
     "matched": [
      "candles",
      "trades",
      "net",
+     "hold",
      "dd"
     ],
     "proof": {
-     "candles": 2998,
+     "candles": 3000,
      "trades": 19,
      "net": "-3.9",
-     "hold": "-29.6",
+     "hold": "-28.7",
      "dd": "13.7"
     },
     "rebuilt": {
-     "candles": 2998,
+     "candles": 3000,
      "trades": 19,
      "net": "-3.9",
      "hold": "-28.7",
@@ -3066,12 +3070,12 @@
    "summary": {
     "trades": 19,
     "winRate": 0.2631578947368421,
-    "netReturn": -0.03923845095382028,
-    "buyHold": -0.2872432163044236,
-    "maxDrawdown": 0.1365356608905095,
-    "avgGross": 0.002541328737988373,
-    "avgNet": -0.001464826411648637,
-    "botFees": 0.00031661473148697494
+    "netReturn": -0.039238449972082146,
+    "buyHold": -0.2873618496179685,
+    "maxDrawdown": 0.1365356608905094,
+    "avgGross": 0.0025413287912391977,
+    "avgNet": -0.0014648263586106013,
+    "botFees": 0.00031661473694534205
    },
    "trades": [
     {
@@ -3080,9 +3084,9 @@
      "exitT": 1794328200,
      "candlesHeld": 119,
      "entry": 0.15592775822831045,
-     "exit": 0.1536653116926567,
-     "gross": -0.014509581625236079,
-     "net": -0.01844760133706158,
+     "exit": 0.15366531185041907,
+     "gross": -0.014509580613470408,
+     "net": -0.018447600329338898,
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 0,
@@ -3100,7 +3104,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 1,
-     "priorAvgGross": -0.014509581625236079
+     "priorAvgGross": -0.014509580613470408
     },
     {
      "n": 3,
@@ -3114,7 +3118,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 2,
-     "priorAvgGross": -0.013334195308621344
+     "priorAvgGross": -0.013334194802738508
     },
     {
      "n": 4,
@@ -3128,7 +3132,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 3,
-     "priorAvgGross": -0.013610612518462592
+     "priorAvgGross": -0.013610612181207368
     },
     {
      "n": 5,
@@ -3142,7 +3146,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 4,
-     "priorAvgGross": -0.006774892005160238
+     "priorAvgGross": -0.00677489175221882
     },
     {
      "n": 6,
@@ -3156,7 +3160,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 5,
-     "priorAvgGross": -0.008350445251526995
+     "priorAvgGross": -0.008350445049173861
     },
     {
      "n": 7,
@@ -3170,7 +3174,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 6,
-     "priorAvgGross": -0.009965958023869792
+     "priorAvgGross": -0.00996595785524218
     },
     {
      "n": 8,
@@ -3184,7 +3188,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 7,
-     "priorAvgGross": -0.011101580933013198
+     "priorAvgGross": -0.011101580788475245
     },
     {
      "n": 9,
@@ -3198,7 +3202,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 8,
-     "priorAvgGross": -0.0015106116015006082
+     "priorAvgGross": -0.0015106114750298993
     },
     {
      "n": 10,
@@ -3212,7 +3216,7 @@
      "exitReason": "stop",
      "gate": "taken",
      "priorTrades": 9,
-     "priorAvgGross": 0.011874367814051415
+     "priorAvgGross": 0.011874367926469823
     },
     {
      "n": 11,
@@ -3226,7 +3230,7 @@
      "exitReason": "signal",
      "gate": "taken",
      "priorTrades": 10,
-     "priorAvgGross": 0.008701865198581082
+     "priorAvgGross": 0.008701865299757649
     },
     {
      "n": 12,
@@ -3240,7 +3244,7 @@
      "exitReason": "signal",
      "gate": "taken",
      "priorTrades": 11,
-     "priorAvgGross": 0.006886132377406267
+     "priorAvgGross": 0.006886132469384965
     },
     {
      "n": 13,
@@ -3254,7 +3258,7 @@
      "exitReason": "stop",
      "gate": "taken",
      "priorTrades": 12,
-     "priorAvgGross": 0.006167734680613611
+     "priorAvgGross": 0.006167734764927417
     },
     {
      "n": 14,
@@ -3268,7 +3272,7 @@
      "exitReason": "stop",
      "gate": "taken",
      "priorTrades": 13,
-     "priorAvgGross": 0.004562121661887937
+     "priorAvgGross": 0.004562121739716067
     },
     {
      "n": 15,
@@ -3282,7 +3286,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 14,
-     "priorAvgGross": 0.003387274261228146
+     "priorAvgGross": 0.0033872743334971223
     },
     {
      "n": 16,
@@ -3296,7 +3300,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 15,
-     "priorAvgGross": 0.0011839647324030829
+     "priorAvgGross": 0.0011839647998541276
     },
     {
      "n": 17,
@@ -3310,7 +3314,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 16,
-     "priorAvgGross": -0.0006625629205396569
+     "priorAvgGross": -0.0006625628573043024
     },
     {
      "n": 18,
@@ -3324,7 +3328,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 17,
-     "priorAvgGross": 0.002038126865361945
+     "priorAvgGross": 0.002038126924877573
     },
     {
      "n": 19,
@@ -3338,7 +3342,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 18,
-     "priorAvgGross": 0.0030144748182221646
+     "priorAvgGross": 0.0030144748744313685
     }
    ],
    "sensitivity": {
@@ -3346,32 +3350,32 @@
      {
       "cost": 0.001,
       "trades": 19,
-      "net": -0.0020538644161857134,
-      "avgGross": 0.002541328737988373,
+      "net": -0.00205386339636604,
+      "avgGross": 0.0025413287912391977,
       "gatedTaken": 8,
       "gatedNet": -0.0884263817532317
      },
      {
       "cost": 0.002,
       "trades": 19,
-      "net": -0.03923845095382028,
-      "avgGross": 0.002541328737988373,
+      "net": -0.039238449972082146,
+      "avgGross": 0.0025413287912391977,
       "gatedTaken": 5,
       "gatedNet": -0.07680340359919491
      },
      {
       "cost": 0.003,
       "trades": 19,
-      "net": -0.07507129999800177,
-      "avgGross": 0.002541328737988373,
+      "net": -0.07507129905295973,
+      "avgGross": 0.0025413287912391977,
       "gatedTaken": 4,
       "gatedNet": -0.06944321023673006
      },
      {
       "cost": 0.005,
       "trades": 19,
-      "net": -0.14287167085903696,
-      "avgGross": 0.002541328737988373,
+      "net": -0.1428716699834246,
+      "avgGross": 0.0025413287912391977,
       "gatedTaken": 1,
       "gatedNet": -0.02962764802370399
      }
@@ -3380,23 +3384,23 @@
      {
       "adx": 15,
       "trades": 39,
-      "net": -0.20291158438741352,
+      "net": -0.202905622846428,
       "winRate": 0.23076923076923078,
-      "avgGross": -0.0015022998988773874
+      "avgGross": -0.0015021100132286925
      },
      {
       "adx": 20,
       "trades": 19,
-      "net": -0.03923845095382028,
+      "net": -0.039238449972082146,
       "winRate": 0.2631578947368421,
-      "avgGross": 0.002541328737988373
+      "avgGross": 0.0025413287912391977
      },
      {
       "adx": 25,
       "trades": 13,
-      "net": 0.00888243592509319,
+      "net": 0.008882436372432467,
       "winRate": 0.3076923076923077,
-      "avgGross": 0.0056315989062154775
+      "avgGross": 0.0056315989399864375
      },
      {
       "adx": 30,
@@ -3410,23 +3414,23 @@
      {
       "stop": 1,
       "trades": 30,
-      "net": -0.13598984828676564,
+      "net": -0.13598984784851287,
       "stops": 26,
       "maxDrawdown": 0.20350344078444582
      },
      {
       "stop": 1.5,
       "trades": 23,
-      "net": -0.09280287165873047,
+      "net": -0.09280287096595274,
       "stops": 17,
-      "maxDrawdown": 0.16603571156820274
+      "maxDrawdown": 0.16603571156820296
      },
      {
       "stop": 2,
       "trades": 19,
-      "net": -0.03923845095382028,
+      "net": -0.039238449972082146,
       "stops": 11,
-      "maxDrawdown": 0.1365356608905095
+      "maxDrawdown": 0.1365356608905094
      },
      {
       "stop": 3,
@@ -3449,8 +3453,8 @@
       "useGate": false,
       "trades": 19,
       "skipped": 0,
-      "net": -0.0435556634116081,
-      "maxDrawdown": 0.1404156652530485,
+      "net": -0.04355566243428166,
+      "maxDrawdown": 0.1404156652530486,
       "winRate": 0.2631578947368421
      },
      {
@@ -3475,7 +3479,7 @@
       "strategy": "trend",
       "useGate": true,
       "trades": 10,
-      "skipped": 18,
+      "skipped": 17,
       "net": -0.13971846332921434,
       "maxDrawdown": 0.13971846332921434,
       "winRate": 0.2
@@ -3485,8 +3489,8 @@
       "useGate": false,
       "trades": 15,
       "skipped": 0,
-      "net": -0.3821239024255382,
-      "maxDrawdown": 0.3821239024255382,
+      "net": -0.4016513249230462,
+      "maxDrawdown": 0.4016513249230462,
       "winRate": 0
      },
      {
@@ -3510,41 +3514,42 @@
     "dex": "orca"
    },
    "window": {
-    "from": 1793979900,
-    "to": 1796993100,
-    "candles": 2998
+    "from": 1793977200,
+    "to": 1796992200,
+    "candles": 3000
    },
    "check": {
-    "matches": false,
+    "matches": true,
     "matched": [
      "candles",
      "trades",
      "net",
+     "hold",
      "dd"
     ],
     "proof": {
-     "candles": 2998,
+     "candles": 3000,
      "trades": 33,
      "net": "-40.9",
-     "hold": "-56.5",
+     "hold": "-56.4",
      "dd": "41.4"
     },
     "rebuilt": {
-     "candles": 2998,
+     "candles": 3000,
      "trades": 33,
      "net": "-40.9",
-     "hold": "-56.3",
+     "hold": "-56.4",
      "dd": "41.4"
     }
    },
    "summary": {
     "trades": 33,
     "winRate": 0.15151515151515152,
-    "netReturn": -0.4087993856558332,
-    "buyHold": -0.5632347080512907,
-    "maxDrawdown": 0.4135363036159514,
-    "avgGross": -0.011753839629512984,
-    "avgNet": -0.01570287128635345,
+    "netReturn": -0.40879938565565244,
+    "buyHold": -0.5642344093764107,
+    "maxDrawdown": 0.4135363036157721,
+    "avgGross": -0.011753839629503802,
+    "avgNet": -0.015702871286344306,
     "botFees": 0.00004058837398897009
    },
    "trades": [
@@ -3568,9 +3573,9 @@
      "exitT": 1794317400,
      "candlesHeld": 31,
      "entry": 0.3379955064658991,
-     "exit": 0.3351836218569885,
-     "gross": -0.008319295834171903,
-     "net": -0.012282051928018567,
+     "exit": 0.33518362185709094,
+     "gross": -0.008319295833868923,
+     "net": -0.012282051927716697,
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 1,
@@ -3588,7 +3593,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 2,
-     "priorAvgGross": 0.0019214897077599047
+     "priorAvgGross": 0.0019214897079113946
     },
     {
      "n": 4,
@@ -3602,7 +3607,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 3,
-     "priorAvgGross": -0.003911291427949696
+     "priorAvgGross": -0.0039112914278487025
     },
     {
      "n": 5,
@@ -3616,7 +3621,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 4,
-     "priorAvgGross": -0.006767749384302302
+     "priorAvgGross": -0.006767749384226557
     },
     {
      "n": 6,
@@ -3630,7 +3635,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 5,
-     "priorAvgGross": -0.009894073540566062
+     "priorAvgGross": -0.009894073540505467
     },
     {
      "n": 7,
@@ -3644,7 +3649,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 6,
-     "priorAvgGross": -0.011044968104756117
+     "priorAvgGross": -0.011044968104705621
     },
     {
      "n": 8,
@@ -3658,7 +3663,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 7,
-     "priorAvgGross": -0.011541717172750035
+     "priorAvgGross": -0.011541717172706753
     },
     {
      "n": 9,
@@ -3672,7 +3677,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 8,
-     "priorAvgGross": -0.01149683702961253
+     "priorAvgGross": -0.011496837029574658
     },
     {
      "n": 10,
@@ -3686,7 +3691,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 9,
-     "priorAvgGross": -0.011839261994235758
+     "priorAvgGross": -0.011839261994202092
     },
     {
      "n": 11,
@@ -3700,7 +3705,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 10,
-     "priorAvgGross": -0.012156309886876649
+     "priorAvgGross": -0.01215630988684635
     },
     {
      "n": 12,
@@ -3714,7 +3719,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 11,
-     "priorAvgGross": -0.008840346853471227
+     "priorAvgGross": -0.008840346853443683
     },
     {
      "n": 13,
@@ -3728,7 +3733,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 12,
-     "priorAvgGross": -0.00882057253211758
+     "priorAvgGross": -0.008820572532092332
     },
     {
      "n": 14,
@@ -3742,7 +3747,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 13,
-     "priorAvgGross": -0.0058517713326396905
+     "priorAvgGross": -0.0058517713326163845
     },
     {
      "n": 15,
@@ -3756,7 +3761,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 14,
-     "priorAvgGross": -0.006375675959152545
+     "priorAvgGross": -0.006375675959130903
     },
     {
      "n": 16,
@@ -3770,7 +3775,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 15,
-     "priorAvgGross": -0.007001077543244749
+     "priorAvgGross": -0.007001077543224551
     },
     {
      "n": 17,
@@ -3784,7 +3789,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 16,
-     "priorAvgGross": -0.007671269660527412
+     "priorAvgGross": -0.007671269660508476
     },
     {
      "n": 18,
@@ -3798,7 +3803,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 17,
-     "priorAvgGross": -0.006938398705024381
+     "priorAvgGross": -0.0069383987050065585
     },
     {
      "n": 19,
@@ -3812,7 +3817,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 18,
-     "priorAvgGross": -0.007291202978797052
+     "priorAvgGross": -0.00729120297878022
     },
     {
      "n": 20,
@@ -3826,7 +3831,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 19,
-     "priorAvgGross": -0.007662395785973841
+     "priorAvgGross": -0.007662395785957896
     },
     {
      "n": 21,
@@ -3840,7 +3845,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 20,
-     "priorAvgGross": -0.008036720209985753
+     "priorAvgGross": -0.008036720209970604
     },
     {
      "n": 22,
@@ -3854,7 +3859,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 21,
-     "priorAvgGross": -0.007462055508428193
+     "priorAvgGross": -0.0074620555084137655
     },
     {
      "n": 23,
@@ -3868,7 +3873,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 22,
-     "priorAvgGross": -0.007860650707359439
+     "priorAvgGross": -0.007860650707345667
     },
     {
      "n": 24,
@@ -3882,7 +3887,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 23,
-     "priorAvgGross": -0.008275226808460392
+     "priorAvgGross": -0.00827522680844722
     },
     {
      "n": 25,
@@ -3896,7 +3901,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 24,
-     "priorAvgGross": -0.009299078816005599
+     "priorAvgGross": -0.009299078815992975
     },
     {
      "n": 26,
@@ -3910,7 +3915,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 25,
-     "priorAvgGross": -0.010202326153034035
+     "priorAvgGross": -0.010202326153021914
     },
     {
      "n": 27,
@@ -3924,7 +3929,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 26,
-     "priorAvgGross": -0.010883851052756065
+     "priorAvgGross": -0.010883851052744411
     },
     {
      "n": 28,
@@ -3938,7 +3943,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 27,
-     "priorAvgGross": -0.011723012080340212
+     "priorAvgGross": -0.01172301208032899
     },
     {
      "n": 29,
@@ -3952,7 +3957,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 28,
-     "priorAvgGross": -0.012059564241027582
+     "priorAvgGross": -0.01205956424101676
     },
     {
      "n": 30,
@@ -3966,7 +3971,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 29,
-     "priorAvgGross": -0.012114234641285367
+     "priorAvgGross": -0.01211423464127492
     },
     {
      "n": 31,
@@ -3980,7 +3985,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 30,
-     "priorAvgGross": -0.012176624056397418
+     "priorAvgGross": -0.012176624056387319
     },
     {
      "n": 32,
@@ -3994,7 +3999,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 31,
-     "priorAvgGross": -0.012422569376470646
+     "priorAvgGross": -0.012422569376460873
     },
     {
      "n": 33,
@@ -4008,7 +4013,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 32,
-     "priorAvgGross": -0.012078273950838894
+     "priorAvgGross": -0.012078273950829426
     }
    ],
    "sensitivity": {
@@ -4016,32 +4021,32 @@
      {
       "cost": 0.001,
       "trades": 33,
-      "net": -0.36840735445779627,
-      "avgGross": -0.011753839629512984,
+      "net": -0.3684073544576033,
+      "avgGross": -0.011753839629503802,
       "gatedTaken": 0,
       "gatedNet": 0
      },
      {
       "cost": 0.002,
       "trades": 33,
-      "net": -0.4087993856558332,
-      "avgGross": -0.011753839629512984,
+      "net": -0.40879938565565244,
+      "avgGross": -0.011753839629503802,
       "gatedTaken": 0,
       "gatedNet": 0
      },
      {
       "cost": 0.003,
       "trades": 33,
-      "net": -0.44664489163685805,
-      "avgGross": -0.011753839629512984,
+      "net": -0.44664489163668886,
+      "avgGross": -0.011753839629503802,
       "gatedTaken": 0,
       "gatedNet": 0
      },
      {
       "cost": 0.005,
       "trades": 33,
-      "net": -0.5153195642027982,
-      "avgGross": -0.011753839629512984,
+      "net": -0.5153195642026505,
+      "avgGross": -0.011753839629503802,
       "gatedTaken": 0,
       "gatedNet": 0
      }
@@ -4050,16 +4055,16 @@
      {
       "adx": 15,
       "trades": 43,
-      "net": -0.4158897441975129,
+      "net": -0.41588974399866596,
       "winRate": 0.20930232558139536,
-      "avgGross": -0.00832166063721595
+      "avgGross": -0.008321660629448661
      },
      {
       "adx": 20,
       "trades": 33,
-      "net": -0.4087993856558332,
+      "net": -0.40879938565565244,
       "winRate": 0.15151515151515152,
-      "avgGross": -0.011753839629512984
+      "avgGross": -0.011753839629503802
      },
      {
       "adx": 25,
@@ -4071,39 +4076,39 @@
      {
       "adx": 30,
       "trades": 9,
-      "net": -0.136993348403733,
+      "net": -0.13699334839198551,
       "winRate": 0.1111111111111111,
-      "avgGross": -0.012185643713097124
+      "avgGross": -0.012185643711606365
      }
     ],
     "stop": [
      {
       "stop": 1,
       "trades": 37,
-      "net": -0.31551042511361493,
+      "net": -0.3155104251135107,
       "stops": 32,
-      "maxDrawdown": 0.32099480872574937
+      "maxDrawdown": 0.320994808725646
      },
      {
       "stop": 1.5,
       "trades": 33,
-      "net": -0.3501293082191337,
+      "net": -0.35012930821898514,
       "stops": 27,
-      "maxDrawdown": 0.35533631253706077
+      "maxDrawdown": 0.35533631253691333
      },
      {
       "stop": 2,
       "trades": 33,
-      "net": -0.4087993856558332,
+      "net": -0.40879938565565244,
       "stops": 25,
-      "maxDrawdown": 0.4135363036159514
+      "maxDrawdown": 0.4135363036157721
      },
      {
       "stop": 3,
       "trades": 30,
-      "net": -0.4493504561051723,
+      "net": -0.44935045610491886,
       "stops": 20,
-      "maxDrawdown": 0.45376246389224106
+      "maxDrawdown": 0.4537624638919896
      },
      {
       "stop": 99,
@@ -4119,8 +4124,8 @@
       "useGate": false,
       "trades": 33,
       "skipped": 0,
-      "net": -0.4087993856558332,
-      "maxDrawdown": 0.4135363036159514,
+      "net": -0.40879938565565244,
+      "maxDrawdown": 0.4135363036157721,
       "winRate": 0.15151515151515152
      },
      {
@@ -4137,8 +4142,8 @@
       "useGate": false,
       "trades": 44,
       "skipped": 0,
-      "net": -0.45883036123717647,
-      "maxDrawdown": 0.4661694508283384,
+      "net": -0.4588294807623903,
+      "maxDrawdown": 0.4661685822941396,
       "winRate": 0.1590909090909091
      },
      {
@@ -4153,17 +4158,17 @@
      {
       "strategy": "dca",
       "useGate": false,
-      "trades": 36,
+      "trades": 33,
       "skipped": 0,
-      "net": -0.639942168035371,
-      "maxDrawdown": 0.639942168035371,
+      "net": -0.5843179243334142,
+      "maxDrawdown": 0.5843179243334142,
       "winRate": 0
      },
      {
       "strategy": "dca",
       "useGate": true,
       "trades": 0,
-      "skipped": 37,
+      "skipped": 34,
       "net": 0,
       "maxDrawdown": 0,
       "winRate": 0
@@ -4180,41 +4185,42 @@
     "dex": "raydium"
    },
    "window": {
-    "from": 1794181500,
+    "from": 1794179700,
     "to": 1796992200,
-    "candles": 2998
+    "candles": 3000
    },
    "check": {
-    "matches": false,
+    "matches": true,
     "matched": [
      "candles",
      "trades",
      "net",
+     "hold",
      "dd"
     ],
     "proof": {
-     "candles": 2998,
+     "candles": 3000,
      "trades": 29,
      "net": "-12.8",
-     "hold": "-31.9",
+     "hold": "-31.4",
      "dd": "18.7"
     },
     "rebuilt": {
-     "candles": 2998,
+     "candles": 3000,
      "trades": 29,
      "net": "-12.8",
-     "hold": "-32.4",
+     "hold": "-31.4",
      "dd": "18.7"
     }
    },
    "summary": {
     "trades": 29,
     "winRate": 0.27586206896551724,
-    "netReturn": -0.12839193894938894,
-    "buyHold": -0.32413888031436633,
-    "maxDrawdown": 0.18699979248372045,
-    "avgGross": -0.00013039253476707953,
-    "avgNet": -0.004125871486198148,
+    "netReturn": -0.12839193888469325,
+    "buyHold": -0.31417551423063694,
+    "maxDrawdown": 0.18699979242337494,
+    "avgGross": -0.0001303925322530484,
+    "avgNet": -0.004125871483694159,
     "botFees": 0.00008458720184224333
    },
    "trades": [
@@ -4238,9 +4244,9 @@
      "exitT": 1794377700,
      "candlesHeld": 11,
      "entry": 1.6449593254755228,
-     "exit": 1.6156480036388832,
-     "gross": -0.0178188733196587,
-     "net": -0.02174366910187342,
+     "exit": 1.6156480037565017,
+     "gross": -0.01781887324815634,
+     "net": -0.02174366903065672,
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 1,
@@ -4252,13 +4258,13 @@
      "exitT": 1794436200,
      "candlesHeld": 22,
      "entry": 1.6493615341259271,
-     "exit": 1.6242225854204755,
-     "gross": -0.01524162421962505,
-     "net": -0.01917671868924342,
+     "exit": 1.6242225854227912,
+     "gross": -0.015241624218221062,
+     "net": -0.019176718687844985,
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 2,
-     "priorAvgGross": 0.0015892362212276412
+     "priorAvgGross": 0.001589236256978821
     },
     {
      "n": 4,
@@ -4266,13 +4272,13 @@
      "exitT": 1794539700,
      "candlesHeld": 28,
      "entry": 1.5895681338696936,
-     "exit": 1.5628774003972414,
-     "gross": -0.016791185545142695,
-     "net": -0.020720087967704304,
+     "exit": 1.5628774003972423,
+     "gross": -0.01679118554514214,
+     "net": -0.02072008796770375,
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 3,
-     "priorAvgGross": -0.004021050592389923
+     "priorAvgGross": -0.004021050568087807
     },
     {
      "n": 5,
@@ -4286,7 +4292,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 4,
-     "priorAvgGross": -0.0072135843305781155
+     "priorAvgGross": -0.00721358431235139
     },
     {
      "n": 6,
@@ -4300,7 +4306,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 5,
-     "priorAvgGross": -0.0014269369012684496
+     "priorAvgGross": -0.001426936886687069
     },
     {
      "n": 7,
@@ -4314,7 +4320,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 6,
-     "priorAvgGross": -0.0012653297246179214
+     "priorAvgGross": -0.001265329712466771
     },
     {
      "n": 8,
@@ -4328,7 +4334,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 7,
-     "priorAvgGross": 0.000634073835835485
+     "priorAvgGross": 0.0006340738462507568
     },
     {
      "n": 9,
@@ -4342,7 +4348,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 8,
-     "priorAvgGross": -0.0017760622564967493
+     "priorAvgGross": -0.0017760622473833865
     },
     {
      "n": 10,
@@ -4356,7 +4362,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 9,
-     "priorAvgGross": -0.00323526304906891
+     "priorAvgGross": -0.003235263040968143
     },
     {
      "n": 11,
@@ -4370,7 +4376,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 10,
-     "priorAvgGross": 0.0002306130923033334
+     "priorAvgGross": 0.00023061309959402366
     },
     {
      "n": 12,
@@ -4384,7 +4390,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 11,
-     "priorAvgGross": -0.0010570743269850262
+     "priorAvgGross": -0.0010570743203571259
     },
     {
      "n": 13,
@@ -4398,7 +4404,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 12,
-     "priorAvgGross": -0.0019219308448149934
+     "priorAvgGross": -0.001921930838739418
     },
     {
      "n": 14,
@@ -4412,7 +4418,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 13,
-     "priorAvgGross": -0.0000033550535854990434
+     "priorAvgGross": -0.0000033550479772757557
     },
     {
      "n": 15,
@@ -4426,7 +4432,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 14,
-     "priorAvgGross": 0.0026165489015884985
+     "priorAvgGross": 0.0026165489067961345
     },
     {
      "n": 16,
@@ -4440,7 +4446,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 15,
-     "priorAvgGross": 0.0013236361904429858
+     "priorAvgGross": 0.001323636195303446
     },
     {
      "n": 17,
@@ -4454,7 +4460,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 16,
-     "priorAvgGross": 0.000605726637585062
+     "priorAvgGross": 0.0006057266421417434
     },
     {
      "n": 18,
@@ -4468,7 +4474,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 17,
-     "priorAvgGross": 0.001118306481024936
+     "priorAvgGross": 0.0011183064853135772
     },
     {
      "n": 19,
@@ -4482,7 +4488,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 18,
-     "priorAvgGross": 0.0008837140097015404
+     "priorAvgGross": 0.0008837140137519239
     },
     {
      "n": 20,
@@ -4496,7 +4502,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 19,
-     "priorAvgGross": 0.00005256358267401977
+     "priorAvgGross": 0.00005256358651122518
     },
     {
      "n": 21,
@@ -4510,7 +4516,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 20,
-     "priorAvgGross": -0.000777375803474506
+     "priorAvgGross": -0.0007773757998291609
     },
     {
      "n": 22,
@@ -4524,7 +4530,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 21,
-     "priorAvgGross": -0.002322302919683304
+     "priorAvgGross": -0.0023223029162115468
     },
     {
      "n": 23,
@@ -4538,7 +4544,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 22,
-     "priorAvgGross": -0.0034228155628805586
+     "priorAvgGross": -0.0034228155595666084
     },
     {
      "n": 24,
@@ -4552,7 +4558,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 23,
-     "priorAvgGross": -0.004077034543270541
+     "priorAvgGross": -0.004077034540100675
     },
     {
      "n": 25,
@@ -4566,7 +4572,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 24,
-     "priorAvgGross": 0.003018691126647622
+     "priorAvgGross": 0.00301869112968541
     },
     {
      "n": 26,
@@ -4580,7 +4586,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 25,
-     "priorAvgGross": 0.002235110600160115
+     "priorAvgGross": 0.002235110603076391
     },
     {
      "n": 27,
@@ -4594,7 +4600,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 26,
-     "priorAvgGross": 0.0017026867843128245
+     "priorAvgGross": 0.001702686787116936
     },
     {
      "n": 28,
@@ -4608,7 +4614,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 27,
-     "priorAvgGross": 0.0010907318029489904
+     "priorAvgGross": 0.001090731805649246
     },
     {
      "n": 29,
@@ -4622,7 +4628,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 28,
-     "priorAvgGross": 0.0004150721285201949
+     "priorAvgGross": 0.0004150721311240129
     }
    ],
    "sensitivity": {
@@ -4630,32 +4636,32 @@
      {
       "cost": 0.001,
       "trades": 29,
-      "net": -0.07627246952110456,
-      "avgGross": -0.00013039253476707953,
+      "net": -0.07627246945254029,
+      "avgGross": -0.0001303925322530484,
       "gatedTaken": 3,
       "gatedNet": -0.05001390797223848
      },
      {
       "cost": 0.002,
       "trades": 29,
-      "net": -0.12839193894938894,
-      "avgGross": -0.00013039253476707953,
+      "net": -0.12839193888469325,
+      "avgGross": -0.0001303925322530484,
       "gatedTaken": 0,
       "gatedNet": 0
      },
      {
       "cost": 0.003,
       "trades": 29,
-      "net": -0.17761853869090882,
-      "avgGross": -0.00013039253476707953,
+      "net": -0.17761853862986676,
+      "avgGross": -0.0001303925322530484,
       "gatedTaken": 0,
       "gatedNet": 0
      },
      {
       "cost": 0.005,
       "trades": 29,
-      "net": -0.2680162775528936,
-      "avgGross": -0.00013039253476707953,
+      "net": -0.26801627749856116,
+      "avgGross": -0.0001303925322530484,
       "gatedTaken": 0,
       "gatedNet": 0
      }
@@ -4664,60 +4670,60 @@
      {
       "adx": 15,
       "trades": 38,
-      "net": -0.1824098170031474,
+      "net": -0.1824098169975904,
       "winRate": 0.21052631578947367,
-      "avgGross": -0.0007334334037114411
+      "avgGross": -0.0007334334035350822
      },
      {
       "adx": 20,
       "trades": 29,
-      "net": -0.12839193894938894,
+      "net": -0.12839193888469325,
       "winRate": 0.27586206896551724,
-      "avgGross": -0.00013039253476707953
+      "avgGross": -0.0001303925322530484
      },
      {
       "adx": 25,
       "trades": 19,
-      "net": -0.02737166567264171,
+      "net": -0.027371665671255374,
       "winRate": 0.3157894736842105,
-      "avgGross": 0.00344167255830483
+      "avgGross": 0.003441672558378724
      },
      {
       "adx": 30,
       "trades": 10,
-      "net": -0.06341878988353233,
+      "net": -0.06929996194460764,
       "winRate": 0.2,
-      "avgGross": -0.0019044787396880424
+      "avgGross": -0.002533102328700598
      }
     ],
     "stop": [
      {
       "stop": 1,
       "trades": 40,
-      "net": -0.22951006579889344,
+      "net": -0.22951006577055477,
       "stops": 35,
-      "maxDrawdown": 0.29813102362683963
+      "maxDrawdown": 0.29813102360102495
      },
      {
       "stop": 1.5,
       "trades": 37,
-      "net": -0.279816163217694,
+      "net": -0.27981616317778224,
       "stops": 30,
-      "maxDrawdown": 0.3312093828832453
+      "maxDrawdown": 0.3312093828461815
      },
      {
       "stop": 2,
       "trades": 29,
-      "net": -0.12839193894938894,
+      "net": -0.12839193888469325,
       "stops": 18,
-      "maxDrawdown": 0.18699979248372045
+      "maxDrawdown": 0.18699979242337494
      },
      {
       "stop": 3,
       "trades": 26,
-      "net": -0.1754409342062372,
+      "net": -0.1754409341153712,
       "stops": 13,
-      "maxDrawdown": 0.22199713559188694
+      "maxDrawdown": 0.2219971355061514
      },
      {
       "stop": 99,
@@ -4733,8 +4739,8 @@
       "useGate": false,
       "trades": 29,
       "skipped": 0,
-      "net": -0.12839193894938894,
-      "maxDrawdown": 0.18699979248372045,
+      "net": -0.12839193888469325,
+      "maxDrawdown": 0.18699979242337494,
       "winRate": 0.27586206896551724
      },
      {
@@ -4767,17 +4773,17 @@
      {
       "strategy": "dca",
       "useGate": false,
-      "trades": 20,
+      "trades": 21,
       "skipped": 0,
-      "net": -0.537385655247039,
-      "maxDrawdown": 0.537385655247039,
+      "net": -0.559517517378431,
+      "maxDrawdown": 0.559517517378431,
       "winRate": 0
      },
      {
       "strategy": "dca",
       "useGate": true,
       "trades": 0,
-      "skipped": 21,
+      "skipped": 22,
       "net": 0,
       "maxDrawdown": 0,
       "winRate": 0
@@ -4794,9 +4800,9 @@
     "dex": "raydium-clmm"
    },
    "window": {
-    "from": 1794101400,
-    "to": 1796994000,
-    "candles": 2998
+    "from": 1794096900,
+    "to": 1796992200,
+    "candles": 3000
    },
    "check": {
     "matches": true,
@@ -4808,29 +4814,29 @@
      "dd"
     ],
     "proof": {
-     "candles": 2998,
+     "candles": 3000,
      "trades": 24,
      "net": "-12.9",
-     "hold": "-34.6",
+     "hold": "-34.4",
      "dd": "16.4"
     },
     "rebuilt": {
-     "candles": 2998,
+     "candles": 3000,
      "trades": 24,
      "net": "-12.9",
-     "hold": "-34.6",
+     "hold": "-34.4",
      "dd": "16.4"
     }
    },
    "summary": {
     "trades": 24,
     "winRate": 0.25,
-    "netReturn": -0.1285671879055409,
-    "buyHold": -0.345609668457897,
+    "netReturn": -0.12856922691141293,
+    "buyHold": -0.3435483607736175,
     "maxDrawdown": 0.16380086417497608,
-    "avgGross": -0.0013037276819614547,
-    "avgNet": -0.005294517986144336,
-    "botFees": 0.0002117362264677114
+    "avgGross": -0.0013038238478519047,
+    "avgNet": -0.005294613767755886,
+    "botFees": 0.00021172397309381362
    },
    "trades": [
     {
@@ -4839,9 +4845,9 @@
      "exitT": 1794200400,
      "candlesHeld": 9,
      "entry": 0.061821268768827674,
-     "exit": 0.06068321053611322,
-     "gross": -0.01840884626567718,
-     "net": -0.022331284515999528,
+     "exit": 0.06068306785377658,
+     "gross": -0.01841115424704798,
+     "net": -0.022333583274676716,
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 0,
@@ -4859,7 +4865,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 1,
-     "priorAvgGross": -0.01840884626567718
+     "priorAvgGross": -0.01841115424704798
     },
     {
      "n": 3,
@@ -4873,7 +4879,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 2,
-     "priorAvgGross": 0.01881402749646205
+     "priorAvgGross": 0.01881287350577665
     },
     {
      "n": 4,
@@ -4887,7 +4893,7 @@
      "exitReason": "signal",
      "gate": "taken",
      "priorTrades": 3,
-     "priorAvgGross": 0.01140604817399149
+     "priorAvgGross": 0.011405278846867891
     },
     {
      "n": 5,
@@ -4901,7 +4907,7 @@
      "exitReason": "stop",
      "gate": "taken",
      "priorTrades": 4,
-     "priorAvgGross": 0.014874605564867582
+     "priorAvgGross": 0.014874028569524883
     },
     {
      "n": 6,
@@ -4915,7 +4921,7 @@
      "exitReason": "signal",
      "gate": "taken",
      "priorTrades": 5,
-     "priorAvgGross": 0.007254933720404777
+     "priorAvgGross": 0.007254472124130618
     },
     {
      "n": 7,
@@ -4929,7 +4935,7 @@
      "exitReason": "stop",
      "gate": "taken",
      "priorTrades": 6,
-     "priorAvgGross": 0.005418490155660094
+     "priorAvgGross": 0.005418105492098295
     },
     {
      "n": 8,
@@ -4943,7 +4949,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 7,
-     "priorAvgGross": 0.002141101030186245
+     "priorAvgGross": 0.0021407713185618454
     },
     {
      "n": 9,
@@ -4957,7 +4963,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 8,
-     "priorAvgGross": 0.0001679693212165434
+     "priorAvgGross": 0.00016768082354519376
     },
     {
      "n": 10,
@@ -4971,7 +4977,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 9,
-     "priorAvgGross": -0.0016128442892401834
+     "priorAvgGross": -0.0016131007316147164
     },
     {
      "n": 11,
@@ -4985,7 +4991,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 10,
-     "priorAvgGross": -0.0033847337342021943
+     "priorAvgGross": -0.003384964532339274
     },
     {
      "n": 12,
@@ -4999,7 +5005,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 11,
-     "priorAvgGross": -0.001604024772042649
+     "priorAvgGross": -0.0016042345885309032
     },
     {
      "n": 13,
@@ -5013,7 +5019,7 @@
      "exitReason": "stop",
      "gate": "taken",
      "priorTrades": 12,
-     "priorAvgGross": 0.00432373391598596
+     "priorAvgGross": 0.0043235415842050595
     },
     {
      "n": 14,
@@ -5027,7 +5033,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 13,
-     "priorAvgGross": 0.0027860926999045623
+     "priorAvgGross": 0.0027859151628760394
     },
     {
      "n": 15,
@@ -5041,7 +5047,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 14,
-     "priorAvgGross": 0.0033263723209333413
+     "priorAvgGross": 0.0033262074651211416
     },
     {
      "n": 16,
@@ -5055,7 +5061,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 15,
-     "priorAvgGross": 0.0020552285766814262
+     "priorAvgGross": 0.0020550747112567064
     },
     {
      "n": 17,
@@ -5069,7 +5075,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 16,
-     "priorAvgGross": 0.0009414917025512906
+     "priorAvgGross": 0.0009413474537156158
     },
     {
      "n": 18,
@@ -5083,7 +5089,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 17,
-     "priorAvgGross": 0.0009980434543293592
+     "priorAvgGross": 0.0009979076907193124
     },
     {
      "n": 19,
@@ -5097,7 +5103,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 18,
-     "priorAvgGross": -0.0010791945560124886
+     "priorAvgGross": -0.001079322777199755
     },
     {
      "n": 20,
@@ -5111,7 +5117,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 19,
-     "priorAvgGross": -0.0025320915578062276
+     "priorAvgGross": -0.0025322130305099537
     },
     {
      "n": 21,
@@ -5125,7 +5131,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 20,
-     "priorAvgGross": 0.001397246369264038
+     "priorAvgGross": 0.001397130970195498
     },
     {
      "n": 22,
@@ -5139,7 +5145,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 21,
-     "priorAvgGross": 0.0006815415144563186
+     "priorAvgGross": 0.0006814316105815188
     },
     {
      "n": 23,
@@ -5153,7 +5159,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 22,
-     "priorAvgGross": 0.00010028613607790141
+     "priorAvgGross": 0.00010018122783377426
     },
     {
      "n": 24,
@@ -5167,7 +5173,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 23,
-     "priorAvgGross": -0.0005984145221653195
+     "priorAvgGross": -0.0005985148691814411
     }
    ],
    "sensitivity": {
@@ -5175,32 +5181,32 @@
      {
       "cost": 0.001,
       "trades": 24,
-      "net": -0.08568814175729533,
-      "avgGross": -0.0013037276819614547,
+      "net": -0.08569028113450083,
+      "avgGross": -0.0013038238478519047,
       "gatedTaken": 9,
       "gatedNet": -0.08513327697097417
      },
      {
       "cost": 0.002,
       "trades": 24,
-      "net": -0.1285671879055409,
-      "avgGross": -0.0013037276819614547,
+      "net": -0.12856922691141293,
+      "avgGross": -0.0013038238478519047,
       "gatedTaken": 5,
       "gatedNet": -0.05426294175859814
      },
      {
       "cost": 0.003,
       "trades": 24,
-      "net": -0.16947517240555432,
-      "avgGross": -0.0013037276819614547,
+      "net": -0.16947711565566936,
+      "avgGross": -0.0013038238478519047,
       "gatedTaken": 3,
       "gatedNet": -0.02012428799033983
      },
      {
       "cost": 0.005,
       "trades": 24,
-      "net": -0.2457291185202033,
-      "avgGross": -0.0013037276819614547,
+      "net": -0.24573088328293957,
+      "avgGross": -0.0013038238478519047,
       "gatedTaken": 2,
       "gatedNet": -0.018410246980889222
      }
@@ -5209,23 +5215,23 @@
      {
       "adx": 15,
       "trades": 34,
-      "net": -0.07861314992689161,
+      "net": -0.07861530581681853,
       "winRate": 0.35294117647058826,
-      "avgGross": 0.001995740878900711
+      "avgGross": 0.0019956729970948225
      },
      {
       "adx": 20,
       "trades": 24,
-      "net": -0.1285671879055409,
+      "net": -0.12856922691141293,
       "winRate": 0.25,
-      "avgGross": -0.0013037276819614547
+      "avgGross": -0.0013038238478519047
      },
      {
       "adx": 25,
       "trades": 15,
-      "net": -0.08409250964374748,
+      "net": -0.08409465271289651,
       "winRate": 0.26666666666666666,
-      "avgGross": -0.001443628185791579
+      "avgGross": -0.0014437820512182601
      },
      {
       "adx": 30,
@@ -5239,30 +5245,30 @@
      {
       "stop": 1,
       "trades": 29,
-      "net": -0.09168746611940481,
+      "net": -0.09168851894529684,
       "stops": 21,
-      "maxDrawdown": 0.13148087745962567
+      "maxDrawdown": 0.13148087745962556
      },
      {
       "stop": 1.5,
       "trades": 28,
-      "net": -0.18343678123673446,
+      "net": -0.18343820754717166,
       "stops": 20,
-      "maxDrawdown": 0.2200908154607225
+      "maxDrawdown": 0.22009081546072218
      },
      {
       "stop": 2,
       "trades": 24,
-      "net": -0.1285671879055409,
+      "net": -0.12856922691141293,
       "stops": 15,
       "maxDrawdown": 0.16380086417497608
      },
      {
       "stop": 3,
       "trades": 22,
-      "net": -0.1535431662096567,
+      "net": -0.15354616504253737,
       "stops": 10,
-      "maxDrawdown": 0.1801163179589088
+      "maxDrawdown": 0.1801163179589086
      },
      {
       "stop": 99,
@@ -5278,7 +5284,7 @@
       "useGate": false,
       "trades": 24,
       "skipped": 0,
-      "net": -0.1285671879055409,
+      "net": -0.12856922691141293,
       "maxDrawdown": 0.16380086417497608,
       "winRate": 0.25
      },
@@ -5296,8 +5302,8 @@
       "useGate": false,
       "trades": 33,
       "skipped": 0,
-      "net": -0.33172006254097297,
-      "maxDrawdown": 0.33614162216084187,
+      "net": -0.3317202889452271,
+      "maxDrawdown": 0.3361416221608665,
       "winRate": 0.21212121212121213
      },
      {
@@ -5312,17 +5318,17 @@
      {
       "strategy": "dca",
       "useGate": false,
-      "trades": 25,
+      "trades": 24,
       "skipped": 0,
-      "net": -0.5463399391484727,
-      "maxDrawdown": 0.5463399391484727,
+      "net": -0.544386192705177,
+      "maxDrawdown": 0.544386192705177,
       "winRate": 0
      },
      {
       "strategy": "dca",
       "useGate": true,
       "trades": 0,
-      "skipped": 26,
+      "skipped": 25,
       "net": 0,
       "maxDrawdown": 0,
       "winRate": 0
@@ -5339,41 +5345,42 @@
     "dex": "orca"
    },
    "window": {
-    "from": 1794276000,
-    "to": 1796994000,
-    "candles": 2998
+    "from": 1794271500,
+    "to": 1796992200,
+    "candles": 3000
    },
    "check": {
-    "matches": false,
+    "matches": true,
     "matched": [
      "candles",
      "trades",
      "net",
+     "hold",
      "dd"
     ],
     "proof": {
-     "candles": 2998,
+     "candles": 3000,
      "trades": 29,
      "net": "-28.0",
-     "hold": "-25.0",
+     "hold": "-24.8",
      "dd": "28.0"
     },
     "rebuilt": {
-     "candles": 2998,
+     "candles": 3000,
      "trades": 29,
      "net": "-28.0",
-     "hold": "-24.7",
+     "hold": "-24.8",
      "dd": "28.0"
     }
    },
    "summary": {
     "trades": 29,
     "winRate": 0.13793103448275862,
-    "netReturn": -0.2795758031897225,
-    "buyHold": -0.24655441515368393,
-    "maxDrawdown": 0.2795758031897225,
-    "avgGross": -0.007009476330968673,
-    "avgNet": -0.01097746646355013,
+    "netReturn": -0.27957580302385643,
+    "buyHold": -0.2484923134162077,
+    "maxDrawdown": 0.27957580302385643,
+    "avgGross": -0.00700947632312654,
+    "avgNet": -0.010977466455739332,
     "botFees": 0
    },
    "trades": [
@@ -5383,9 +5390,9 @@
      "exitT": 1794485700,
      "candlesHeld": 3,
      "entry": 1.2463629947304125,
-     "exit": 1.2314877201320231,
-     "gross": -0.011934945646879469,
-     "net": -0.0158832536040745,
+     "exit": 1.2314877203933363,
+     "gross": -0.011934945437218847,
+     "net": -0.015883253395251762,
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 0,
@@ -5397,13 +5404,13 @@
      "exitT": 1794537000,
      "candlesHeld": 25,
      "entry": 1.2337297809429464,
-     "exit": 1.2149331189049155,
-     "gross": -0.01523563938260819,
-     "net": -0.019170757767635327,
+     "exit": 1.2149331189259476,
+     "gross": -0.015235639365560605,
+     "net": -0.019170757750655798,
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 1,
-     "priorAvgGross": -0.011934945646879469
+     "priorAvgGross": -0.011934945437218847
     },
     {
      "n": 3,
@@ -5411,13 +5418,13 @@
      "exitT": 1794559500,
      "candlesHeld": 3,
      "entry": 1.2726280358869617,
-     "exit": 1.2449981033073756,
-     "gross": -0.02171092558111798,
-     "net": -0.02562016872249584,
+     "exit": 1.2449981033080215,
+     "gross": -0.021710925580610385,
+     "net": -0.025620168721990244,
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 2,
-     "priorAvgGross": -0.01358529251474383
+     "priorAvgGross": -0.013585292401389726
     },
     {
      "n": 4,
@@ -5425,13 +5432,13 @@
      "exitT": 1794574800,
      "candlesHeld": 8,
      "entry": 1.2885726898487238,
-     "exit": 1.261045750377253,
-     "gross": -0.02136234896822342,
-     "net": -0.025272985021746464,
+     "exit": 1.2610457503775185,
+     "gross": -0.021362348968017364,
+     "net": -0.025272985021541183,
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 3,
-     "priorAvgGross": -0.01629383687020188
+     "priorAvgGross": -0.01629383679446328
     },
     {
      "n": 5,
@@ -5445,7 +5452,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 4,
-     "priorAvgGross": -0.017560964894707265
+     "priorAvgGross": -0.0175609648378518
     },
     {
      "n": 6,
@@ -5459,7 +5466,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 5,
-     "priorAvgGross": -0.013499248972937795
+     "priorAvgGross": -0.013499248927453422
     },
     {
      "n": 7,
@@ -5473,7 +5480,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 6,
-     "priorAvgGross": -0.013599044745806884
+     "priorAvgGross": -0.01359904470790324
     },
     {
      "n": 8,
@@ -5487,7 +5494,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 7,
-     "priorAvgGross": -0.01499877530182587
+     "priorAvgGross": -0.014998775269337032
     },
     {
      "n": 9,
@@ -5501,7 +5508,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 8,
-     "priorAvgGross": -0.004006543564652729
+     "priorAvgGross": -0.004006543536224996
     },
     {
      "n": 10,
@@ -5515,7 +5522,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 9,
-     "priorAvgGross": -0.0067028052995897515
+     "priorAvgGross": -0.006702805274320656
     },
     {
      "n": 11,
@@ -5529,7 +5536,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 10,
-     "priorAvgGross": -0.008002052904943113
+     "priorAvgGross": -0.008002052882200928
     },
     {
      "n": 12,
@@ -5543,7 +5550,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 11,
-     "priorAvgGross": -0.009527372710949571
+     "priorAvgGross": -0.009527372690274856
     },
     {
      "n": 13,
@@ -5557,7 +5564,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 12,
-     "priorAvgGross": -0.010006896758970605
+     "priorAvgGross": -0.010006896740018784
     },
     {
      "n": 14,
@@ -5571,7 +5578,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 13,
-     "priorAvgGross": -0.007169277310136228
+     "priorAvgGross": -0.007169277292642239
     },
     {
      "n": 15,
@@ -5585,7 +5592,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 14,
-     "priorAvgGross": -0.00747670904612057
+     "priorAvgGross": -0.007476709029876151
     },
     {
      "n": 16,
@@ -5599,7 +5606,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 15,
-     "priorAvgGross": -0.00780249145498079
+     "priorAvgGross": -0.007802491439819333
     },
     {
      "n": 17,
@@ -5613,7 +5620,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 16,
-     "priorAvgGross": -0.007993855992350994
+     "priorAvgGross": -0.007993855978137128
     },
     {
      "n": 18,
@@ -5627,7 +5634,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 17,
-     "priorAvgGross": -0.005926620967258659
+     "priorAvgGross": -0.005926620953880903
     },
     {
      "n": 19,
@@ -5641,7 +5648,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 18,
-     "priorAvgGross": -0.006145682560253916
+     "priorAvgGross": -0.006145682547619368
     },
     {
      "n": 20,
@@ -5655,7 +5662,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 19,
-     "priorAvgGross": -0.006599643389141284
+     "priorAvgGross": -0.006599643377171712
     },
     {
      "n": 21,
@@ -5669,7 +5676,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 20,
-     "priorAvgGross": -0.006175155032986557
+     "priorAvgGross": -0.006175155021615464
     },
     {
      "n": 22,
@@ -5683,7 +5690,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 21,
-     "priorAvgGross": -0.007234003114994701
+     "priorAvgGross": -0.007234003104165089
     },
     {
      "n": 23,
@@ -5697,7 +5704,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 22,
-     "priorAvgGross": -0.008002685924293844
+     "priorAvgGross": -0.008002685913956486
     },
     {
      "n": 24,
@@ -5711,7 +5718,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 23,
-     "priorAvgGross": -0.005207752715288659
+     "priorAvgGross": -0.005207752705400753
     },
     {
      "n": 25,
@@ -5725,7 +5732,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 24,
-     "priorAvgGross": -0.0056295655013084795
+     "priorAvgGross": -0.005629565491832568
     },
     {
      "n": 26,
@@ -5739,7 +5746,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 25,
-     "priorAvgGross": -0.005971643181966901
+     "priorAvgGross": -0.005971643172870027
     },
     {
      "n": 27,
@@ -5753,7 +5760,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 26,
-     "priorAvgGross": -0.006285522977529916
+     "priorAvgGross": -0.006285522968782922
     },
     {
      "n": 28,
@@ -5767,7 +5774,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 27,
-     "priorAvgGross": -0.0066228167530011746
+     "priorAvgGross": -0.006622816744578142
     },
     {
      "n": 29,
@@ -5781,7 +5788,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 28,
-     "priorAvgGross": -0.006893910396692174
+     "priorAvgGross": -0.006893910388569965
     }
    ],
    "sensitivity": {
@@ -5789,32 +5796,32 @@
      {
       "cost": 0.001,
       "trades": 29,
-      "net": -0.23648914932722687,
-      "avgGross": -0.007009476330968673,
+      "net": -0.23648914915144126,
+      "avgGross": -0.00700947632312654,
       "gatedTaken": 0,
       "gatedNet": 0
      },
      {
       "cost": 0.002,
       "trades": 29,
-      "net": -0.2795758031897225,
-      "avgGross": -0.007009476330968673,
+      "net": -0.27957580302385643,
+      "avgGross": -0.00700947632312654,
       "gatedTaken": 0,
       "gatedNet": 0
      },
      {
       "cost": 0.003,
       "trades": 29,
-      "net": -0.3202705628281146,
-      "avgGross": -0.007009476330968673,
+      "net": -0.320270562671618,
+      "avgGross": -0.00700947632312654,
       "gatedTaken": 0,
       "gatedNet": 0
      },
      {
       "cost": 0.005,
       "trades": 29,
-      "net": -0.39499971452384985,
-      "avgGross": -0.007009476330968673,
+      "net": -0.39499971438455816,
+      "avgGross": -0.00700947632312654,
       "gatedTaken": 0,
       "gatedNet": 0
      }
@@ -5823,60 +5830,60 @@
      {
       "adx": 15,
       "trades": 41,
-      "net": -0.3735797949823144,
+      "net": -0.37357969153243664,
       "winRate": 0.17073170731707318,
-      "avgGross": -0.007204531393935915
+      "avgGross": -0.007204527420836749
      },
      {
       "adx": 20,
       "trades": 29,
-      "net": -0.2795758031897225,
+      "net": -0.27957580302385643,
       "winRate": 0.13793103448275862,
-      "avgGross": -0.007009476330968673
+      "avgGross": -0.00700947632312654
      },
      {
       "adx": 25,
       "trades": 16,
-      "net": -0.11175217130198434,
+      "net": -0.11175217130133641,
       "winRate": 0.25,
-      "avgGross": -0.002980955784592114
+      "avgGross": -0.0029809557845475107
      },
      {
       "adx": 30,
       "trades": 9,
-      "net": -0.14125500086661735,
+      "net": -0.14125500086599074,
       "winRate": 0.2222222222222222,
-      "avgGross": -0.012379758519828124
+      "avgGross": -0.01237975851974883
      }
     ],
     "stop": [
      {
       "stop": 1,
       "trades": 35,
-      "net": -0.2639884250628364,
+      "net": -0.26398842497862984,
       "stops": 31,
-      "maxDrawdown": 0.2639884250628364
+      "maxDrawdown": 0.26398842497862984
      },
      {
       "stop": 1.5,
       "trades": 31,
-      "net": -0.2421387506519993,
+      "net": -0.242138750521539,
       "stops": 25,
-      "maxDrawdown": 0.2421387506519993
+      "maxDrawdown": 0.242138750521539
      },
      {
       "stop": 2,
       "trades": 29,
-      "net": -0.2795758031897225,
+      "net": -0.27957580302385643,
       "stops": 20,
-      "maxDrawdown": 0.2795758031897225
+      "maxDrawdown": 0.27957580302385643
      },
      {
       "stop": 3,
       "trades": 28,
-      "net": -0.28864457397183396,
+      "net": -0.2886445737254253,
       "stops": 10,
-      "maxDrawdown": 0.28864457397183396
+      "maxDrawdown": 0.2886445737254253
      },
      {
       "stop": 99,
@@ -5892,8 +5899,8 @@
       "useGate": false,
       "trades": 29,
       "skipped": 0,
-      "net": -0.2795758031897225,
-      "maxDrawdown": 0.2795758031897225,
+      "net": -0.27957580302385643,
+      "maxDrawdown": 0.27957580302385643,
       "winRate": 0.13793103448275862
      },
      {
@@ -5910,8 +5917,8 @@
       "useGate": false,
       "trades": 37,
       "skipped": 0,
-      "net": -0.28728348274902915,
-      "maxDrawdown": 0.28728348274902915,
+      "net": -0.3016215913060767,
+      "maxDrawdown": 0.3016215913060767,
       "winRate": 0.1891891891891892
      },
      {
@@ -5926,17 +5933,17 @@
      {
       "strategy": "dca",
       "useGate": false,
-      "trades": 18,
+      "trades": 19,
       "skipped": 0,
-      "net": -0.3950920988381683,
-      "maxDrawdown": 0.3950920988381683,
+      "net": -0.39970485237108866,
+      "maxDrawdown": 0.39970485237108866,
       "winRate": 0
      },
      {
       "strategy": "dca",
       "useGate": true,
       "trades": 0,
-      "skipped": 19,
+      "skipped": 20,
       "net": 0,
       "maxDrawdown": 0,
       "winRate": 0
@@ -5953,41 +5960,42 @@
     "dex": "raydium"
    },
    "window": {
-    "from": 1794181500,
-    "to": 1796993100,
-    "candles": 2998
+    "from": 1794177900,
+    "to": 1796992200,
+    "candles": 3000
    },
    "check": {
-    "matches": false,
+    "matches": true,
     "matched": [
      "candles",
      "trades",
      "net",
+     "hold",
      "dd"
     ],
     "proof": {
-     "candles": 2998,
+     "candles": 3000,
      "trades": 30,
      "net": "-19.2",
-     "hold": "-27.9",
+     "hold": "-27.4",
      "dd": "19.2"
     },
     "rebuilt": {
-     "candles": 2998,
+     "candles": 3000,
      "trades": 30,
      "net": "-19.2",
-     "hold": "-28.8",
+     "hold": "-27.4",
      "dd": "19.2"
     }
    },
    "summary": {
     "trades": 30,
     "winRate": 0.2,
-    "netReturn": -0.19160873695654412,
-    "buyHold": -0.28823131958269976,
-    "maxDrawdown": 0.19160873695654412,
-    "avgGross": -0.002848649394017977,
-    "avgNet": -0.006833266191039507,
+    "netReturn": -0.19202555937343813,
+    "buyHold": -0.2739645649794452,
+    "maxDrawdown": 0.19202555937343813,
+    "avgGross": -0.00286563384091996,
+    "avgNet": -0.006850182768091666,
     "botFees": 0
    },
    "trades": [
@@ -5997,9 +6005,9 @@
      "exitT": 1794288600,
      "candlesHeld": 74,
      "entry": 0.03426345044671779,
-     "exit": 0.03385901367594493,
-     "gross": -0.01180373737904139,
-     "net": -0.0157525696444748,
+     "exit": 0.03384155531072872,
+     "gross": -0.012313270569324075,
+     "net": -0.01626006674012903,
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 0,
@@ -6017,7 +6025,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 1,
-     "priorAvgGross": -0.01180373737904139
+     "priorAvgGross": -0.012313270569324075
     },
     {
      "n": 3,
@@ -6031,7 +6039,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 2,
-     "priorAvgGross": -0.007543218702994847
+     "priorAvgGross": -0.00779798529813619
     },
     {
      "n": 4,
@@ -6039,13 +6047,13 @@
      "exitT": 1794420000,
      "candlesHeld": 5,
      "entry": 0.03415257558372439,
-     "exit": 0.03372131891781606,
-     "gross": -0.012627354117147549,
-     "net": -0.016572895210095417,
+     "exit": 0.03372131891041257,
+     "gross": -0.012627354333924368,
+     "net": -0.01657289542600593,
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 3,
-     "priorAvgGross": -0.0111113323761776
+     "priorAvgGross": -0.011281176772938495
     },
     {
      "n": 5,
@@ -6059,7 +6067,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 4,
-     "priorAvgGross": -0.011490337811420087
+     "priorAvgGross": -0.011617721163184963
     },
     {
      "n": 6,
@@ -6073,7 +6081,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 5,
-     "priorAvgGross": -0.008206020438521944
+     "priorAvgGross": -0.008307927119933844
     },
     {
      "n": 7,
@@ -6087,7 +6095,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 6,
-     "priorAvgGross": -0.007884587038173777
+     "priorAvgGross": -0.007969509272683695
     },
     {
      "n": 8,
@@ -6101,7 +6109,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 7,
-     "priorAvgGross": -0.006922146997406009
+     "priorAvgGross": -0.006994937484128795
     },
     {
      "n": 9,
@@ -6115,7 +6123,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 8,
-     "priorAvgGross": -0.007035658426625069
+     "priorAvgGross": -0.007099350102507507
     },
     {
      "n": 10,
@@ -6129,7 +6137,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 9,
-     "priorAvgGross": -0.007683392662809115
+     "priorAvgGross": -0.007740007485815726
     },
     {
      "n": 11,
@@ -6143,7 +6151,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 10,
-     "priorAvgGross": -0.008727033202667111
+     "priorAvgGross": -0.008777986543373062
     },
     {
      "n": 12,
@@ -6157,7 +6165,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 11,
-     "priorAvgGross": -0.009111208376990532
+     "priorAvgGross": -0.009157529595814123
     },
     {
      "n": 13,
@@ -6171,7 +6179,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 12,
-     "priorAvgGross": -0.003764270015630742
+     "priorAvgGross": -0.003806731132885701
     },
     {
      "n": 14,
@@ -6185,7 +6193,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 13,
-     "priorAvgGross": -0.004984521024443382
+     "priorAvgGross": -0.005023715901909497
     },
     {
      "n": 15,
@@ -6199,7 +6207,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 14,
-     "priorAvgGross": -0.0001247531970217811
+     "priorAvgGross": -0.00016114844038317422
     },
     {
      "n": 16,
@@ -6213,7 +6221,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 15,
-     "priorAvgGross": -0.0014263178424703668
+     "priorAvgGross": -0.0014602867362743337
     },
     {
      "n": 17,
@@ -6227,7 +6235,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 16,
-     "priorAvgGross": -0.0010843558584393218
+     "priorAvgGross": -0.0011162016963805407
     },
     {
      "n": 18,
@@ -6241,7 +6249,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 17,
-     "priorAvgGross": -0.0014958957759041108
+     "priorAvgGross": -0.0015258683292605523
     },
     {
      "n": 19,
@@ -6255,7 +6263,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 18,
-     "priorAvgGross": -0.0021710508537300267
+     "priorAvgGross": -0.002199358265233332
     },
     {
      "n": 20,
@@ -6269,7 +6277,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 19,
-     "priorAvgGross": -0.002022210281262231
+     "priorAvgGross": -0.0020490278290022047
     },
     {
      "n": 21,
@@ -6283,7 +6291,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 20,
-     "priorAvgGross": -0.0007648740268705212
+     "priorAvgGross": -0.0007903506972234964
     },
     {
      "n": 22,
@@ -6297,7 +6305,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 21,
-     "priorAvgGross": -0.0012994353162044828
+     "priorAvgGross": -0.0013236988117787448
     },
     {
      "n": 23,
@@ -6311,7 +6319,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 22,
-     "priorAvgGross": -0.0011166598314722746
+     "priorAvgGross": -0.00113982044088407
     },
     {
      "n": 24,
@@ -6325,7 +6333,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 23,
-     "priorAvgGross": -0.0016982442545077372
+     "priorAvgGross": -0.0017203978809016286
     },
     {
      "n": 25,
@@ -6339,7 +6347,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 24,
-     "priorAvgGross": -0.002977126498143412
+     "priorAvgGross": -0.0029983570567708915
     },
     {
      "n": 26,
@@ -6353,7 +6361,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 25,
-     "priorAvgGross": -0.003859279372930469
+     "priorAvgGross": -0.0038796607092128487
     },
     {
      "n": 27,
@@ -6367,7 +6375,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 26,
-     "priorAvgGross": -0.0019932016609617597
+     "priorAvgGross": -0.0020127990996948175
     },
     {
      "n": 28,
@@ -6381,7 +6389,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 27,
-     "priorAvgGross": -0.0020899209354938225
+     "priorAvgGross": -0.002108792543162693
     },
     {
      "n": 29,
@@ -6395,7 +6403,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 28,
-     "priorAvgGross": -0.002556209872512812
+     "priorAvgGross": -0.0025744074941935085
     },
     {
      "n": 30,
@@ -6409,7 +6417,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 29,
-     "priorAvgGross": -0.0024259759659038434
+     "priorAvgGross": -0.0024435460833886536
     }
    ],
    "sensitivity": {
@@ -6417,32 +6425,32 @@
      {
       "cost": 0.001,
       "trades": 30,
-      "net": -0.14154323499371202,
-      "avgGross": -0.002848649394017977,
+      "net": -0.14198587216700564,
+      "avgGross": -0.00286563384091996,
       "gatedTaken": 0,
       "gatedNet": 0
      },
      {
       "cost": 0.002,
       "trades": 30,
-      "net": -0.19160873695654412,
-      "avgGross": -0.002848649394017977,
+      "net": -0.19202555937343813,
+      "avgGross": -0.00286563384091996,
       "gatedTaken": 0,
       "gatedNet": 0
      },
      {
       "cost": 0.003,
       "trades": 30,
-      "net": -0.2388002577751196,
-      "avgGross": -0.002848649394017977,
+      "net": -0.239192747316754,
+      "avgGross": -0.00286563384091996,
       "gatedTaken": 0,
       "gatedNet": 0
      },
      {
       "cost": 0.005,
       "trades": 30,
-      "net": -0.3252017019026332,
-      "avgGross": -0.002848649394017977,
+      "net": -0.3255496411622315,
+      "avgGross": -0.00286563384091996,
       "gatedTaken": 0,
       "gatedNet": 0
      }
@@ -6451,60 +6459,60 @@
      {
       "adx": 15,
       "trades": 40,
-      "net": -0.2248737384963848,
+      "net": -0.22487374343065647,
       "winRate": 0.2,
-      "avgGross": -0.0020433129735784846
+      "avgGross": -0.002043313130444685
      },
      {
       "adx": 20,
       "trades": 30,
-      "net": -0.19160873695654412,
+      "net": -0.19202555937343813,
       "winRate": 0.2,
-      "avgGross": -0.002848649394017977
+      "avgGross": -0.00286563384091996
      },
      {
       "adx": 25,
       "trades": 24,
-      "net": -0.2531344290527401,
+      "net": -0.25316360267219307,
       "winRate": 0.125,
-      "avgGross": -0.007962698645156635
+      "avgGross": -0.007964306225973878
      },
      {
       "adx": 30,
       "trades": 15,
-      "net": -0.18134764886386767,
+      "net": -0.18152970606250007,
       "winRate": 0.13333333333333333,
-      "avgGross": -0.009133388012214099
+      "avgGross": -0.009148031527866562
      }
     ],
     "stop": [
      {
       "stop": 1,
       "trades": 41,
-      "net": -0.2940088335621459,
+      "net": -0.2941904088895675,
       "stops": 37,
-      "maxDrawdown": 0.2940088335621459
+      "maxDrawdown": 0.2941904088895675
      },
      {
       "stop": 1.5,
       "trades": 33,
-      "net": -0.20719049460298766,
+      "net": -0.2074961729091831,
       "stops": 22,
-      "maxDrawdown": 0.20719049460298766
+      "maxDrawdown": 0.2074961729091831
      },
      {
       "stop": 2,
       "trades": 30,
-      "net": -0.19160873695654412,
+      "net": -0.19202555937343813,
       "stops": 15,
-      "maxDrawdown": 0.19160873695654412
+      "maxDrawdown": 0.19202555937343813
      },
      {
       "stop": 3,
       "trades": 29,
-      "net": -0.2043589972094032,
+      "net": -0.20435923625540764,
       "stops": 9,
-      "maxDrawdown": 0.2043589972094032
+      "maxDrawdown": 0.20435923625540764
      },
      {
       "stop": 99,
@@ -6520,8 +6528,8 @@
       "useGate": false,
       "trades": 30,
       "skipped": 0,
-      "net": -0.19160873695654412,
-      "maxDrawdown": 0.19160873695654412,
+      "net": -0.19202555937343813,
+      "maxDrawdown": 0.19202555937343813,
       "winRate": 0.2
      },
      {
@@ -6538,8 +6546,8 @@
       "useGate": false,
       "trades": 43,
       "skipped": 0,
-      "net": -0.2597330395882348,
-      "maxDrawdown": 0.26245364675637317,
+      "net": -0.2608185877162942,
+      "maxDrawdown": 0.26245529014787217,
       "winRate": 0.23255813953488372
      },
      {
@@ -6554,17 +6562,17 @@
      {
       "strategy": "dca",
       "useGate": false,
-      "trades": 15,
+      "trades": 20,
       "skipped": 0,
-      "net": -0.4390738827650391,
-      "maxDrawdown": 0.4390738827650391,
+      "net": -0.4614153568419721,
+      "maxDrawdown": 0.4614153568419721,
       "winRate": 0
      },
      {
       "strategy": "dca",
       "useGate": true,
       "trades": 0,
-      "skipped": 16,
+      "skipped": 21,
       "net": 0,
       "maxDrawdown": 0,
       "winRate": 0
@@ -6581,9 +6589,9 @@
     "dex": "raydium-clmm"
    },
    "window": {
-    "from": 1794130200,
+    "from": 1794128400,
     "to": 1796992200,
-    "candles": 2998
+    "candles": 3000
    },
    "check": {
     "matches": true,
@@ -6595,28 +6603,28 @@
      "dd"
     ],
     "proof": {
-     "candles": 2998,
+     "candles": 3000,
      "trades": 25,
      "net": "-24.9",
-     "hold": "-30.5",
+     "hold": "-30.3",
      "dd": "24.9"
     },
     "rebuilt": {
-     "candles": 2998,
+     "candles": 3000,
      "trades": 25,
      "net": "-24.9",
-     "hold": "-30.5",
+     "hold": "-30.3",
      "dd": "24.9"
     }
    },
    "summary": {
     "trades": 25,
     "winRate": 0.24,
-    "netReturn": -0.24926839863515537,
-    "buyHold": -0.30483622437252145,
-    "maxDrawdown": 0.24926839863515537,
-    "avgGross": -0.0072994196656182364,
-    "avgNet": -0.011266251184634424,
+    "netReturn": -0.24926839863515526,
+    "buyHold": -0.302835836728814,
+    "maxDrawdown": 0.24926839863515526,
+    "avgGross": -0.007299419665618232,
+    "avgNet": -0.011266251184634419,
     "botFees": 0
    },
    "trades": [
@@ -6654,9 +6662,9 @@
      "exitT": 1794517200,
      "candlesHeld": 6,
      "entry": 1.5129801534586527,
-     "exit": 1.4858280470767173,
-     "gross": -0.01794610875751801,
-     "net": -0.021870396106922985,
+     "exit": 1.4858280470767176,
+     "gross": -0.017946108757517898,
+     "net": -0.021870396106922874,
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 2,
@@ -6674,7 +6682,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 3,
-     "priorAvgGross": -0.014687629290306536
+     "priorAvgGross": -0.0146876292903065
     },
     {
      "n": 5,
@@ -6688,7 +6696,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 4,
-     "priorAvgGross": -0.009875577168957345
+     "priorAvgGross": -0.009875577168957317
     },
     {
      "n": 6,
@@ -6702,7 +6710,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 5,
-     "priorAvgGross": -0.010462377268085455
+     "priorAvgGross": -0.010462377268085432
     },
     {
      "n": 7,
@@ -6716,7 +6724,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 6,
-     "priorAvgGross": -0.010994034330337446
+     "priorAvgGross": -0.010994034330337429
     },
     {
      "n": 8,
@@ -6730,7 +6738,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 7,
-     "priorAvgGross": -0.009728177356216006
+     "priorAvgGross": -0.00972817735621599
     },
     {
      "n": 9,
@@ -6744,7 +6752,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 8,
-     "priorAvgGross": -0.010528292244206733
+     "priorAvgGross": -0.010528292244206719
     },
     {
      "n": 10,
@@ -6758,7 +6766,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 9,
-     "priorAvgGross": -0.010848662183719184
+     "priorAvgGross": -0.010848662183719172
     },
     {
      "n": 11,
@@ -6772,7 +6780,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 10,
-     "priorAvgGross": -0.0115980887819792
+     "priorAvgGross": -0.011598088781979187
     },
     {
      "n": 12,
@@ -6786,7 +6794,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 11,
-     "priorAvgGross": -0.009439974778125053
+     "priorAvgGross": -0.009439974778125042
     },
     {
      "n": 13,
@@ -6800,7 +6808,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 12,
-     "priorAvgGross": -0.006126543845899436
+     "priorAvgGross": -0.006126543845899428
     },
     {
      "n": 14,
@@ -6814,7 +6822,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 13,
-     "priorAvgGross": -0.0063493449491032194
+     "priorAvgGross": -0.006349344949103211
     },
     {
      "n": 15,
@@ -6828,7 +6836,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 14,
-     "priorAvgGross": -0.006809574937384084
+     "priorAvgGross": -0.006809574937384076
     },
     {
      "n": 16,
@@ -6842,7 +6850,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 15,
-     "priorAvgGross": -0.006691037663100278
+     "priorAvgGross": -0.00669103766310027
     },
     {
      "n": 17,
@@ -6856,7 +6864,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 16,
-     "priorAvgGross": -0.0070085746523562975
+     "priorAvgGross": -0.007008574652356291
     },
     {
      "n": 18,
@@ -6870,7 +6878,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 17,
-     "priorAvgGross": -0.006052215932264982
+     "priorAvgGross": -0.006052215932264976
     },
     {
      "n": 19,
@@ -6884,7 +6892,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 18,
-     "priorAvgGross": -0.007476009961590214
+     "priorAvgGross": -0.007476009961590208
     },
     {
      "n": 20,
@@ -6898,7 +6906,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 19,
-     "priorAvgGross": -0.008392502894299877
+     "priorAvgGross": -0.008392502894299872
     },
     {
      "n": 21,
@@ -6912,7 +6920,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 20,
-     "priorAvgGross": -0.009430331784184653
+     "priorAvgGross": -0.009430331784184648
     },
     {
      "n": 22,
@@ -6926,7 +6934,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 21,
-     "priorAvgGross": -0.007222404888350232
+     "priorAvgGross": -0.007222404888350227
     },
     {
      "n": 23,
@@ -6940,7 +6948,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 22,
-     "priorAvgGross": -0.007676986551593374
+     "priorAvgGross": -0.007676986551593368
     },
     {
      "n": 24,
@@ -6954,7 +6962,7 @@
      "exitReason": "signal",
      "gate": "skipped",
      "priorTrades": 23,
-     "priorAvgGross": -0.007941332959753146
+     "priorAvgGross": -0.00794133295975314
     },
     {
      "n": 25,
@@ -6968,7 +6976,7 @@
      "exitReason": "stop",
      "gate": "skipped",
      "priorTrades": 24,
-     "priorAvgGross": -0.007135317266171115
+     "priorAvgGross": -0.007135317266171111
     }
    ],
    "sensitivity": {
@@ -6976,32 +6984,32 @@
      {
       "cost": 0.001,
       "trades": 25,
-      "net": -0.21071828021568695,
-      "avgGross": -0.0072994196656182364,
+      "net": -0.21071828021568684,
+      "avgGross": -0.007299419665618232,
       "gatedTaken": 0,
       "gatedNet": 0
      },
      {
       "cost": 0.002,
       "trades": 25,
-      "net": -0.24926839863515537,
-      "avgGross": -0.0072994196656182364,
+      "net": -0.24926839863515526,
+      "avgGross": -0.007299419665618232,
       "gatedTaken": 0,
       "gatedNet": 0
      },
      {
       "cost": 0.003,
       "trades": 25,
-      "net": -0.2859714967397661,
-      "avgGross": -0.0072994196656182364,
+      "net": -0.28597149673976596,
+      "avgGross": -0.007299419665618232,
       "gatedTaken": 0,
       "gatedNet": 0
      },
      {
       "cost": 0.005,
       "trades": 25,
-      "net": -0.35417973216027165,
-      "avgGross": -0.0072994196656182364,
+      "net": -0.35417973216027154,
+      "avgGross": -0.007299419665618232,
       "gatedTaken": 0,
       "gatedNet": 0
      }
@@ -7012,21 +7020,21 @@
       "trades": 40,
       "net": -0.28893798106006385,
       "winRate": 0.25,
-      "avgGross": -0.004355100515819166
+      "avgGross": -0.004355100515819163
      },
      {
       "adx": 20,
       "trades": 25,
-      "net": -0.24926839863515537,
+      "net": -0.24926839863515526,
       "winRate": 0.24,
-      "avgGross": -0.0072994196656182364
+      "avgGross": -0.007299419665618232
      },
      {
       "adx": 25,
       "trades": 15,
-      "net": -0.16553186869647651,
+      "net": -0.16553171716366877,
       "winRate": 0.13333333333333333,
-      "avgGross": -0.007725131233754445
+      "avgGross": -0.007725119397165795
      },
      {
       "adx": 30,
@@ -7040,30 +7048,30 @@
      {
       "stop": 1,
       "trades": 32,
-      "net": -0.2672958549833755,
+      "net": -0.26729565518094534,
       "stops": 27,
-      "maxDrawdown": 0.2672958549833755
+      "maxDrawdown": 0.26729565518094534
      },
      {
       "stop": 1.5,
       "trades": 26,
-      "net": -0.21909841915440464,
+      "net": -0.21909809775115563,
       "stops": 18,
-      "maxDrawdown": 0.21909841915440464
+      "maxDrawdown": 0.21909809775115563
      },
      {
       "stop": 2,
       "trades": 25,
-      "net": -0.24926839863515537,
+      "net": -0.24926839863515526,
       "stops": 14,
-      "maxDrawdown": 0.24926839863515537
+      "maxDrawdown": 0.24926839863515526
      },
      {
       "stop": 3,
       "trades": 22,
-      "net": -0.22362759500190366,
+      "net": -0.22362759500190355,
       "stops": 8,
-      "maxDrawdown": 0.22930107748918516
+      "maxDrawdown": 0.22930107748918505
      },
      {
       "stop": 99,
@@ -7079,8 +7087,8 @@
       "useGate": false,
       "trades": 25,
       "skipped": 0,
-      "net": -0.2492804965494737,
-      "maxDrawdown": 0.2492804965494737,
+      "net": -0.24928008199867857,
+      "maxDrawdown": 0.24928008199867857,
       "winRate": 0.24
      },
      {
@@ -7097,8 +7105,8 @@
       "useGate": false,
       "trades": 34,
       "skipped": 0,
-      "net": -0.33172757456193047,
-      "maxDrawdown": 0.33172757456193047,
+      "net": -0.3317275735842631,
+      "maxDrawdown": 0.3317275735842631,
       "winRate": 0.14705882352941177
      },
      {
@@ -7113,17 +7121,17 @@
      {
       "strategy": "dca",
       "useGate": false,
-      "trades": 24,
+      "trades": 22,
       "skipped": 0,
-      "net": -0.5116206816825847,
-      "maxDrawdown": 0.5116206816825847,
+      "net": -0.5116094919367835,
+      "maxDrawdown": 0.5116094919367835,
       "winRate": 0
      },
      {
       "strategy": "dca",
       "useGate": true,
       "trades": 0,
-      "skipped": 25,
+      "skipped": 23,
       "net": 0,
       "maxDrawdown": 0,
       "winRate": 0
