@@ -2,7 +2,7 @@
 // 15-minute CoinGecko candles for ten liquid Solana tokens. The window and the pools are fixed, so the
 // result equals GET /api/backtest (lib/proof.ts). Run: node scripts/proof.mjs
 import fs from "node:fs";
-import { colourCandles, backtest, backtestGated } from "../lib/engine.mjs";
+import { colourCandles, backtest, backtestGated, mergePages } from "../lib/engine.mjs";
 
 let KEY = process.env.COINGECKO_API_KEY;
 if (!KEY && fs.existsSync(".env.local")) KEY = (fs.readFileSync(".env.local", "utf8").match(/COINGECKO_API_KEY=(.+)/) || [])[1]?.trim().replace(/"/g, "");
@@ -54,27 +54,25 @@ async function poolInfo(address) {
 
 // Fixed window so the numbers match GET /api/backtest: 3,000 closed candles ending 11 Dec 2026 12:45 UTC.
 const END = Date.UTC(2026, 11, 11, 12, 45) / 1000;
-async function candles(pool, pages = 4, mint) {
-  let all = [];
+async function candles(pool, mint) {
+  const pages = [];
   let before = END;
-  for (let p = 0; p < pages && all.length < 3010; p++) {
-    const q = new URLSearchParams({ aggregate: "15", limit: "1000", currency: "usd", token: mint });
-    if (before) q.set("before_timestamp", String(before));
+  for (let p = 0; p < 4; p++) {
+    const q = new URLSearchParams({ aggregate: "15", limit: "1000", currency: "usd", token: mint, before_timestamp: String(before) });
     const d = await j(`${CG}/onchain/networks/solana/pools/${pool}/ohlcv/minute?${q}`, { headers: H });
     const list = d.data.attributes.ohlcv_list;
     if (!list.length) break;
-    all = all.concat(list);
+    pages.push(list);
     before = list[list.length - 1][0];
   }
-  const seen = new Set();
-  return all.filter((c) => c[0] < END && (seen.has(c[0]) ? false : seen.add(c[0]))).sort((a, b) => a[0] - b[0]).slice(-3000);
+  return mergePages(pages, { end: END, keep: 3000 });
 }
 
 const rows = [];
 for (const [sym, mint] of Object.entries(TOKENS)) {
   try {
     const pool = await poolInfo(POOLS[sym]);
-    const c = await candles(pool.address, 4, mint);
+    const c = await candles(pool.address, mint);
     const coloured = colourCandles(c);
     const bt = backtest(coloured, 0.002);
     const g = backtestGated(coloured, 0.002);
@@ -91,5 +89,7 @@ const ok = rows.filter((r) => !r.error);
 const avg = (k) => (ok.reduce((t, r) => t + Number(r[k]), 0) / ok.length).toFixed(1);
 console.log(`average over ${ok.length} tokens: hold ${avg("hold")}%, rule ${avg("net")}%, cost check ${avg("gNet")}%; ${ok.reduce((t, r) => t + r.gTaken, 0)} trades taken, ${ok.reduce((t, r) => t + r.gSkip, 0)} skipped, 0.2% cost per side`);
 fs.mkdirSync("data", { recursive: true });
-fs.writeFileSync("data/proof.json", JSON.stringify({ generatedAt: new Date().toISOString(), windowEnd: new Date(END * 1000).toISOString(), candle: "15m", costPerSide: 0.002, rows }, null, 2));
+fs.writeFileSync("data/proof.json", JSON.stringify({ generatedAt: new Date().toISOString(), windowEnd: new Date(END * 1000).toISOString(), candle: "15m", costPerSide: 0.002,
+  candlesPerToken: 3000, costNote: "0.2% cost per side on every buy and sell (0.4% round trip), fixed for every token. Stop at 2 ATR.",
+  source: "GET https://ambertick.vercel.app/api/backtest returns these figures", rows }, null, 2));
 console.log("wrote data/proof.json");

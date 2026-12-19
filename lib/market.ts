@@ -1,5 +1,5 @@
 import "server-only";
-import { backtest, backtestGated, colourCandles, gate, runStrategy, signalAt, type Candle, type Row, type StrategyOpts } from "./engine.mjs";
+import { backtest, backtestGated, colourCandles, gate, mergePages, runStrategy, signalAt, type Candle, type Row, type StrategyOpts } from "./engine.mjs";
 import { USDC, type TokenInfo } from "./tokens";
 
 const CG = "https://pro-api.coingecko.com/api/v3";
@@ -97,26 +97,25 @@ export async function candles(token: TokenInfo, pool: PoolInfo): Promise<{ candl
   let fetched = 0;
   const fresh = await cached(`candles:${key}`, msToNextCandle(), async () => {
     const have = candleStore.get(key);
-    let merged: Candle[];
-    if (!have || have.length < 200) {
-      let all: Candle[] = [];
+    // Candles that have opened since the newest one held, so an instance that sat idle leaves no hole.
+    const behind = have?.length ? Math.ceil((Date.now() / 1000 - have[have.length - 1][0]) / CANDLE_SEC) : Infinity;
+    const pages: Candle[][] = [];
+    if (!have || have.length < 200 || behind > 900) {
       let before: number | undefined;
       for (let p = 0; p < HISTORY_PAGES; p++) {
         const page = await fetchCandlePage(pool.address, token.mint, 1000, before);
         fetched += page.length;
         if (!page.length) break;
-        all = all.concat(page);
+        pages.push(page);
         before = page[page.length - 1][0];
       }
-      merged = all;
     } else {
-      const latest = await fetchCandlePage(pool.address, token.mint, 8);
+      const latest = await fetchCandlePage(pool.address, token.mint, Math.max(8, behind + 4));
       fetched += latest.length;
-      merged = have.concat(latest);
+      // The oldest candle sits at the page edge and is already held, so it is left out.
+      pages.push(have, latest.slice(0, -1));
     }
-    const byTime = new Map<number, Candle>();
-    for (const c of merged) byTime.set(c[0], c);
-    const sorted = [...byTime.values()].sort((a, b) => a[0] - b[0]).slice(-HISTORY_PAGES * 1000);
+    const sorted = mergePages(pages, { keep: HISTORY_PAGES * 1000 });
     candleStore.set(key, sorted);
     return { list: sorted, at: Date.now() };
   });

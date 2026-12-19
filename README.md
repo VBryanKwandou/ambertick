@@ -39,7 +39,7 @@ Everything in this table was checked against the running system on 12 December 2
 | Solana mainnet RPC | Reachable | `GET /api/status` reports the current slot |
 | Devnet receipts | 11 receipts: one per token for the 17:15 UTC candle of 11 December 2026, and a SOL SKIP for the 14:45 UTC candle of 12 December 2026 | Read back from devnet with `getSignaturesForAddress` and `getTransaction` |
 | Plain-English explanation | Groq `openai/gpt-oss-20b`, falls back to the engine's own reason | `GET /api/explain?symbol=SOL` returns `source: "groq"` |
-| Tests | 16 of 16 pass: 10 engine, 6 starting-language | `npm test` (Node's built-in test runner) |
+| Tests | 17 of 17 pass: 11 engine, 6 starting-language | `npm test` (Node's built-in test runner) |
 | Type check and lint | Clean | `tsc --noEmit`, `eslint app components lib launcher` |
 | Production build | Compiles with Next.js 16.5.1 (Turbopack) | `next build` |
 | Demo video | 1920 x 1080, 30 fps, 147.7 s, H.264 and AAC, 55 English captions | `ffprobe` and a full decode with `ffmpeg -f null` |
@@ -431,6 +431,7 @@ Why these choices:
 - **The pool whose base token is the token.** CoinGecko lists every pool that contains the mint, including pools where it is the quote side. Ambertick prefers the first pool where the token is the base, and falls back to the first pool of any kind.
 - **`aggregate=15` on the minute endpoint.** Fifteen minutes is long enough for indicators to mean something on a DEX chart and short enough to act on during a day.
 - **20 seconds after the close.** The newest candle can still change for a few seconds after its 15 minutes end, while the indexer catches the last trades. Waiting 20 seconds keeps a signal from being computed on an incomplete candle.
+- **Pages overlap by one candle, on purpose.** `before_timestamp` is inclusive, so the oldest candle of one page is also the newest candle of the next. Inside a page every candle opens at the previous close: 39,960 of 39,960 in a check on 19 December 2026 (ten pools, four pages each). The oldest candle of a page has no previous candle there, so it opens at its first trade, and that open was different on 24 of 30 page edges, by up to 0.98% (JTO). `mergePages()` in `lib/engine.mjs` keeps the copy from the next page.
 
 ### How many calls it makes
 
@@ -1375,7 +1376,7 @@ The public RPC endpoints are rate-limited. For steady use, point `SOLANA_MAINNET
 | `npm run build` | `next build` | Production build: 21 routes, 6 API routes rendered on demand and the rest static |
 | `npm start` | `next start` | Serves the production build |
 | `npm run lint` | `eslint` | ESLint with the Next.js config |
-| `npm test` | `node --test tests/engine.test.mjs tests/geo.test.mjs` | The 16 tests (10 engine, 6 language), no network |
+| `npm test` | `node --test tests/engine.test.mjs tests/geo.test.mjs` | The 17 tests (11 engine, 6 language), no network |
 | `npm run bot` | `node bot/loop.mjs` | The paper loop; add `-- --once` for a single pass |
 | `npm run proof` | `node scripts/proof.mjs` | Rebuilds `data/proof.json` from CoinGecko |
 | `npm run ledger` | `node scripts/ledger.mjs` | Rebuilds `data/ledger.json`: every trade behind the proof table, checked against it |
@@ -1883,7 +1884,7 @@ These are the known limits of the current version. They are written down so that
 - **The rule lost money in the test window.** Over the 31 days of the proof, all ten tokens fell, between 24.8% (ORCA) and 56.4% (JTO). The three-candle rule lost less than holding on every token except ORCA, but it still lost: between 3.9% and 40.9% before the gate. The cost gate kept the losses smaller by sitting out, and on SOL it skipped all 24 trades. This is the honest result, and it is shown on the website.
 - **One window is not a track record.** 31 days of 15-minute candles is about 3,000 candles per token. A different month, especially a rising one, can give different numbers. The test can be re-run at any time with `npm run proof`.
 - **Long only, spot only.** The rule buys and sells the token itself. It cannot profit from a falling market, it can only step aside.
-- **Fills are modelled.** Backtests fill at the next candle's open. A stop fills at the stop price, or at the next open if the market gapped through it. The order of prices inside a candle is not known, so a candle that touched both the stop and a sell signal is counted as a sell.
+- **Fills are modelled.** Backtests fill at the next candle's open. On this data a candle opens at the previous close, so that fill is the same number as the close of the signal candle: no future data, but no delay either. The 0.2% cost per side is the only allowance for it. A stop fills at the stop price, or at the next open if the market gapped through it. The order of prices inside a candle is not known, so a candle that touched both the stop and a sell signal is counted as a sell.
 - **Cost is one number per token.** The live cost is measured with a 250 USDC quote. A larger order pays more price impact. The backtest uses the same cost on every trade.
 
 ### Data
@@ -3297,7 +3298,7 @@ Semua yang ada dalam tabel ini telah diperiksa terhadap sistem yang berjalan pad
 | Solana mainnet RPC | Reachable | `GET /api/status` reports the current slot |
 | Devnet receipts | 11 receipts: one per token for the 17:15 UTC candle of 11 December 2026, and a SOL SKIP for the 14:45 UTC candle of 12 December 2026 | Read back from devnet with `getSignaturesForAddress` and `getTransaction` |
 | Plain‑English explanation | Groq `openai/gpt-oss-20b`, falls back to the engine's own reason | `GET /api/explain?symbol=SOL` returns `source: "groq"` |
-| Tests | 16 of 16 pass: 10 engine, 6 starting‑language | `npm test` (Node's built‑in test runner) |
+| Tests | 17 of 17 pass: 11 engine, 6 starting‑language | `npm test` (Node's built‑in test runner) |
 | Type check and lint | Clean | `tsc --noEmit`, `eslint app components lib launcher` |
 | Production build | Compiles with Next.js 16.5.1 (Turbopack) | `next build` |
 | Demo video | 1920 × 1080, 30 fps, 147.7 s, H.264 and AAC, 55 English captions | `ffprobe` and a full decode with `ffmpeg -f null` |
@@ -3689,6 +3690,7 @@ Why these choices:
 - **The pool whose base token is the token.** CoinGecko mencantumkan setiap pool yang berisi mint tersebut, termasuk pool di mana token berada di sisi quote. Ambertick lebih memilih pool pertama di mana token menjadi base, dan jika tidak ada, kembali ke pool pertama dari jenis apa pun.
 - **`aggregate=15` on the minute endpoint.** Lima belas menit cukup lama bagi indikator untuk memiliki arti pada grafik DEX dan cukup singkat untuk bertindak selama satu hari.
 - **20 seconds after the close.** Candle terbaru masih dapat berubah selama beberapa detik setelah akhir 15 menitnya, sementara indexer menangkap perdagangan terakhir. Menunggu 20 detik menjaga sinyal agar tidak dihitung pada candle yang belum lengkap.
+- **Halaman sengaja tumpang tindih satu candle.** `before_timestamp` bersifat inklusif, jadi candle tertua di satu halaman juga candle terbaru di halaman berikutnya. Di dalam satu halaman, setiap candle dibuka di harga penutupan sebelumnya: 39.960 dari 39.960 pada pemeriksaan 19 Desember 2026 (sepuluh pool, masing-masing empat halaman). Candle tertua di sebuah halaman tidak punya candle sebelumnya di sana, jadi ia dibuka di harga perdagangan pertamanya, dan harga buka itu berbeda di 24 dari 30 tepi halaman, paling besar 0,98% (JTO). `mergePages()` di `lib/engine.mjs` memakai salinan dari halaman berikutnya.
 
 ### How many calls it makes
 
@@ -4626,7 +4628,7 @@ Endpoint RPC publik dibatasi laju permintaannya. Untuk penggunaan berkelanjutan,
 | `npm run build` | `next build` | Build produksi: 21 route, 6 route API dirender sesuai permintaan dan sisanya statis |
 | `npm start` | `next start` | Menyajikan build produksi |
 | `npm run lint` | `eslint` | ESLint dengan konfigurasi Next.js |
-| `npm test` | `node --test tests/engine.test.mjs tests/geo.test.mjs` | 16 tes (10 engine, 6 language), tanpa jaringan |
+| `npm test` | `node --test tests/engine.test.mjs tests/geo.test.mjs` | 17 tes (11 engine, 6 language), tanpa jaringan |
 | `npm run bot` | `node bot/loop.mjs` | Loop mode paper; tambahkan `-- --once` untuk satu kali putaran |
 | `npm run proof` | `node scripts/proof.mjs` | Membangun ulang `data/proof.json` dari CoinGecko |
 | `npm run ledger` | `node scripts/ledger.mjs` | Membangun ulang `data/ledger.json`: setiap trade di belakang tabel proof, diperiksa terhadapnya |
@@ -5134,7 +5136,7 @@ Ini adalah batasan yang diketahui dari versi saat ini. Mereka dituliskan agar ti
 - **The rule lost money in the test window.** Selama 31 hari bukti, semua sepuluh token turun, antara 24.8% (ORCA) dan 56.4% (JTO). Aturan tiga‑candle kehilangan lebih sedikit daripada buy-and-hold pada setiap token kecuali ORCA, tetapi tetap kehilangan: antara 3.9% dan 40.9% sebelum gate. gate biaya membuat kerugian lebih kecil dengan tidak terlibat, dan pada SOL ia SKIP semua 24 trade. Ini adalah hasil yang jujur, dan ditampilkan di situs web.
 - **One window is not a track record.** 31 hari candle 15‑menit kira‑kira 3,000 candle per token. Bulan yang berbeda, terutama yang naik, dapat memberikan angka yang berbeda. Tes dapat dijalankan kembali kapan saja dengan `npm run proof`.
 - **Long only, spot only.** Aturan membeli dan menjual token itu sendiri. Ia tidak dapat menghasilkan profit dari pasar yang turun, hanya dapat menahan diri.
-- **Fills are modelled.** backtest mengisi pada open candle berikutnya. Sebuah stop mengisi pada harga stop, atau pada open berikutnya jika pasar melompati harga tersebut. Urutan harga di dalam sebuah candle tidak diketahui, sehingga candle yang menyentuh baik stop maupun sinyal jual dihitung sebagai jual.
+- **Fills are modelled.** Backtest mengisi pada open candle berikutnya. Pada data ini sebuah candle dibuka di harga penutupan sebelumnya, jadi harga isi itu sama dengan harga penutupan candle sinyal: tidak ada data masa depan, tetapi juga tidak ada jeda. Biaya 0,2% per sisi adalah satu-satunya cadangan untuk itu. Sebuah stop mengisi pada harga stop, atau pada open berikutnya jika pasar melompati harga tersebut. Urutan harga di dalam sebuah candle tidak diketahui, sehingga candle yang menyentuh baik stop maupun sinyal jual dihitung sebagai jual.
 - **Cost is one number per token.** biaya live diukur dengan quote 250 USDC. Order yang lebih besar membayar dampak harga yang lebih tinggi. backtest menggunakan biaya yang sama pada setiap trade.
 
 ### Data
