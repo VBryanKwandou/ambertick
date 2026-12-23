@@ -2,7 +2,7 @@
  "startedAt": "2026-12-13T07:05:35.714Z",
  "source": "https://ambertick.vercel.app",
  "slice": 100,
- "ticks": 170,
+ "ticks": 171,
  "decisions": [
   {
    "at": "2026-12-13T06:45:00.000Z",
@@ -26294,19 +26294,172 @@
    "every": null,
    "receipt": "3X3xLEbnhJGjV2dPZH2bgHaChzwa2iWwCZK3CrUxuDz1z2bc6hhdRpGhUnCsR8aAb1ABsmPAKLaCALUJkZsjBm4x",
    "by": "GitHub Actions"
+  },
+  {
+   "at": "2026-12-23T22:00:00.000Z",
+   "candleTime": 1798063200,
+   "sym": "SOL",
+   "pool": "SOL / USDC",
+   "dex": "orca",
+   "action": "SELL",
+   "pattern": "SELL",
+   "reason": "Two strong down candles, then the drop paused. The rule exits before the next leg down.",
+   "price": 59.22198649536169,
+   "costPerSide": 0.0005,
+   "ambertick": null,
+   "every": null,
+   "receipt": "3b5kwDRjyWMkuhkhkNqdwkHMsLKz67mPCd5zMMcEYpGKarQ7jsYKR5nC5qZZkEVpKcEGErp6PgWVPGKVPQzRAyXL",
+   "by": "GitHub Actions"
+  },
+  {
+   "at": "2026-12-23T22:00:00.000Z",
+   "candleTime": 1798063200,
+   "sym": "JUP",
+   "pool": "JUP / SOL",
+   "dex": "meteora",
+   "action": "HOLD",
+   "pattern": "HOLD",
+   "reason": "No green-green-amber or red-red-amber pattern on the last three candles.",
+   "price": 0.19440952973190048,
+   "costPerSide": 0.0005,
+   "ambertick": null,
+   "every": null,
+   "receipt": "51PfkAbbyPYv8LDnau5Qt9MCe892k7inqUjVuJRHQv2N4WT7evkRNe3nAMaFxCVN14FxCkXueGinVW7BDGuBWtx",
+   "by": "GitHub Actions"
+  },
+  {
+   "at": "2026-12-23T22:00:00.000Z",
+   "candleTime": 1798063200,
+   "sym": "BONK",
+   "pool": "Bonk / SOL",
+   "dex": "orca",
+   "action": "HOLD",
+   "pattern": "HOLD",
+   "reason": "No green-green-amber or red-red-amber pattern on the last three candles.",
+   "price": 0.0000019395583591424187,
+   "costPerSide": 0.0005,
+   "ambertick": null,
+   "every": null,
+   "receipt": "4T1tSJrNQWwH8Bo3XxTG41yPRmBnyLDH5evPuTEsg9TDYsSDwK3MnSJAbr6avB2cfiDYWRLc7F1ygjvtbqhyeiNu",
+   "by": "GitHub Actions"
+  },
+  {
+   "at": "2026-12-23T22:00:00.000Z",
+   "candleTime": 1798063200,
+   "sym": "WIF",
+   "pool": "$WIF / SOL",
+   "dex": "raydium",
+   "action": "HOLD",
+   "pattern": "HOLD",
+   "reason": "No green-green-amber or red-red-amber pattern on the last three candles.",
+   "price": 0.11269923539634324,
+   "costPerSide": 0.0005,
+   "ambertick": null,
+   "every": null,
+   "receipt": "VYs6aFFs2tgRkra4sUtddX7qposF5jRapvq3w9tNw33RY1cQFhSpoNjBfkZKNrP4pUy2zSa2XMxtu1pBu4dAjCU",
+   "by": "GitHub Actions"
+  },
+  {
+   "at": "2026-12-23T22:00:00.000Z",
+   "candleTime": 1798063200,
+   "sym": "JTO",
+   "pool": "JTO / JitoSOL",
+   "dex": "orca",
+   "action": "HOLD",
+   "pattern": "HOLD",
+   "reason": "No green-green-amber or red-red-amber pattern on the last three candles.",
+   "price": 0.15931998974877645,
+   "costPerSide": 0.004526745963191858,
+   "ambertick": null,
+   "every": null,
+   "receipt": "5fyEFNqRSc6rFq17VwqMohKMJcZdgXThPTYBP8BENqd8AWmEQvrrAU2SiSx3u8gVW2YbYy1M2nPA372JoJ6VDgj8",
+   "by": "GitHub Actions"
+  },
+  {
+   "at": "2026-12-23T22:00:00.000Z",
+   "candleTime": 1798063200,
+   "sym": "RAY",
+   "pool": "RAY / USDC",
+   "dex": "raydium",
+   "action": "HOLD",
+   "pattern": "HOLD",
+   "reason": "No green-green-amber or red-red-amber pattern on the last three candles.",
+   "price": 1.2357155454668034,
+   "costPerSide": 0.0005,
+   "ambertick": "stop",
+   "every": "stop",
+   "receipt": "4CAf42ANhqFKNsrsWVU9qTtDeeJman26m8aJDuAiLcQyMbgM6Khvh69AcqyT5AyGT1ok9byNppNYs44zBG9VDLun",
+   "by": "GitHub Actions"
+  },
+  {
+   "at": "2026-12-23T22:00:00.000Z",
+   "candleTime": 1798063200,
+   "sym": "PYTH",
+   "pool": "PYTH / SOL 0.25%",
+   "dex": "raydium-clmm",
+   "action": "HOLD",
+   "pattern": "HOLD",
+   "reason": "No green-green-amber or red-red-amber pattern on the last three candles.",
+   "price": 0.041697774728777705,
+   "costPerSide": 0.0005,
+   "ambertick": null,
+   "every": null,
+   "receipt": "5LaLoL8LcuJzbpZ6JikQDUKqgvCyqcZBaW5Q5VqnPYfUQeJAQdDntpoPLzpp366JD5XGPKFWiTMkndm9CRHpZzW2",
+   "by": "GitHub Actions"
+  },
+  {
+   "at": "2026-12-23T22:00:00.000Z",
+   "candleTime": 1798063200,
+   "sym": "ORCA",
+   "pool": "ORCA / SOL",
+   "dex": "orca",
+   "action": "HOLD",
+   "pattern": "HOLD",
+   "reason": "Market is flat: ADX 16.2 is under 20.",
+   "price": 0.9550137073077731,
+   "costPerSide": 0.0019708409951293966,
+   "ambertick": null,
+   "every": null,
+   "receipt": "3XDDiHD7ZLeWtwET5FFUhvC3JKycNSjzdWpDNH6mtS1TorBQhjsV6kyTJBy6sWQ9VQCHzSkVhVScgmPi9wdqVv6K",
+   "by": "GitHub Actions"
+  },
+  {
+   "at": "2026-12-23T22:00:00.000Z",
+   "candleTime": 1798063200,
+   "sym": "POPCAT",
+   "pool": "POPCAT / SOL",
+   "dex": "raydium",
+   "action": "HOLD",
+   "pattern": "HOLD",
+   "reason": "No green-green-amber or red-red-amber pattern on the last three candles.",
+   "price": 0.023334120940942334,
+   "costPerSide": 0.0043907472908727985,
+   "ambertick": null,
+   "every": null,
+   "receipt": "5jNfnYVLX7MEERTMTFFUtZnXYTSbjxM99hXYwnYoNHR7yjCgZVjS7rvbnxSvHaoSck7Fk2WEU2ShoKKsmGjUZ8BY",
+   "by": "GitHub Actions"
+  },
+  {
+   "at": "2026-12-23T22:00:00.000Z",
+   "candleTime": 1798063200,
+   "sym": "RENDER",
+   "pool": "RENDER / SOL 0.25%",
+   "dex": "raydium-clmm",
+   "action": "HOLD",
+   "pattern": "HOLD",
+   "reason": "No green-green-amber or red-red-amber pattern on the last three candles.",
+   "price": 1.0248915811142376,
+   "costPerSide": 0.006392638733143496,
+   "ambertick": null,
+   "every": null,
+   "receipt": "2jkqkVSPsSZYXFB838JFCTxqfgmNJMMMMcyPMzcSVn8v4iSYZ2S7ok9dUj1sPQVGzNDW6Y4M6x2U5dAgbQJp5rdH",
+   "by": "GitHub Actions"
   }
  ],
  "books": {
   "ambertick": {
-   "cash": -12.467299844390345,
-   "open": {
-    "RAY": {
-     "entry": 1.240670560294318,
-     "stop": 1.2232272580962325,
-     "openedAt": "2026-12-23T18:45:00.000Z",
-     "costPerSide": 0.0005
-    }
-   },
+   "cash": -13.922554478855975,
+   "open": {},
    "closed": [
     {
      "sym": "JUP",
@@ -26361,23 +26514,26 @@
      "reason": "stop",
      "openedAt": "2026-12-22T22:30:00.000Z",
      "closedAt": "2026-12-23T00:45:00.000Z"
+    },
+    {
+     "sym": "RAY",
+     "entry": 1.240670560294318,
+     "exit": 1.2226156444671843,
+     "net": -0.014552546344656303,
+     "reason": "stop",
+     "openedAt": "2026-12-23T18:45:00.000Z",
+     "closedAt": "2026-12-23T22:00:00.000Z"
     }
    ]
   },
   "every": {
-   "cash": -28.630138839483752,
+   "cash": -30.08539347394938,
    "open": {
     "JTO": {
      "entry": 0.1482418956733581,
      "stop": 0.14377674622149197,
      "openedAt": "2026-12-22T22:30:00.000Z",
      "costPerSide": 0.0069177809560181935
-    },
-    "RAY": {
-     "entry": 1.240670560294318,
-     "stop": 1.2232272580962325,
-     "openedAt": "2026-12-23T18:45:00.000Z",
-     "costPerSide": 0.0005
     },
     "PYTH": {
      "entry": 0.04119921998835872,
@@ -26635,27 +26791,36 @@
      "reason": "stop",
      "openedAt": "2026-12-22T22:30:00.000Z",
      "closedAt": "2026-12-23T01:15:00.000Z"
+    },
+    {
+     "sym": "RAY",
+     "entry": 1.240670560294318,
+     "exit": 1.2226156444671843,
+     "net": -0.014552546344656303,
+     "reason": "stop",
+     "openedAt": "2026-12-23T18:45:00.000Z",
+     "closedAt": "2026-12-23T22:00:00.000Z"
     }
    ]
   }
  },
- "updatedAt": "2026-12-23T21:44:22.686Z",
+ "updatedAt": "2026-12-23T22:22:53.939Z",
  "seen": {
-  "SOL": 1798060500,
-  "JUP": 1798060500,
-  "BONK": 1798060500,
-  "WIF": 1798060500,
-  "JTO": 1798060500,
-  "RAY": 1798060500,
-  "PYTH": 1798060500,
-  "ORCA": 1798060500,
-  "POPCAT": 1798060500,
-  "RENDER": 1798060500
+  "SOL": 1798063200,
+  "JUP": 1798063200,
+  "BONK": 1798063200,
+  "WIF": 1798063200,
+  "JTO": 1798063200,
+  "RAY": 1798063200,
+  "PYTH": 1798063200,
+  "ORCA": 1798063200,
+  "POPCAT": 1798063200,
+  "RENDER": 1798063200
  },
  "totals": {
-  "decisions": 1645,
-  "sealed": 1645
+  "decisions": 1655,
+  "sealed": 1655
  },
- "lastTickAt": 1798062262686,
+ "lastTickAt": 1798064573939,
  "runner": "GitHub Actions"
 }
