@@ -14,8 +14,8 @@ type Run = {
 
 // The scheduled GitHub Actions job commits each round to the paper-data branch; the copy bundled with
 // the site is only a fallback.
-const LIVE = "https://raw.githubusercontent.com/VBryanKwandou/ambertick/paper-data/paper-run.json";
-const WORKFLOW = "https://github.com/VBryanKwandou/ambertick/actions/workflows/paper.yml";
+const LIVE = "https://vbryan-cron-hub.atlasquant-edge.workers.dev/ambertick/paper-run.json";
+const WORKFLOW = "https://vbryan-cron-hub.atlasquant-edge.workers.dev/status";
 const HISTORY = "https://github.com/VBryanKwandou/ambertick/commits/paper-data";
 
 const fmt = (iso: string) => new Date(iso).toISOString().slice(5, 16).replace("T", " ");
